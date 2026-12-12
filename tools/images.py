@@ -32,7 +32,6 @@ JOBS = {
     "assets/logos/kaust-academy-mark.webp": [76],
     "assets/logos/kaust-academy-mark-dark.webp": [76],
     # Signal Lab redesign: hero scope image, CircuitVision phase one, Alshhbaa and Misbar figures
-    "assets/src/circuit-scope.webp": [480, 760, 960],
     "assets/src/cv-p1-input.webp": [520, 980],
     "assets/src/cv-p1-detect.webp": [520, 980],
     "assets/src/cv-p1-crop.webp": [520, 980],

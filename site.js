@@ -8,7 +8,7 @@
   const paint = () => {
     const light = root.dataset.theme === 'light';
     if (btn) btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-    if (meta) meta.content = light ? '#f4f6fa' : '#0a0c10';
+    if (meta) meta.content = light ? '#f6f6f5' : '#0d0d0e';
   };
   paint();
   if (btn) btn.addEventListener('click', () => {
@@ -57,7 +57,7 @@
       l.dataset.a = ai; l.dataset.b = bi; gE.appendChild(l); edges[i].push(l);
     }));
   });
-  pts.forEach((col, i) => col.forEach(p => { const c = mk('rect', { x: p[0] - 6, y: p[1] - 6, width: 12, height: 12, class: 'node' }); gN.appendChild(c); nodes[i].push(c); }));
+  pts.forEach((col, i) => col.forEach(p => { const c = mk('circle', { cx: p[0], cy: p[1], r: 7, class: 'node' }); gN.appendChild(c); nodes[i].push(c); }));
   // Packets move along the right-angled traces with transforms only
   const runs = [[[244, 135], [290, 135], [290, 160], [330, 160]], [[520, 190], [520, 270], [280, 270], [280, 332]]];
   const frames = path => {
