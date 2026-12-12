@@ -2,11 +2,102 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jawad Khan – CV</title>
+<meta name="description" content="CV of Jawad Khan, electrical engineer and AI developer.">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=/cv.pdf?v=605e93a063">
+<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://jawadk.me/cv/">
-<script>location.replace("/cv.pdf?v=605e93a063");</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--canvas:#f7f6f3;--paper:#fffefb;--ink:#111;--muted:#787774;--line:rgba(17,17,17,.1);--line-2:rgba(17,17,17,.18);--accent:#2457d6;--pad:clamp(.9rem,4vw,2rem);color-scheme:light}
+:root[data-theme="dark"]{--canvas:#111;--paper:#1a1a19;--ink:#f7f6f3;--muted:#a1a1aa;--line:rgba(247,246,243,.1);--line-2:rgba(247,246,243,.2);--accent:#7aa2ff;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--canvas:#111;--paper:#1a1a19;--ink:#f7f6f3;--muted:#a1a1aa;--line:rgba(247,246,243,.1);--line-2:rgba(247,246,243,.2);--accent:#7aa2ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:400 1rem/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased}
+.ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.5rem;padding:.65rem var(--pad);background:color-mix(in srgb,var(--canvas) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .8rem .5rem .6rem;border-radius:999px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem}
+.mark{font:700 1.8rem/1 Caveat,cursive;text-decoration:none;color:var(--ink);margin:0 auto 0 .4rem;padding-top:.1rem}
+.dl{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1rem;border-radius:999px;background:var(--ink);color:var(--canvas);text-decoration:none;font-weight:500;font-size:.92rem}
+main{max-width:900px;margin:0 auto;padding:1.4rem var(--pad) 3rem}
+h1{margin:0;font:500 clamp(1.8rem,7vw,2.6rem)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em}
+.meta{margin:.4rem 0 1.2rem;color:var(--muted);font-size:.92rem}
+#pages{display:grid;gap:1rem}
+.page{position:relative;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 34px -14px rgba(0,0,0,.25);border:1px solid var(--line)}
+.page canvas{display:block;width:100%;height:auto}
+.page a{position:absolute;display:block;border-radius:3px}
+.page a:hover,.page a:focus-visible{background:rgba(180,98,42,.15);outline:none}
+.load{display:grid;place-items:center;min-height:50vh;color:var(--muted);text-align:center;padding:2rem;border:1px dashed var(--line-2);border-radius:12px}
+.load a{color:var(--accent)}
+footer{margin-top:1.6rem;text-align:center;font-size:.85rem;color:var(--muted)}
+footer a{color:inherit}
+</style>
 </head>
-<body><p>Opening <a href="/cv.pdf?v=605e93a063">the latest CV (PDF)</a>…</p></body>
+<body>
+<header class="bar">
+  <a class="back" href="/" id="back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
+  <a class="mark" href="/" aria-label="Jawad Khan, home">JK</a>
+  <a class="dl" href="/cv.pdf?v=605e93a063" download="Jawad_Khan_CV.pdf"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
+</header>
+<main>
+  <h1>Jawad Khan</h1>
+  <p class="meta">Curriculum vitae · Links in the CV open in a new tab</p>
+  <div id="pages"><div class="load" id="load">Loading the CV…</div></div>
+  <footer><a href="/cv.pdf?v=605e93a063">Open the PDF on its own</a> · <a href="/">jawadk.me</a></footer>
+</main>
+<script src="/cv/pdfjs/pdf.min.js"></script>
+<script>
+(() => {
+  const url = '/cv.pdf?v=605e93a063';
+  // A fresh address on every visit, so a new CV shows the moment the site updates, with no cache delay
+  const fresh = '/cv.pdf?t=' + Date.now();
+  document.querySelectorAll('a[href^="/cv.pdf"]').forEach(a => { a.href = fresh; });
+  // Home goes back in history when the visitor came from this site, so the page they left keeps its place
+  const back = document.getElementById('back');
+  try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) back.addEventListener('click', e => { e.preventDefault(); history.back(); }); } catch (e) {}
+
+  const box = document.getElementById('pages'), load = document.getElementById('load');
+  const fail = () => { load.innerHTML = 'The CV could not be shown here. <a href="' + fresh + '">Open the PDF</a>'; };
+  if (!window.pdfjsLib) return fail();
+  pdfjsLib.GlobalWorkerOptions.workerSrc = '/cv/pdfjs/pdf.worker.min.js';
+  let doc, lastW = 0;
+  const render = async () => {
+    const w = box.clientWidth; if (!doc || Math.abs(w - lastW) < 40) return; lastW = w;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const frag = document.createDocumentFragment();
+    for (let n = 1; n <= doc.numPages; n++) {
+      const page = await doc.getPage(n);
+      const base = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: (w / base.width) * dpr });
+      const wrap = document.createElement('div'); wrap.className = 'page';
+      wrap.setAttribute('aria-label', 'CV page ' + n + ' of ' + doc.numPages);
+      const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+      wrap.appendChild(c);
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      // Make the CV's own links clickable on top of the drawing
+      const css = page.getViewport({ scale: w / base.width });
+      (await page.getAnnotations()).forEach(a => {
+        if (a.subtype !== 'Link' || !a.url) return;
+        const r = css.convertToViewportRectangle(a.rect);
+        const x = Math.min(r[0], r[2]), y = Math.min(r[1], r[3]);
+        const l = document.createElement('a'); l.href = a.url; l.target = '_blank'; l.rel = 'noopener';
+        l.setAttribute('aria-label', a.url);
+        Object.assign(l.style, { left: x / w * 100 + '%', top: y + 'px', width: Math.abs(r[2] - r[0]) / w * 100 + '%', height: Math.abs(r[3] - r[1]) + 'px' });
+        wrap.appendChild(l);
+      });
+      frag.appendChild(wrap);
+    }
+    box.replaceChildren(frag);
+  };
+  pdfjsLib.getDocument(fresh).promise.then(d => { doc = d; return render(); }).catch(fail);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 250); });
+})();
+</script>
+</body>
 </html>

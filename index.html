@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jawad Khan — AI engineer and software developer</title>
-<meta name="claude:search" content="Personal portfolio site for an electrical engineer who builds AI systems and production web software. Opens on a live animated circuit board where current pulses race along copper traces and light up around the pointer, with a name that decodes itself. Visitors then follow a signal from a circuit to a neural network to a web page, and browse projects, wins, experience and contact links.">
-<meta name="description" content="Jawad Khan — electrical engineer turned AI developer. Computer vision, LLM apps and production web systems. Hackathon and Kaggle winner, KAUST Academy AI Program graduate.">
+<meta name="description" content="Jawad Khan, electrical engineer turned AI developer. Computer vision, LLM apps and production web systems. Hackathon and Kaggle winner, KAUST Academy AI Program graduate.">
 <meta name="author" content="Jawad Khan">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0b0f14">
+<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jawadk.me/">
 <meta property="og:title" content="Jawad Khan — AI engineer and software developer">
@@ -19,14 +19,14 @@
 <meta name="twitter:description" content="From circuits to neural nets to the web. Computer vision, LLM apps and production systems.">
 <meta name="twitter:image" content="https://jawadk.me/og_preview.webp">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Jawad Khan","url":"https://jawadk.me/","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"Alshhbaa Copperware Company"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Islamic University of Madinah"},{"@type":"EducationalOrganization","name":"KAUST Academy"}],"sameAs":["https://github.com/JKc66","https://linkedin.com/in/jawadk-c66"]}
+{"@context":"https://schema.org","@type":"Person","name":"Jawad Khan","url":"https://jawadk.me/","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"Alshhbaa Brassware"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Islamic University of Madinah"},{"@type":"EducationalOrganization","name":"KAUST Academy"}],"sameAs":["https://github.com/JKc66","https://linkedin.com/in/jawadk-c66"]}
 </script>
 <link rel="canonical" href="https://jawadk.me/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=4.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="styles.css?v=5.0">
 <script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script defer data-site="qasz2g69" data-domain="jawadk.me" src="https://analytics.jawadk.me/piqo.js"></script>
 </head>
@@ -59,67 +59,72 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
   </defs>
 </svg>
-<div class="rail" aria-hidden="true"><i id="current"></i></div>
+<div class="grain" aria-hidden="true"></div>
 
-<header class="nav">
-  <a class="mark" href="#top" aria-label="Jawad Khan, home">JK<i class="led-dot"></i></a>
+<header class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="Jawad Khan, home">JK</a>
   <nav class="links" aria-label="Sections">
     <a href="#work">Work</a>
     <a href="#wins">Wins</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
   </nav>
-  <a class="pill" href="/cv"><svg class="ic"><use href="#i-doc"/></svg>CV</a>
-  <button id="theme" class="theme" aria-label="Switch light or dark">
-    <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+  <a class="pill" href="/cv/"><svg class="ic"><use href="#i-doc"/></svg>CV</a>
+  <button id="theme" class="theme" aria-label="Switch between light and dark">
+    <svg class="sun-and-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+      <mask class="moon" id="moon-mask"><rect x="0" y="0" width="100%" height="100%" fill="white"/><circle cx="24" cy="10" r="6" fill="black"/></mask>
+      <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor"/>
+      <g class="sun-beams" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </g>
+    </svg>
   </button>
 </header>
 
 <main id="top">
 
 <section class="hero">
-  <canvas id="pcb" aria-hidden="true"></canvas>
+  <div class="sky" aria-hidden="true"></div>
   <div class="hero-in">
-    <p class="badge"><span class="live"></span>Software Engineer at Alshhbaa · Jeddah</p>
-    <h1 id="name" aria-label="Jawad Khan">Jawad Khan</h1>
-    <p class="role"><span class="pre">&gt;</span> <span id="role">Electrical engineer</span><span class="cur"></span></p>
-    <p class="lede">I take a signal from the real world, teach a model to understand it, and ship it as software people use.</p>
-    <div class="cta">
+    <p class="badge rise"><img src="high-voltage.gif" alt="" width="26" height="26">Software Engineer at Alshhbaa Brassware</p>
+    <h1 class="name rise d1">Jawad Khan</h1>
+    <p class="title rise d2">Electrical engineer who teaches machines to read <span class="nw"><em>circuits</em><span class="wimg p-circ" aria-hidden="true"><img src="assets/circuit-sketch.webp" alt="" width="960" height="540"><i class="det"></i></span>,</span> <span class="nw"><em>courtrooms</em><span class="wimg p-law" aria-hidden="true"><svg viewBox="0 0 64 36"><path class="beam" d="M32 7v22M22 29h20M14 12h36"/><g class="pan l"><path d="M14 12l-6 10M14 12l6 10"/><path class="cup" d="M6 22a8 3.5 0 0 0 16 0z"/></g><g class="pan r"><path d="M50 12l-6 10M50 12l6 10"/><path class="cup" d="M42 22a8 3.5 0 0 0 16 0z"/></g><circle cx="32" cy="7" r="2.4" class="cup"/></svg></span></span> and <span class="nw"><em>solar panels</em><span class="wimg p-sun" aria-hidden="true"><svg viewBox="0 0 64 36"><g class="cells"><rect x="4" y="4" width="17" height="13"/><rect x="23.5" y="4" width="17" height="13"/><rect x="43" y="4" width="17" height="13"/><rect x="4" y="19" width="17" height="13"/><rect x="23.5" y="19" width="17" height="13"/><rect x="43" y="19" width="17" height="13"/></g><rect class="hit" x="22.5" y="18" width="19" height="15" rx="1.5"/><rect class="scan" x="2" y="3" width="60" height="1.6"/></svg></span>,</span> then ships them as <span class="nw"><em>software</em><span class="wimg p-app" aria-hidden="true"><svg viewBox="0 0 64 36"><rect class="win" x="3" y="3" width="58" height="30" rx="4"/><circle cx="8" cy="7.5" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="7.5" r="1.3"/><g class="bars"><rect x="10" y="16" width="6" height="13"/><rect x="19" y="16" width="6" height="13"/><rect x="28" y="16" width="6" height="13"/><rect x="37" y="16" width="6" height="13"/></g><rect class="btn2" x="47" y="21" width="9" height="6" rx="3"/></svg></span></span> people use.</p>
+    <div class="cta rise d3">
       <a class="btn" href="#work"><svg class="ic"><use href="#i-bolt"/></svg>See my work</a>
-      <a class="btn ghost" href="/cv"><svg class="ic"><use href="#i-doc"/></svg>CV</a>
+      <a class="btn ghost cv-btn" href="/cv/"><svg class="ic"><use href="#i-doc"/></svg>CV</a>
       <a class="btn ghost icon" href="https://github.com/JKc66" aria-label="GitHub"><svg class="ic"><use href="#i-gh"/></svg></a>
       <a class="btn ghost icon" href="https://linkedin.com/in/jawadk-c66" aria-label="LinkedIn"><svg class="ic"><use href="#i-in"/></svg></a>
     </div>
-    <p class="hint">Move your pointer over the board. Click to send a pulse.</p>
+    <dl class="figures rise d4">
+      <div><dt><b data-n="1">1</b>st</dt><dd>of 330 teams, national industrial hackathon</dd></div>
+      <div><dt><b data-n="5">5</b></dt><dd>first places and medals, hackathons and Kaggle</dd></div>
+      <div><dt><b data-n="150">150</b>+</dt><dd>students taught ML at KAUST Academy</dd></div>
+      <div><dt><b data-n="4">4</b></dt><dd>production systems built at Alshhbaa</dd></div>
+    </dl>
   </div>
-  <dl class="figures">
-    <div><dt><b data-n="1">1</b>st</dt><dd>of 330 teams, national industrial hackathon</dd></div>
-    <div><dt><b data-n="5">5</b></dt><dd>first places and medals, hackathons and Kaggle</dd></div>
-    <div><dt><b data-n="150">150</b>+</dt><dd>students taught ML at KAUST Academy</dd></div>
-    <div><dt><b data-n="4">4</b></dt><dd>production systems built at Alshhbaa</dd></div>
-  </dl>
 </section>
 
 <div class="bus" aria-label="Tools I use">
   <div class="bus-track">
-    <span>PyTorch</span><span>YOLOv11</span><span>SAM 2</span><span>Gemini</span><span>OpenCV</span><span>TypeScript</span><span>Svelte</span><span>Astro</span><span>React</span><span>Cloudflare</span><span>Docker</span><span>Linux</span><span>ESP32</span><span>SPICE</span><span>MATLAB</span><span>Android</span>
-    <span aria-hidden="true">PyTorch</span><span aria-hidden="true">YOLOv11</span><span aria-hidden="true">SAM 2</span><span aria-hidden="true">Gemini</span><span aria-hidden="true">OpenCV</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Svelte</span><span aria-hidden="true">Astro</span><span aria-hidden="true">React</span><span aria-hidden="true">Cloudflare</span><span aria-hidden="true">Docker</span><span aria-hidden="true">Linux</span><span aria-hidden="true">ESP32</span><span aria-hidden="true">SPICE</span><span aria-hidden="true">MATLAB</span><span aria-hidden="true">Android</span>
+    <span>PyTorch</span><span>YOLOv11</span><span>SAM 2</span><span>Gemini</span><span>OpenCV</span><span>TypeScript</span><span>Svelte</span><span>Astro</span><span>SolidJS</span><span>Bun</span><span>Cloudflare</span><span>Docker</span><span>Linux</span><span>ESP32</span><span>Android</span>
+    <span aria-hidden="true">PyTorch</span><span aria-hidden="true">YOLOv11</span><span aria-hidden="true">SAM 2</span><span aria-hidden="true">Gemini</span><span aria-hidden="true">OpenCV</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">Svelte</span><span aria-hidden="true">Astro</span><span aria-hidden="true">SolidJS</span><span aria-hidden="true">Bun</span><span aria-hidden="true">Cloudflare</span><span aria-hidden="true">Docker</span><span aria-hidden="true">Linux</span><span aria-hidden="true">ESP32</span><span aria-hidden="true">Android</span>
   </div>
 </div>
 
-<section class="band how">
+<section class="band">
   <div class="wrap how-in">
     <div class="reveal">
-      <h2 data-scramble>Signal, model, product</h2>
-      <p class="sub">I studied circuits, learned to train models, then started shipping them. Most of my projects follow the same path from start to finish.</p>
+      <p class="eyebrow">How I work</p>
+      <h2>Signal, model, product</h2>
+      <p class="sub">I studied circuits, learned to train models, then started shipping them. Most of my projects follow the same path.</p>
       <ol class="chain">
         <li><svg class="ic"><use href="#i-chip"/></svg><b>Signal</b><span>Sensors, images and circuits from the real world</span></li>
         <li><svg class="ic"><use href="#i-net"/></svg><b>Model</b><span>Detection, segmentation and LLMs that make sense of it</span></li>
-        <li><svg class="ic"><use href="#i-code"/></svg><b>Product</b><span>Web apps, dashboards and extensions people use</span></li>
+        <li><svg class="ic"><use href="#i-code"/></svg><b>Product</b><span>Web apps, dashboards and tools people use</span></li>
       </ol>
     </div>
-
-    <figure class="board reveal" aria-label="An animated signal path: a circuit feeds a neural network, which feeds a web page">
+<figure class="board reveal" aria-label="An animated signal path: a circuit feeds a neural network, which feeds a web page">
       <svg viewBox="0 0 560 520" role="img">
         <title>Signal path from circuit to neural network to web page</title>
         <defs>
@@ -172,7 +177,7 @@
         <path class="pulse p2" pathLength="100" d="M520 190 V270 H280 V332" filter="url(#glow)"/>
         <circle class="via" cx="290" cy="135" r="4"/><circle class="via" cx="280" cy="270" r="4"/>
       </svg>
-      <figcaption>Watch the signal travel from circuit to model to product.</figcaption>
+      <figcaption>A signal travels from circuit to model to product. Tap the board to send one.</figcaption>
     </figure>
   </div>
 </section>
@@ -180,119 +185,197 @@
 <section id="work" class="band">
   <div class="wrap">
     <header class="head reveal">
-      <svg class="ic big"><use href="#i-chip"/></svg>
-      <div><h2 data-scramble>Selected work</h2><p class="sub">Designed, built and shipped. From a hackathon weekend to systems a company runs on.</p></div>
+      <p class="eyebrow">Selected work</p>
+      <h2>Things I've built and shipped</h2>
+      <p class="sub">From a hackathon weekend to systems a company runs on every day.</p>
     </header>
 
     <article class="feature reveal">
       <figure class="shot" id="detect">
-        <div class="pic"><img src="assets/circuit-sketch.webp" width="960" height="540" alt="A hand-drawn circuit on yellow paper: a 5 V source, 3 ohm and 10 ohm resistors and a 2 A current source" loading="lazy">
+        <div class="pic"><img src="assets/circuit-sketch.webp" width="960" height="540" alt="A hand-drawn circuit on yellow paper, with the parts CircuitVision detects boxed" loading="lazy">
         <span class="box" style="left:14.5%;top:45%;width:13%;height:26%"><em>voltage source</em></span>
         <span class="box" style="left:32.5%;top:16%;width:11%;height:21%"><em>resistor</em></span>
         <span class="box" style="left:49.5%;top:41%;width:9%;height:27%"><em>resistor</em></span>
-        <span class="box" style="left:67.5%;top:43%;width:12%;height:22%"><em>current source</em></span>
-        <span class="scan"></span></div>
-        <figcaption>Illustration of what CircuitVision finds in a hand-drawn circuit</figcaption>
+        <span class="box" style="left:67.5%;top:43%;width:12%;height:22%"><em>current source</em></span></div>
+        <figcaption>A hand-drawn circuit and the parts CircuitVision picks out</figcaption>
+        <div class="pipeline"><img src="assets/cv-phase1.webp" width="1600" height="437" alt="CircuitVision pipeline, phase one: input schematics, YOLO component detection, image cropping and source direction analysis" loading="lazy"></div>
       </figure>
       <div class="body">
         <p class="tag"><svg class="ic"><use href="#i-eye"/></svg>Computer vision · Senior design project</p>
         <h3>CircuitVision</h3>
         <p>Turns a photo of a circuit, even a hand-drawn one, into a SPICE netlist you can simulate. Won the IUM AI Hackathon.</p>
         <ol class="steps">
-          <li><b>Detect</b> components with a fine-tuned YOLOv11</li>
-          <li><b>Segment</b> wires with SAM 2, fine-tuned with LoRA</li>
-          <li><b>Read</b> values with Gemini</li>
-          <li><b>Simulate</b> from the generated SPICE netlist</li>
+          <li><span><b>Detect</b> components with a fine-tuned YOLOv11</span></li>
+          <li><span><b>Segment</b> wires with SAM 2, fine-tuned with LoRA</span></li>
+          <li><span><b>Read</b> values with Gemini</span></li>
+          <li><span><b>Simulate</b> from the generated netlist</span></li>
         </ol>
         <div class="stats">
-          <p class="stat"><b>0.93</b> mAP50 component detection</p>
-          <p class="stat"><b>98.7%</b> wire segmentation, from only 267 images</p>
+          <p class="stat"><b>0.93</b>mAP50 on component detection</p>
+          <p class="stat"><b>98.7%</b>wire segmentation from 267 images</p>
         </div>
         <p class="go"><a href="https://CircuitVision.jawadk.me">Live demo<svg class="ic"><use href="#i-arrow"/></svg></a><a href="https://github.com/JKc66/CircuitVision">Code<svg class="ic"><use href="#i-arrow"/></svg></a></p>
       </div>
     </article>
 
     <div class="grid">
-      <article class="card reveal">
-        <span class="icon"><svg class="ic"><use href="#i-solar"/></svg></span>
-        <p class="tag">Computer vision · Manufacturing</p>
-        <h3>Misbar: solar panel inspection</h3>
-        <p>Defect detection for solar panel production lines, with YOLOv8 models trained on electroluminescence and infrared images and a live bilingual React dashboard.</p>
-        <p class="win">1st place, automation track, out of 330 teams</p>
-        <p class="go"><a href="https://github.com/JKc66/Misbar_system">Code<svg class="ic"><use href="#i-arrow"/></svg></a><a href="https://x.com/i/status/1975897758805479832">SIDF post<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+      <article class="card wide reveal">
+        <div class="thumb duo"><img src="assets/whatsrecall.webp" width="1200" height="571" alt="WhatsRecall dashboard on desktop, showing a chat with a deleted message kept" loading="lazy"><img class="phone" src="assets/whatsrecall-mobile.webp" width="458" height="802" alt="WhatsRecall on a phone, showing a group chat with an edited message's history" loading="lazy"></div>
+        <div class="in">
+          <p class="tag">Full-stack · Bun, Hono, SolidJS</p>
+          <h3>WhatsRecall</h3>
+          <p>A self-hosted WhatsApp archive. It keeps deleted and edited messages, reactions and media for the chats you pick, with a live dashboard on desktop and phone.</p>
+          <p class="go"><a href="https://github.com/JKc66/whats_recall">Code<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        </div>
       </article>
 
       <article class="card reveal">
-        <span class="icon"><svg class="ic"><use href="#i-store"/></svg></span>
-        <p class="tag">Production software · Alshhbaa Copperware</p>
-        <h3>A company's whole stack</h3>
-        <ul class="mini">
-          <li>Company website on Astro and Cloudflare</li>
-          <li>Online shop in Svelte, synced to the warehouse</li>
-          <li>Warehouse and inventory system across sales channels</li>
-          <li>ERP for quotes, factory orders, bills and shipments</li>
-        </ul>
-        <p class="go"><a href="https://alshhbaa.com">Website<svg class="ic"><use href="#i-arrow"/></svg></a><a href="https://shop.alshhbaa.com">Shop<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        <div class="thumb mock mk-solar" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="200" class="bg"/>
+          <g class="panel">
+            <rect x="46" y="28" width="228" height="148" rx="6" class="frame"/>
+            <g class="cells">
+              <rect x="54" y="36" width="49" height="40"/><rect x="108" y="36" width="49" height="40"/><rect x="162" y="36" width="49" height="40"/><rect x="216" y="36" width="50" height="40"/>
+              <rect x="54" y="81" width="49" height="40"/><rect x="108" y="81" width="49" height="40"/><rect x="162" y="81" width="49" height="40"/><rect x="216" y="81" width="50" height="40"/>
+              <rect x="54" y="126" width="49" height="42"/><rect x="108" y="126" width="49" height="42"/><rect x="162" y="126" width="49" height="42"/><rect x="216" y="126" width="50" height="42"/>
+            </g>
+            <path class="bus" d="M70 36v132M86 36v132M124 36v132M140 36v132M178 36v132M194 36v132M232 36v132M249 36v132"/>
+            <path class="crack" d="M120 92l9 7-4 6 10 9"/>
+            <circle class="hot" cx="238" cy="146" r="9"/>
+          </g>
+          <rect class="scan" x="46" y="28" width="228" height="3"/>
+          <g class="det d1"><rect x="110" y="84" width="34" height="34" rx="3"/><rect x="110" y="72" width="58" height="11" rx="2" class="lab"/><text x="113" y="80.5">crack 0.91</text></g>
+          <g class="det d2"><rect x="224" y="132" width="30" height="30" rx="3"/><rect x="200" y="120" width="68" height="11" rx="2" class="lab"/><text x="203" y="128.5">hotspot 0.87</text></g>
+          <g class="chip"><rect x="10" y="10" width="62" height="16" rx="8"/><text x="18" y="21.5">EL · IR</text></g>
+        </svg></div>
+        <div class="in">
+          <p class="tag">Computer vision · Manufacturing</p>
+          <h3>Misbar: solar panel inspection</h3>
+          <p>Defect detection for solar panel production lines, with YOLOv8 models on electroluminescence and infrared images and a live bilingual dashboard.</p>
+          <p class="win"><svg class="ic"><use href="#i-trophy"/></svg>1st of 330 teams, automation track</p>
+          <p class="go"><a href="https://x.com/i/status/1975897758805479832">See the SIDF post<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        </div>
       </article>
 
       <article class="card reveal">
-        <span class="icon"><svg class="ic"><use href="#i-scale"/></svg></span>
-        <p class="tag">LLM · Legal tech</p>
-        <h3>Nadhir: court case classification</h3>
-        <p>A Gemini-powered app that sorts Arabic court case text into main class, sub-class and case type for the Najiz platform. I led the team.</p>
-        <p class="win">1st place, Enjaz Hackathon by SDAIA</p>
-        <p class="go"><a href="https://github.com/JKc66/Enjaz_Hackathon_NADHIR">Code<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        <div class="thumb fit"><img src="assets/nadhir.webp" width="1200" height="583" alt="Nadhir app classifying an Arabic case text into main class, sub-class and case type" loading="lazy"></div>
+        <div class="in">
+          <p class="tag">LLM · Legal tech</p>
+          <h3>Nadhir</h3>
+          <p>A Gemini-powered app that sorts Arabic court case text into main class, sub-class and case type for the Najiz platform. I led the team.</p>
+          <p class="win"><svg class="ic"><use href="#i-trophy"/></svg>1st place, Enjaz Hackathon by SDAIA</p>
+          <p class="go"><a href="https://github.com/JKc66/Enjaz_Hackathon_NADHIR">Code<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        </div>
       </article>
 
       <article class="card reveal">
-        <span class="icon"><svg class="ic"><use href="#i-phone"/></svg></span>
-        <p class="tag">Android · Java</p>
-        <h3>Glide</h3>
-        <p>Native edge gestures for Android in a 71 KB app: 120 Hz animations, swipe-and-hold actions, themes, and automatic recovery after crashes or reboots.</p>
-        <p class="go"><a href="https://github.com/JKc66/glide-android-gestures">Code and releases<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        <div class="thumb mock mk-shop" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="200" class="bg"/>
+          <g class="win">
+            <rect x="22" y="18" width="276" height="170" rx="10" class="frame"/>
+            <path d="M22 28a10 10 0 0 1 10-10h256a10 10 0 0 1 10 10v8H22z" class="top"/>
+            <circle cx="34" cy="27" r="3" class="tl"/><circle cx="44" cy="27" r="3" class="tl"/><circle cx="54" cy="27" r="3" class="tl"/>
+            <rect x="80" y="22" width="150" height="10" rx="5" class="url"/>
+            <rect x="22" y="36" width="64" height="152" class="side"/>
+            <rect x="32" y="48" width="44" height="6" rx="3" class="si on"/><rect x="32" y="62" width="36" height="6" rx="3" class="si"/><rect x="32" y="76" width="40" height="6" rx="3" class="si"/><rect x="32" y="90" width="30" height="6" rx="3" class="si"/>
+            <g class="prod"><rect x="96" y="46" width="58" height="62" rx="6" class="pc"/><ellipse cx="125" cy="80" rx="17" ry="13" class="pot"/><rect x="117" y="62" width="16" height="6" rx="2" class="pot"/><rect x="102" y="98" width="30" height="4" rx="2" class="ln"/></g>
+            <g class="prod p2"><rect x="162" y="46" width="58" height="62" rx="6" class="pc"/><path d="M178 92h26l-4-22h-18z" class="pot b"/><ellipse cx="191" cy="70" rx="11" ry="3.5" class="pot b"/><rect x="168" y="98" width="34" height="4" rx="2" class="ln"/></g>
+            <g class="prod p3"><rect x="228" y="46" width="58" height="62" rx="6" class="pc"/><circle cx="257" cy="76" r="15" class="pot"/><path d="M247 64q10-12 20 0" class="handle"/><rect x="234" y="98" width="26" height="4" rx="2" class="ln"/></g>
+            <rect x="96" y="118" width="190" height="60" rx="6" class="pc"/>
+            <text x="104" y="131" class="t">ORDERS</text>
+            <g class="bars"><rect x="106" y="144" width="14" height="28"/><rect x="128" y="144" width="14" height="28"/><rect x="150" y="144" width="14" height="28"/><rect x="172" y="144" width="14" height="28"/><rect x="194" y="144" width="14" height="28"/><rect x="216" y="144" width="14" height="28"/></g>
+            <text x="244" y="150" class="k">+24%</text><text x="244" y="164" class="t">this week</text>
+          </g>
+        </svg></div>
+        <div class="in">
+          <p class="tag">Production software · Alshhbaa Brassware</p>
+          <h3>A company's whole stack</h3>
+          <ul class="mini">
+            <li>Company website on Astro and Cloudflare</li>
+            <li>Online shop in Svelte, synced to the warehouse</li>
+            <li>Warehouse and inventory across sales channels</li>
+            <li>ERP for quotes, factory orders, bills and shipments</li>
+          </ul>
+          <p class="go"><a href="https://shop.alshhbaa.com">Online shop<svg class="ic"><use href="#i-arrow"/></svg></a><a href="https://alshhbaa.com">Website<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        </div>
       </article>
 
       <article class="card reveal">
-        <span class="icon"><svg class="ic"><use href="#i-spark"/></svg></span>
-        <p class="tag">AI agents · Open source</p>
-        <h3>Agent skills</h3>
-        <p><b>arabic-ui</b> teaches coding agents to write natural Arabic and handle RTL layouts. <b>custom-icons-skill</b> makes consistent SVG and PNG icon sets. Both install with one command.</p>
-        <p class="go"><a href="https://github.com/JKc66/arabic-ui">arabic-ui<svg class="ic"><use href="#i-arrow"/></svg></a><a href="https://github.com/JKc66/custom-icons-skill">custom-icons<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        <div class="thumb phoneframe"><img src="assets/glide.webp" width="600" height="1251" alt="Glide's gesture settings screen on Android" loading="lazy"></div>
+        <div class="in">
+          <p class="tag">Android · Java</p>
+          <h3>Glide</h3>
+          <p>Edge gestures for Android in a 71 KB app, with 120 Hz animations, swipe-and-hold actions and themes.</p>
+          <p class="go"><a href="https://github.com/JKc66/glide-android-gestures">Code and releases<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        </div>
       </article>
 
       <article class="card reveal">
-        <span class="icon"><svg class="ic"><use href="#i-video"/></svg></span>
-        <p class="tag">Computer vision · KAUST internship</p>
-        <h3>Real-time video analytics</h3>
-        <p>A real-time video classification system built during my KAUST Academy AI internship, with its own data pipelines and tuned models.</p>
-        <p class="win">92%+ classification accuracy</p>
+        <div class="thumb"><img src="assets/iu-table.webp" width="1200" height="750" alt="A university timetable laid out as a clean weekly grid by the extension" loading="lazy"></div>
+        <div class="in">
+          <p class="tag">Chrome extension</p>
+          <h3>IU Table Organizer</h3>
+          <p>Turns the Islamic University's timetable into a clear weekly grid, in light and dark.</p>
+          <p class="go"><a href="https://chromewebstore.google.com/detail/iu-table-organizer/oopkbojbjpdehknlnajbgedjjgafjbec">Chrome Web Store<svg class="ic"><use href="#i-arrow"/></svg></a><a href="https://jawadk.me/IU_Table_Organizer">Project page<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="thumb dark"><img src="assets/pitex.webp" width="864" height="800" alt="PiTEX popup asking to choose LaTeX or MathML" loading="lazy" style="object-position:center top"></div>
+        <div class="in">
+          <p class="tag">Chrome extension</p>
+          <h3>PiTEX</h3>
+          <p>Copy equations from AI chats as LaTeX or MathML, ready for Word or your notes.</p>
+          <p class="go"><a href="https://chromewebstore.google.com/detail/pitex/fpgfhfckjklkbbhgjkmmdjocgpfjmabd">Chrome Web Store<svg class="ic"><use href="#i-arrow"/></svg></a><a href="https://github.com/JKc66/LLM_latex">Code<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="thumb mock mk-term" aria-hidden="true"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="200" class="bg"/>
+          <rect x="24" y="20" width="272" height="164" rx="10" class="frame"/>
+          <circle cx="38" cy="32" r="3.5" class="tl r"/><circle cx="49" cy="32" r="3.5" class="tl y"/><circle cx="60" cy="32" r="3.5" class="tl g"/>
+          <text x="150" y="35" class="ttl">agent · skills</text>
+          <g class="lines">
+            <text x="38" y="60" class="l l1"><tspan class="pr">$</tspan> agent --skill arabic-ui</text>
+            <text x="38" y="78" class="l l2"><tspan class="ok">✓</tspan> dir="rtl" set on layout</text>
+            <text x="38" y="96" class="l l3"><tspan class="ok">✓</tspan> copy rewritten in natural Arabic</text>
+            <text x="38" y="120" class="l l4"><tspan class="pr">$</tspan> agent --skill custom-icons</text>
+            <text x="38" y="138" class="l l5"><tspan class="ok">✓</tspan> 24 icons, one stroke style</text>
+          </g>
+          <g class="icons l l6"><rect x="38" y="148" width="18" height="18" rx="5"/><rect x="62" y="148" width="18" height="18" rx="5"/><rect x="86" y="148" width="18" height="18" rx="5"/><rect x="110" y="148" width="18" height="18" rx="5"/></g>
+          <text x="276" y="166" class="ar l l3" direction="rtl" text-anchor="start">مرحباً بك</text>
+          <rect x="136" y="155" width="7" height="12" class="cur"/>
+        </svg></div>
+        <div class="in">
+          <p class="tag">AI agents · Open source</p>
+          <h3>Agent skills</h3>
+          <p><b>arabic-ui</b> teaches coding agents to write natural Arabic and handle right-to-left layouts. <b>custom-icons-skill</b> makes consistent icon sets.</p>
+          <p class="go"><a href="https://github.com/JKc66/arabic-ui">arabic-ui<svg class="ic"><use href="#i-arrow"/></svg></a><a href="https://github.com/JKc66/custom-icons-skill">custom-icons<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+        </div>
       </article>
     </div>
 
     <h3 class="more-h reveal">More builds</h3>
-    <ul class="more">
-      <li class="reveal"><svg class="ic"><use href="#i-cal"/></svg><a href="https://jawadk.me/IU_Table_Organizer">IU Table Organizer</a><span>Chrome extension that makes the university timetable readable</span></li>
-      <li class="reveal"><svg class="ic"><use href="#i-sigma"/></svg><a href="https://github.com/JKc66/LLM_latex">PiTEX</a><span>Chrome extension to copy LaTeX and MathML from AI chats</span></li>
-      <li class="reveal"><svg class="ic"><use href="#i-book"/></svg><a href="https://JKc66.github.io/KAUST_stage_2_2025">KAUST course hub</a><span>Lectures, labs and Colab notebooks for 150+ ML students</span></li>
-      <li class="reveal"><svg class="ic"><use href="#i-coin"/></svg><a href="https://github.com/JKc66/radeef">Radeef</a><span>Fintech concept that turns spare change into micro-investments</span></li>
-      <li class="reveal"><svg class="ic"><use href="#i-home"/></svg><a href="https://github.com/JKc66/Voice_IoT_Home">Voice IoT Home</a><span>ESP32 home automation with voice and Telegram control</span></li>
-      <li class="reveal"><svg class="ic"><use href="#i-dna"/></svg><a href="https://github.com/JKc66/Project_3_AI_genetic_algo">Smart home optimizer</a><span>Genetic algorithm in MATLAB balancing energy cost and comfort</span></li>
+    <ul class="more reveal">
+      <li><svg class="ic"><use href="#i-video"/></svg><b>Real-time video analytics</b><span>KAUST Academy internship project, over 92% classification accuracy</span></li>
+      <li><svg class="ic"><use href="#i-book"/></svg><a href="https://JKc66.github.io/KAUST_stage_2_2025">KAUST course hub</a><span>Lectures, labs and notebooks for 150+ ML students</span></li>
+      <li><svg class="ic"><use href="#i-home"/></svg><a href="https://github.com/JKc66/Voice_IoT_Home">Voice IoT Home</a><span>ESP32 home automation with voice and Telegram control</span></li>
     </ul>
   </div>
 </section>
 
-<section id="wins" class="band dark">
+<section id="wins" class="band">
   <div class="wrap">
     <header class="head reveal">
-      <svg class="ic big"><use href="#i-trophy"/></svg>
-      <div><h2 data-scramble>Wins</h2><p class="sub">Each LED is a first place or a medal.</p></div>
+      <p class="eyebrow">Wins</p>
+      <h2>First places and medals</h2>
     </header>
-    <ol class="wins">
-      <li class="reveal"><i class="led"></i><time>Oct 2025</time><b>1st place, automation track, Industrial Hackathon</b><span>Ranked 1st of 330 teams in the track, from 960+ teams and 9,600+ registrants.</span></li>
-      <li class="reveal"><i class="led"></i><time>Mar 2025</time><b>1st place, Kaggle: Dates Types Classification</b><span>Open Data Day 2025, hosted by DAL.</span></li>
-      <li class="reveal"><i class="led"></i><time>Jan 2025</time><b>1st place, Enjaz Hackathon by SDAIA</b><span>Led the team behind Nadhir, an NLP case classifier for Najiz.</span></li>
-      <li class="reveal"><i class="led"></i><time>Dec 2024</time><b>Gold medal, 10th place, Kaggle</b><span>Predicting game-playing strength of MCTS variants across hundreds of board games.</span></li>
-      <li class="reveal"><i class="led"></i><time>Nov 2024</time><b>Winner, AI Hackathon at IUM</b><span>Top prize for CircuitVision.</span></li>
+    <ol class="wins reveal">
+      <li><time>Oct 2025</time><b>1st place, automation track, Industrial Hackathon</b><span>1st of 330 teams in the track, from 960+ teams overall.</span></li>
+      <li><time>Mar 2025</time><b>1st place, Kaggle: Dates Types Classification</b><span>Open Data Day 2025, hosted by DAL.</span></li>
+      <li><time>Jan 2025</time><b>1st place, Enjaz Hackathon by SDAIA</b><span>Led the team behind Nadhir.</span></li>
+      <li><time>Dec 2024</time><b>Gold medal, 10th place, Kaggle</b><span>Predicting the playing strength of MCTS variants across board games.</span></li>
+      <li><time>Nov 2024</time><b>Winner, AI Hackathon at IUM</b><span>Top prize for CircuitVision.</span></li>
     </ol>
   </div>
 </section>
@@ -300,271 +383,130 @@
 <section id="experience" class="band">
   <div class="wrap two">
     <div>
-      <header class="head reveal">
-        <svg class="ic big"><use href="#i-bolt"/></svg>
-        <div><h2 data-scramble>Experience</h2></div>
-      </header>
-      <ol class="jobs">
-        <li class="reveal"><time>Apr 2026 – now</time><b>Software Engineer, Alshhbaa Copperware</b><span>Jeddah. Built the website, shop, warehouse system and ERP.</span></li>
-        <li class="reveal"><time>Jan – Jun 2025</time><b>Student Researcher, AI Center, IUM</b><span>Madinah. Research projects at the university's AI Center.</span></li>
-        <li class="reveal"><time>Jan – May 2025</time><b>Teaching Assistant, KAUST Academy</b><span>Riyadh. Machine learning and linear algebra for 150+ students.</span></li>
-        <li class="reveal"><time>Jun – Aug 2024</time><b>AI Intern, KAUST Academy</b><span>Thuwal. Real-time video analytics; CNNs, NLP, reinforcement learning.</span></li>
-        <li class="reveal edu"><time>2020 – 2025</time><b>BS Electrical Engineering, Islamic University of Madinah</b><span>Plus the KAUST Academy AI Program. Member of the Saudi Council of Engineers.</span></li>
+      <header class="head reveal"><p class="eyebrow">Experience</p><h2>Where I've worked</h2></header>
+      <ol class="jobs reveal">
+        <li><span class="org"><img src="assets/logos/alshhbaa-mark.webp" alt="Alshhbaa Brassware logo" loading="lazy"></span><time>Apr 2026 – now</time><b>Software Engineer, Alshhbaa Brassware</b><span>Built the website, online shop, warehouse system and ERP.</span></li>
+        <li><span class="org"><img src="assets/logos/ium-mark.webp" alt="Islamic University of Madinah logo" loading="lazy"></span><time>Jan – Jun 2025</time><b>Student Researcher, AI Center, IUM</b><span>Research projects at the university's AI Center.</span></li>
+        <li><span class="org"><img class="lt" src="assets/logos/kaust-academy-mark.webp" alt="KAUST Academy logo" loading="lazy"><img class="dk" src="assets/logos/kaust-academy-mark-dark.webp" alt="KAUST Academy logo" loading="lazy"></span><time>Jan – May 2025</time><b>Teaching Assistant, KAUST Academy</b><span>Machine learning and linear algebra for 150+ students.</span></li>
+        <li><span class="org"><img class="lt" src="assets/logos/kaust-academy-mark.webp" alt="KAUST Academy logo" loading="lazy"><img class="dk" src="assets/logos/kaust-academy-mark-dark.webp" alt="KAUST Academy logo" loading="lazy"></span><time>Jun – Aug 2024</time><b>AI Intern, KAUST Academy</b><span>Real-time video analytics; CNNs, NLP and reinforcement learning.</span></li>
+        <li><span class="org"><img src="assets/logos/ium-mark.webp" alt="Islamic University of Madinah logo" loading="lazy"></span><time>2020 – 2025</time><b>BS Electrical Engineering, Islamic University of Madinah</b><span>Plus the KAUST Academy AI Program. Member of the Saudi Council of Engineers.</span></li>
       </ol>
     </div>
     <div>
-      <header class="head reveal">
-        <svg class="ic big"><use href="#i-net"/></svg>
-        <div><h2 data-scramble>Toolkit</h2></div>
-      </header>
-      <div class="skills">
-        <div class="reveal"><h4><svg class="ic"><use href="#i-net"/></svg>AI and data</h4><p><span>PyTorch</span><span>TensorFlow</span><span>YOLO</span><span>SAM 2</span><span>OpenCV</span><span>scikit-learn</span><span>Gemini and LLM APIs</span></p></div>
-        <div class="reveal"><h4><svg class="ic"><use href="#i-code"/></svg>Web</h4><p><span>TypeScript</span><span>Svelte</span><span>Astro</span><span>Solid.js</span><span>React</span><span>Hono</span><span>Python</span><span>Streamlit</span></p></div>
-        <div class="reveal"><h4><svg class="ic"><use href="#i-chip"/></svg>Hardware</h4><p><span>Circuit design</span><span>Embedded systems</span><span>ESP32 and IoT</span><span>Control systems</span></p></div>
-        <div class="reveal"><h4><svg class="ic"><use href="#i-bolt"/></svg>Infra</h4><p><span>Linux</span><span>Docker</span><span>Cloudflare</span><span>Oracle Cloud</span><span>Git</span></p></div>
-        <div class="reveal"><h4><svg class="ic"><use href="#i-spark"/></svg>AI dev tools</h4><p><span>Claude</span><span>Codex</span><span>Cursor</span><span>Antigravity</span><span>Opencode</span></p></div>
+      <header class="head reveal"><p class="eyebrow">Toolkit</p><h2>What I use</h2></header>
+      <div class="skills reveal">
+        <div><h4><svg class="ic"><use href="#i-net"/></svg>AI and data</h4><p><span>PyTorch</span><span>TensorFlow</span><span>YOLO</span><span>SAM 2</span><span>OpenCV</span><span>scikit-learn</span><span>Gemini and LLM APIs</span></p></div>
+        <div><h4><svg class="ic"><use href="#i-code"/></svg>Web</h4><p><span>TypeScript</span><span>Svelte</span><span>Astro</span><span>SolidJS</span><span>React</span><span>Hono</span><span>Python</span></p></div>
+        <div><h4><svg class="ic"><use href="#i-chip"/></svg>Hardware</h4><p><span>Circuit design</span><span>Embedded systems</span><span>ESP32 and IoT</span><span>Control systems</span></p></div>
+        <div><h4><svg class="ic"><use href="#i-bolt"/></svg>Infra</h4><p><span>Linux</span><span>Docker</span><span>Cloudflare</span><span>Oracle Cloud</span><span>Git</span></p></div>
+        <div><h4><svg class="ic"><use href="#i-spark"/></svg>AI dev tools</h4><p><span>Claude</span><span>Codex</span><span>Cursor</span><span>Antigravity</span><span>Opencode</span></p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="band accent">
+<section id="contact" class="band contact">
   <div class="wrap">
-    <svg class="out" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 H360 l12 -20 l24 40 l24 -40 l24 40 l12 -20 H1200"/></svg>
-    <h2 class="reveal" data-scramble>Let's build something</h2>
+    <svg class="out reveal" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 H520 l12 -20 l24 40 l24 -40 l24 40 l12 -20 H1200"/></svg>
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="reveal">Let's build something</h2>
     <p class="sub reveal">Open to AI engineering and full-stack roles.</p>
     <p class="mail reveal"><a href="mailto:contact@jawadk.me">contact@jawadk.me</a></p>
     <div class="cta reveal">
-      <a class="btn" href="/cv"><svg class="ic"><use href="#i-doc"/></svg>Download CV</a>
+      <a class="btn" href="/cv/"><svg class="ic"><use href="#i-doc"/></svg>View CV</a>
       <a class="btn ghost" href="https://linkedin.com/in/jawadk-c66"><svg class="ic"><use href="#i-in"/></svg>LinkedIn</a>
       <a class="btn ghost" href="https://github.com/JKc66"><svg class="ic"><use href="#i-gh"/></svg>GitHub</a>
     </div>
+    <span class="sig reveal" aria-hidden="true">JK</span>
   </div>
 </section>
 
 </main>
 
 <footer class="foot">© <span id="year">2026</span> Jawad Khan</footer>
-
 <script>
-{
+(() => {
   const root = document.documentElement;
-  const rnd = Math.random;
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Theme switch
+  // Theme toggle, remembered between visits
   document.getElementById('theme').addEventListener('click', () => {
-    const now = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    const next = now === 'dark' ? 'light' : 'dark';
+    const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
-    try { localStorage.setItem('theme', next) } catch (e) {}
+    try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  // Text that decodes itself, letter by letter
-  const GLYPHS = '01ΩΣμΔλ<>/{}#$%&*+=?';
-  const decode = (el, ms) => {
-    const text = el.dataset.text || el.textContent;
-    el.dataset.text = text;
-    const t0 = performance.now();
-    const step = now => {
-      const k = Math.min(1, (now - t0) / ms);
-      const done = Math.floor(text.length * k);
-      el.textContent = text.split('').map((c, i) => c === ' ' || i < done ? c : GLYPHS[Math.floor(rnd() * GLYPHS.length)]).join('');
-      if (k < 1) requestAnimationFrame(step); else el.textContent = text;
-    };
-    requestAnimationFrame(step);
-  };
-  decode(document.getElementById('name'), 1400);
+  // Header border once the page scrolls
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // Typed role line
-  const roles = ['Electrical engineer', 'AI developer', 'Computer vision builder', 'Full-stack engineer', 'Hackathon winner'];
-  const roleEl = document.getElementById('role');
-  let ri = 0, ci = roles[0].length, del = true;
-  const type = () => {
-    const word = roles[ri];
-    if (del) {
-      ci--;
-      if (ci <= 0) { del = false; ri = (ri + 1) % roles.length }
-    } else {
-      ci++;
-      if (ci >= roles[ri].length) { del = true; roleEl.textContent = roles[ri]; setTimeout(type, 1800); return }
-    }
-    roleEl.textContent = roles[ri].slice(0, Math.max(0, ci));
-    setTimeout(type, del ? 35 : 70);
-  };
-  setTimeout(type, 2200);
-
-  // Live circuit board behind the hero
-  const hero = document.querySelector('.hero');
-  const cv = document.getElementById('pcb'), ctx = cv.getContext('2d');
-  const G = 26, DIRS = [[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
-  let W = 0, H = 0, dpr = 1, traces = [], pulses = [], cold, hot, lamp, mouse = { x: -999, y: -999, on: false };
-
-  const build = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr;
-    const cols = Math.ceil(W / G) + 1, rows = Math.ceil(H / G) + 1, used = new Set();
-    traces = [];
-    const n = Math.round(W * H / 5200);
-    for (let i = 0; i < n; i++) {
-      let x = Math.floor(rnd() * cols), y = Math.floor(rnd() * rows), d = Math.floor(rnd() * 4) * 2;
-      if (used.has(x + ',' + y)) continue;
-      const pts = [[x, y]]; used.add(x + ',' + y);
-      const len = 3 + Math.floor(rnd() * 16);
-      for (let k = 0; k < len; k++) {
-        if (rnd() < 0.22) d = (d + (rnd() < 0.5 ? 1 : 7)) % 8;
-        const nx = x + DIRS[d][0], ny = y + DIRS[d][1];
-        if (nx < 0 || ny < 0 || nx > cols || ny > rows || used.has(nx + ',' + ny)) break;
-        x = nx; y = ny; used.add(x + ',' + y); pts.push([x, y]);
-      }
-      if (pts.length < 3) continue;
-      const p = pts.map(([a, b]) => [a * G, b * G]);
-      const cum = [0];
-      for (let k = 1; k < p.length; k++) cum.push(cum[k - 1] + Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]));
-      traces.push({ p, cum, len: cum[cum.length - 1] });
-    }
-    const paint = (color, width, pad) => {
-      const c = document.createElement('canvas');
-      c.width = cv.width; c.height = cv.height;
-      const g = c.getContext('2d');
-      g.scale(dpr, dpr); g.lineCap = g.lineJoin = 'round';
-      g.strokeStyle = color; g.lineWidth = width;
-      for (const t of traces) {
-        g.beginPath(); t.p.forEach(([a, b], k) => k ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke();
-        for (const [a, b] of [t.p[0], t.p[t.p.length - 1]]) { g.beginPath(); g.arc(a, b, pad, 0, 7); g.stroke() }
-      }
-      return c;
-    };
-    cold = paint('rgba(224,154,94,0.22)', 1.6, 3.2);
-    hot = paint('rgba(250,204,21,0.95)', 2, 3.6);
-    lamp = document.createElement('canvas');
-  };
-
-  const at = (t, s) => {
-    let k = 1;
-    while (k < t.cum.length - 1 && t.cum[k] < s) k++;
-    const a = t.p[k - 1], b = t.p[k], seg = t.cum[k] - t.cum[k - 1] || 1, f = Math.max(0, Math.min(1, (s - t.cum[k - 1]) / seg));
-    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
-  };
-  const spawn = (t, fast) => pulses.push({ t: t || traces[Math.floor(rnd() * traces.length)], s: 0, v: fast ? 7 : 2.2 + rnd() * 2.6 });
-
-  let last = 0, visible = true;
-  const frame = now => {
-    requestAnimationFrame(frame);
-    if (!visible || !traces.length) return;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.drawImage(cold, 0, 0);
-    // the pointer lights the copper under it
-    if (mouse.on) {
-      const R = 170 * dpr, sx = mouse.x * dpr - R, sy = mouse.y * dpr - R;
-      lamp.width = lamp.height = R * 2;
-      const l = lamp.getContext('2d');
-      l.drawImage(hot, sx, sy, R * 2, R * 2, 0, 0, R * 2, R * 2);
-      l.globalCompositeOperation = 'destination-in';
-      const g = l.createRadialGradient(R, R, 0, R, R, R);
-      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      l.fillStyle = g; l.fillRect(0, 0, R * 2, R * 2);
-      ctx.drawImage(lamp, sx, sy);
-    }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (now - last > 90 && pulses.length < 46) { spawn(); last = now }
-    ctx.globalCompositeOperation = 'lighter';
-    pulses = pulses.filter(q => {
-      q.s += q.v;
-      for (let j = 0; j < 9; j++) {
-        const [x, y] = at(q.t, q.s - j * 5);
-        if (q.s - j * 5 < 0) break;
-        ctx.fillStyle = `rgba(250,204,21,${(1 - j / 9) * 0.9})`;
-        ctx.beginPath(); ctx.arc(x, y, j ? 2.2 : 3.4, 0, 7); ctx.fill();
-      }
-      const [hx, hy] = at(q.t, q.s);
-      const glow = ctx.createRadialGradient(hx, hy, 0, hx, hy, 18);
-      glow.addColorStop(0, 'rgba(250,204,21,0.45)'); glow.addColorStop(1, 'rgba(250,204,21,0)');
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(hx, hy, 18, 0, 7); ctx.fill();
-      return q.s < q.t.len + 45;
-    });
-    ctx.globalCompositeOperation = 'source-over';
-  };
-
-  const move = e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true };
-  hero.addEventListener('pointermove', move);
-  hero.addEventListener('pointerleave', () => { mouse.on = false });
-  hero.addEventListener('pointerdown', e => {
-    if (e.target.closest('a,button')) return;
-    move(e);
-    traces.filter(t => t.p.some(([a, b]) => Math.hypot(a - mouse.x, b - mouse.y) < 140)).slice(0, 14).forEach(t => spawn(t, true));
-  });
-  new IntersectionObserver(es => { visible = es[0].isIntersecting }).observe(hero);
-  let rt;
-  const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 120) });
-  ro.observe(cv);
-  build();
-  requestAnimationFrame(frame);
-
-  // Neural net in the signal board
+  // Neural net on the signal board
   const NS = 'http://www.w3.org/2000/svg';
   const layers = [3, 5, 5, 2], x0 = 340, dx = 60, top = 70, h = 160;
   const pts = layers.map((n, i) => Array.from({ length: n }, (_, j) => [x0 + i * dx, top + (h / (n + 1)) * (j + 1)]));
-  const edges = document.querySelector('#nn .edges'), nodes = document.querySelector('#nn .nodes');
+  const gE = document.querySelector('#nn .edges'), gN = document.querySelector('#nn .nodes');
+  const nodeEls = [], edgeEls = [];
   pts.forEach((col, i) => {
-    if (i) pts[i - 1].forEach(a => col.forEach(b => {
+    nodeEls[i] = []; edgeEls[i] = [];
+    if (i) pts[i - 1].forEach((a, ai) => col.forEach((b, bi) => {
       const l = document.createElementNS(NS, 'line');
       l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', b[0]); l.setAttribute('y2', b[1]);
-      l.style.setProperty('--d', (i * 0.45 + rnd() * 0.3).toFixed(2) + 's');
-      edges.appendChild(l);
+      l.setAttribute('class', 'edge'); l.style.setProperty('--d', (i * .3) + 's'); l.dataset.a = ai; l.dataset.b = bi;
+      gE.appendChild(l); edgeEls[i].push(l);
     }));
-    col.forEach(p => {
-      const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', 7);
-      c.style.setProperty('--d', (i * 0.45).toFixed(2) + 's');
-      nodes.appendChild(c);
-    });
   });
+  pts.forEach((col, i) => col.forEach(p => {
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', 7); c.setAttribute('class', 'node'); c.style.setProperty('--d', (i * .3) + 's');
+    gN.appendChild(c); nodeEls[i].push(c);
+  }));
+  let busy = false;
+  const pass = () => {
+    if (busy) return; busy = true;
+    const pick = layers.map(n => Math.floor(Math.random() * n));
+    document.querySelectorAll('#nn .on, #nn .hot').forEach(e => e.classList.remove('on', 'hot'));
+    layers.forEach((n, i) => setTimeout(() => {
+      nodeEls[i][pick[i]].classList.add('on');
+      if (i) edgeEls[i].forEach(l => { if (+l.dataset.a === pick[i - 1] && +l.dataset.b === pick[i]) l.classList.add('hot'); });
+      if (i === layers.length - 1) setTimeout(() => { busy = false; }, 500);
+    }, 260 * i));
+  };
+  const board = document.querySelector('.board');
+  board.addEventListener('pointerdown', pass);
+  let timer;
+  new IntersectionObserver(([e]) => {
+    clearInterval(timer);
+    if (e.isIntersecting) { pass(); timer = setInterval(pass, 1800); }
+  }).observe(board);
 
-  // Count up the figures
+  // Count up the bigger figures
   document.querySelectorAll('[data-n]').forEach(el => {
     const n = +el.dataset.n;
     if (n < 5) return;
-    const t0 = performance.now() + 600;
+    const t0 = performance.now() + 500;
     const step = now => {
       const k = Math.max(0, Math.min(1, (now - t0) / 1400));
       el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
       if (k < 1) requestAnimationFrame(step);
     };
-    requestAnimationFrame(step);
+    el.textContent = 0; requestAnimationFrame(step);
   });
 
-  // Reveal on scroll, and decode headings as they arrive
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in');
-    e.target.querySelectorAll('[data-scramble]').forEach(h => decode(h, 900));
-    if (e.target.matches('[data-scramble]')) decode(e.target, 900);
-    io.unobserve(e.target);
-  }), { threshold: 0.12 });
-  document.querySelectorAll('.reveal, #detect').forEach(el => io.observe(el));
-
-  // Current flowing down the side rail
-  const cur = document.getElementById('current');
-  const onScroll = () => {
-    const max = root.scrollHeight - innerHeight;
-    cur.style.transform = 'scaleY(' + (max > 0 ? scrollY / max : 0).toFixed(3) + ')';
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // Cards tilt toward the pointer and light where it is
-  document.querySelectorAll('.card, .feature').forEach(c => {
-    c.addEventListener('pointermove', e => {
-      const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px');
-      if (c.classList.contains('card')) c.style.transform = `perspective(900px) rotateX(${((y / r.height) - 0.5) * -6}deg) rotateY(${((x / r.width) - 0.5) * 6}deg) translateY(-4px)`;
-    });
-    c.addEventListener('pointerleave', () => { c.style.transform = '' });
-  });
-}
+  // Reveal on scroll. Threshold 0 so tall blocks on phones still show.
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(el => io.observe(el));
+    // A fast flick can skip past a block between frames; show anything already above the screen
+    let tick = 0;
+    addEventListener('scroll', () => { if (tick) return; tick = requestAnimationFrame(() => { tick = 0;
+      items.forEach(el => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight) { el.classList.add('in'); io.unobserve(el); } }); }); }, { passive: true });
+  } else items.forEach(el => el.classList.add('in'));
+})();
 </script>
 </body>
 </html>
