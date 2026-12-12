@@ -7,6 +7,11 @@
 @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(/assets/fonts/dmsans.9fea608a.woff2) format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/jbmono-500.cb182fee.woff2) format("woff2"); }
 
+/* Fallbacks sized to match the web fonts, so the swap moves nothing (no layout shift) */
+@font-face { font-family: "Newsreader fb"; src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"); size-adjust: 107%; ascent-override: 68.7%; descent-override: 24.8%; line-gap-override: 0%; }
+@font-face { font-family: "Newsreader fb"; font-style: italic; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"); size-adjust: 107%; ascent-override: 68.7%; descent-override: 24.8%; line-gap-override: 0%; }
+@font-face { font-family: "DM Sans fb"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 104.4%; ascent-override: 95%; descent-override: 29.7%; line-gap-override: 0%; }
+
 /* Dark is the default; light is opt-in from the toggle */
 :root {
   --canvas: #0d0d0c;
@@ -20,8 +25,8 @@
   --on-accent: #0d0d0c;
   --r: 2px;
   --ease: cubic-bezier(.16, 1, .3, 1);
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --sans: "DM Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --serif: "Newsreader", "Newsreader fb", Georgia, serif;
+  --sans: "DM Sans", "DM Sans fb", "Helvetica Neue", Arial, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --wrap: 1120px;
   --pad: clamp(1.15rem, 5vw, 2rem);
@@ -286,26 +291,23 @@ p { margin: 0; }
 .cs .wide { width: min(1100px, calc(100vw - 2 * var(--pad))); margin-left: 50%; transform: translateX(-50%); }
 .cs .facts { max-width: none; }
 
-/* ---------- Motion (transform and opacity only, never off-screen, never when reduced) ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .js .reveal { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-  .js .reveal.in { opacity: 1; transform: none; }
-  .live .bus-track { animation: bus 40s linear infinite; }
-  .bus:hover .bus-track { animation-play-state: paused; }
-  .live .box { animation: box 3.2s var(--ease) infinite; }
-  .live .box:nth-of-type(2) { animation-delay: .35s; } .live .box:nth-of-type(3) { animation-delay: .7s; } .live .box:nth-of-type(4) { animation-delay: 1.05s; }
-  .live .bars rect { animation: bar 2.4s var(--ease) infinite alternate; }
-  .live .bars rect:nth-child(2) { animation-delay: .2s; } .live .bars rect:nth-child(3) { animation-delay: .4s; }
-  .live .bars rect:nth-child(4) { animation-delay: .6s; } .live .bars rect:nth-child(5) { animation-delay: .8s; } .live .bars rect:nth-child(6) { animation-delay: 1s; }
-  .live .caret, .live .cur { animation: blink 1s steps(2) infinite; }
-  .live .scan { animation: sweep 3.6s linear infinite; }
-  .live .det { animation: fade 3.6s var(--ease) infinite; }
-  .live .det.d2 { animation-delay: .9s; }
-  .live .prod { animation: bob 3s ease-in-out infinite; } .live .p2 { animation-delay: .4s; } .live .p3 { animation-delay: .8s; }
-  .live .l { animation: type 7s steps(1) infinite; }
-  .live .l2 { animation-delay: .8s; } .live .l3 { animation-delay: 1.5s; } .live .l4 { animation-delay: 2.4s; } .live .l5 { animation-delay: 3.2s; } .live .l6 { animation-delay: 3.9s; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* ---------- Motion (transform and opacity only, paused while off-screen) ---------- */
+.js .reveal { opacity: 0; transform: translate3d(0, 18px, 0); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+.live .bus-track { animation: bus 40s linear infinite; }
+.bus:hover .bus-track { animation-play-state: paused; }
+.live .box { animation: box 3.2s var(--ease) infinite; }
+.live .box:nth-of-type(2) { animation-delay: .35s; } .live .box:nth-of-type(3) { animation-delay: .7s; } .live .box:nth-of-type(4) { animation-delay: 1.05s; }
+.live .bars rect { animation: bar 2.4s var(--ease) infinite alternate; }
+.live .bars rect:nth-child(2) { animation-delay: .2s; } .live .bars rect:nth-child(3) { animation-delay: .4s; }
+.live .bars rect:nth-child(4) { animation-delay: .6s; } .live .bars rect:nth-child(5) { animation-delay: .8s; } .live .bars rect:nth-child(6) { animation-delay: 1s; }
+.live .caret, .live .cur { animation: blink 1s steps(2) infinite; }
+.live .scan { animation: sweep 3.6s linear infinite; }
+.live .det { animation: fade 3.6s var(--ease) infinite; }
+.live .det.d2 { animation-delay: .9s; }
+.live .prod { animation: bob 3s ease-in-out infinite; } .live .p2 { animation-delay: .4s; } .live .p3 { animation-delay: .8s; }
+.live .l { animation: type 7s steps(1) infinite; }
+.live .l2 { animation-delay: .8s; } .live .l3 { animation-delay: 1.5s; } .live .l4 { animation-delay: 2.4s; } .live .l5 { animation-delay: 3.2s; } .live .l6 { animation-delay: 3.9s; }
 @keyframes bus { to { transform: translate3d(-50%, 0, 0); } }
 @keyframes box { 0%, 12% { opacity: 0; transform: scale(1.15); } 22%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes bar { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
