@@ -1,6 +1,7 @@
 // Copy the shared parts into every page:
 //   styles.css (minified)  -> <style id="css">
 //   site.js (minified)     -> <script id="js">
+//   tools/nav.html         -> <header class="nav">
 //   tools/footer.html      -> <footer class="foot">
 // Inlining removes render-blocking requests on first load.
 // Run from the repo root after editing any of them:  node tools/inline.mjs
@@ -21,6 +22,7 @@ const css = readFileSync('styles.css', 'utf8')
 const js = execFileSync('npx', ['-y', 'esbuild@0.24.0', '--minify', '--loader=js', '--target=es2019'], { input: readFileSync('site.js') })
   .toString().trim();
 
+const nav = readFileSync('tools/nav.html', 'utf8').trim();
 const footer = readFileSync('tools/footer.html', 'utf8').trim();
 
 for (const page of PAGES) {
@@ -31,6 +33,7 @@ for (const page of PAGES) {
   };
   swap(/<style id="css">[\s\S]*?<\/style>/, `<style id="css">${css}</style>`, '<style id="css">');
   swap(/<script id="js">[\s\S]*?<\/script>/, `<script id="js">${js}</script>`, '<script id="js">');
+  swap(/<header class="nav"[\s\S]*?<\/header>/, nav, '<header class="nav">');
   swap(/<footer class="foot">[\s\S]*?<\/footer>/, footer, '<footer class="foot">');
   writeFileSync(page, html);
   console.log(`${page}: ${css.length} B CSS, ${js.length} B JS`);

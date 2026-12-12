@@ -42,6 +42,8 @@ JOBS = {
     "assets/src/alshhbaa-shop-m.webp": [260, 420],
     "assets/src/misbar-el-results.webp": [900, 1600],
     "assets/src/misbar-ir-cm.webp": [700, 1200],
+    "assets/src/sky-day.webp": [900, 1672],
+    "assets/src/sky-night.webp": [900, 1672],
 }
 # Extra sources passed on the command line as path=widths, e.g. for case-study figures
 for arg in sys.argv[1:]:
