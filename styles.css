@@ -411,6 +411,8 @@ p { margin: 0; }
 .panels .cap b { color: var(--ink); font-weight: 600; }
 .shots { display: grid; gap: 1.1rem; }
 .shots .phone { max-width: 260px; }
+.shots.pair { grid-template-columns: 1fr 1fr; gap: .8rem; }
+.shots.pair .fig { margin-top: 0; }
 .map { width: 100%; height: auto; display: block; }
 .map .bx { fill: var(--paper); stroke: var(--line-2); stroke-width: 1.5; }
 .map rect.bx { rx: 12px; }
