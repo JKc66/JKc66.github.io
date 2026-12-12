@@ -1,9 +1,14 @@
-// Copy styles.css, minified, into the <style id="css"> block of every page.
-// Inlining removes the render-blocking stylesheet request on first load.
-// Run from the repo root after editing styles.css:  node tools/inline.mjs
+// Copy the shared parts into every page:
+//   styles.css (minified)  -> <style id="css">
+//   site.js (minified)     -> <script id="js">
+//   tools/footer.html      -> <footer class="foot">
+// Inlining removes render-blocking requests on first load.
+// Run from the repo root after editing any of them:  node tools/inline.mjs
+// JS minifying uses esbuild through npx (fetched on first run).
 import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
-const PAGES = ['index.html', 'work/circuitvision/index.html'];
+const PAGES = ['index.html', '404.html', 'work/circuitvision/index.html', 'work/misbar/index.html', 'work/alshhbaa/index.html'];
 
 const css = readFileSync('styles.css', 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '')          // comments
@@ -13,10 +18,20 @@ const css = readFileSync('styles.css', 'utf8')
   .replace(/\(\s*([^)]*?)\s*\)/g, '($1)')
   .trim();
 
+const js = execFileSync('npx', ['-y', 'esbuild@0.24.0', '--minify', '--loader=js', '--target=es2019'], { input: readFileSync('site.js') })
+  .toString().trim();
+
+const footer = readFileSync('tools/footer.html', 'utf8').trim();
+
 for (const page of PAGES) {
-  const html = readFileSync(page, 'utf8');
-  const out = html.replace(/<style id="css">[\s\S]*?<\/style>/, () => `<style id="css">${css}</style>`);
-  if (out === html && !html.includes(`<style id="css">${css}</style>`)) throw new Error(`No <style id="css"> block in ${page}`);
-  writeFileSync(page, out);
-  console.log(`${page}: ${css.length} bytes of CSS inlined`);
+  let html = readFileSync(page, 'utf8');
+  const swap = (re, text, what) => {
+    if (!re.test(html)) throw new Error(`No ${what} in ${page}`);
+    html = html.replace(re, () => text);
+  };
+  swap(/<style id="css">[\s\S]*?<\/style>/, `<style id="css">${css}</style>`, '<style id="css">');
+  swap(/<script id="js">[\s\S]*?<\/script>/, `<script id="js">${js}</script>`, '<script id="js">');
+  swap(/<footer class="foot">[\s\S]*?<\/footer>/, footer, '<footer class="foot">');
+  writeFileSync(page, html);
+  console.log(`${page}: ${css.length} B CSS, ${js.length} B JS`);
 }

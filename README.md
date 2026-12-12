@@ -4,11 +4,13 @@ Personal site of Jawad Khan. Plain HTML and CSS, served by GitHub Pages behind C
 
 ## Editing
 
-- **Styles:** edit `styles.css`, then run `node tools/inline.mjs`. It copies the CSS, minified, into the `<style id="css">` block of `index.html` and `work/circuitvision/index.html`, so no stylesheet blocks the first paint.
-- **Images:** put the full-size source in `assets/`, add it to `JOBS` in `tools/images.py`, run `python3 tools/images.py`, and use the printed `assets/img/name-<width>.<hash>.webp` files in a `srcset`. A changed image always gets a new name.
+- **Shared parts:** edit `styles.css`, `site.js` or `tools/footer.html`, then run `node tools/inline.mjs`. It copies the CSS and JS, minified (JS through esbuild via npx), and the footer into every page listed in `PAGES` (home, the three case studies and `404.html`), so nothing blocks the first paint.
+- **Design:** "Signal Lab". One accent, smooth blue (`#7aa2ff` dark, `#2457d6` light), sharp corners, no gradients. Motion uses transform and opacity only and pauses off-screen.
+- **Images:** put the full-size source in `assets/` or `assets/src/`, add it to `JOBS` in `tools/images.py`, run `python3 tools/images.py`, and use the printed `assets/img/name-<width>.<hash>.webp` files in a `srcset`. A changed image always gets a new name.
 - **Fonts:** self-hosted in `assets/fonts/`, with a hash in each name.
 - **CV:** built from the `Jawad_CV` repo with RenderCV, then `./update_site_cv.sh` copies `cv.pdf` here and bumps the version in `cv/index.html`.
-- **Social preview:** `assets/og.png` is a screenshot of `tools/og.html` at 1200×630.
+- **Social preview:** `assets/og.png` is a screenshot of `tools/og.html` at 1200×630, served from the local server. Bump the `?v=` on `og:image` when it changes.
+- **404:** `404.html` is GitHub Pages' not-found page.
 
 ## Caching
 

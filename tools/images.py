@@ -21,7 +21,6 @@ OUT = ROOT / "assets" / "img"
 
 # source -> widths to make (never wider than the source)
 JOBS = {
-    "assets/circuit-sketch.webp": [480, 760, 960],
     "assets/whatsrecall.webp": [640, 1000],
     "assets/whatsrecall-mobile.webp": [240, 400],
     "assets/nadhir.webp": [400, 720],
@@ -32,6 +31,18 @@ JOBS = {
     "assets/logos/ium-mark.webp": [112],
     "assets/logos/kaust-academy-mark.webp": [76],
     "assets/logos/kaust-academy-mark-dark.webp": [76],
+    # Signal Lab redesign: hero scope image, CircuitVision phase one, Alshhbaa and Misbar figures
+    "assets/src/circuit-scope.webp": [480, 760, 960],
+    "assets/src/cv-p1-input.webp": [520, 980],
+    "assets/src/cv-p1-detect.webp": [520, 980],
+    "assets/src/cv-p1-crop.webp": [520, 980],
+    "assets/src/cv-p1-direction.webp": [520, 980],
+    "assets/src/alshhbaa-site.webp": [640, 1100],
+    "assets/src/alshhbaa-shop.webp": [640, 1100],
+    "assets/src/alshhbaa-site-m.webp": [260, 420],
+    "assets/src/alshhbaa-shop-m.webp": [260, 420],
+    "assets/src/misbar-el-results.webp": [900, 1600],
+    "assets/src/misbar-ir-cm.webp": [700, 1200],
 }
 # Extra sources passed on the command line as path=widths, e.g. for case-study figures
 for arg in sys.argv[1:]:
