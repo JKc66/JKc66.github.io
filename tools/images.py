@@ -42,9 +42,10 @@ JOBS = {
     "assets/src/alshhbaa-shop-m.webp": [260, 420],
     "assets/src/misbar-el-results.webp": [900, 1600],
     "assets/src/misbar-ir-cm.webp": [700, 1200],
-    "assets/src/sky-day.webp": [900, 1672],
-    "assets/src/sky-night.webp": [900, 1672],
 }
+# Already-compressed photos served byte for byte at full size: re-encoding them
+# only loses detail, and the hero needs every pixel on high-density phones
+COPY = ["assets/src/sky-day.webp", "assets/src/sky-night.webp"]
 # Extra sources passed on the command line as path=widths, e.g. for case-study figures
 for arg in sys.argv[1:]:
     path, widths = arg.split("=")
@@ -69,6 +70,15 @@ def main() -> None:
             name = f"{stem}-{w}.{digest}.webp"
             (OUT / name).write_bytes(data)
             print(f"{name}\t{w}x{h}\t{len(data) // 1024} KiB")
+    for src in COPY:
+        data = (ROOT / src).read_bytes()
+        w = Image.open(ROOT / src).width
+        stem = pathlib.Path(src).stem
+        for old in OUT.glob(f"{stem}-*.webp"):
+            old.unlink()
+        name = f"{stem}-{w}.{hashlib.sha256(data).hexdigest()[:8]}.webp"
+        (OUT / name).write_bytes(data)
+        print(f"{name}\t{w}w\t{len(data) // 1024} KiB (copied)")
 
 
 if __name__ == "__main__":

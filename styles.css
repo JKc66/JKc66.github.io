@@ -31,14 +31,15 @@
   --hand: "Caveat", "Segoe Script", cursive;
   --wrap: 1120px;
   --pad: clamp(1.15rem, 5vw, 2rem);
-  --sky: url(/assets/img/sky-day-900.1f7b74ab.webp);
+  --sky: url(/assets/img/sky-day-1672.990f4a99.webp);
+  --sky-x: calc(100vw - 968px); --sky-top: #4aa0c6;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
   --canvas: #111111; --paper: #1a1a19; --ink: #f7f6f3; --ink-2: #d6d4cf; --muted: #a1a1aa;
   --line: rgba(247, 246, 243, .1); --line-2: rgba(247, 246, 243, .2); --accent: #7aa2ff; --bolt-ink: #facc15;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 40px -16px rgba(0, 0, 0, .6);
-  --sky: url(/assets/img/sky-night-900.b0010fc2.webp);
+  --sky: url(/assets/img/sky-night-1672.15884e43.webp); --sky-x: calc(100vw - 1004px); --sky-top: #08121e;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -46,18 +47,10 @@
     --canvas: #111111; --paper: #1a1a19; --ink: #f7f6f3; --ink-2: #d6d4cf; --muted: #a1a1aa;
     --line: rgba(247, 246, 243, .1); --line-2: rgba(247, 246, 243, .2); --accent: #7aa2ff; --bolt-ink: #facc15;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 40px -16px rgba(0, 0, 0, .6);
-    --sky: url(/assets/img/sky-night-900.b0010fc2.webp);
+    --sky: url(/assets/img/sky-night-1672.15884e43.webp); --sky-x: calc(100vw - 1004px); --sky-top: #08121e;
     color-scheme: dark;
   }
 }
-@media (min-width: 900px) {
-  :root { --sky: url(/assets/img/sky-day-1672.74726909.webp); }
-  :root[data-theme="dark"] { --sky: url(/assets/img/sky-night-1672.d63f9868.webp); }
-}
-@media (min-width: 900px) and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --sky: url(/assets/img/sky-night-1672.d63f9868.webp); }
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
 body { margin: 0; font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--canvas); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -110,6 +103,21 @@ p { margin: 0; }
 /* ---------- Hero: mountains above the clouds, by day and by night ---------- */
 .hero { position: relative; isolation: isolate; overflow: hidden; margin-top: -4.1rem; padding: 6.5rem var(--pad) 0; min-height: 100svh; display: flex; flex-direction: column; }
 .sky { position: absolute; inset: 0; z-index: -2; background: var(--sky) center 70% / cover no-repeat; animation: drift 40s ease-in-out infinite alternate; }
+/* Phones: the photo only covers the top of the hero, so it is scaled up far less
+   (sharper), and it is framed on the right where the sun, the moon and the peak are */
+@media (max-width: 719px) {
+  /* 640px tall photo, set 84px down: the sun (day) or moon (night) lands to the right of the name */
+  .sky { bottom: auto; height: 724px; background: var(--sky-top) var(--sky) var(--sky-x) 84px / auto 640px no-repeat;
+    -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent);
+    animation-name: drift-sm; }
+  .hero::after { background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--canvas) 30%, transparent) 0%,
+    color-mix(in srgb, var(--canvas) 10%, transparent) 30%,
+    color-mix(in srgb, var(--canvas) 45%, transparent) 60%,
+    var(--canvas) 85%); }
+  .name, .title { text-shadow: 0 1px 18px color-mix(in srgb, var(--canvas) 70%, transparent); }
+}
+@keyframes drift-sm { from { transform: scale(1.02); } to { transform: scale(1.05) translate3d(-1%, 0, 0); } }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(to bottom,
