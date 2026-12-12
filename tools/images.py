@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Make the responsive, content-hashed images the site serves.
+
+Sources live in assets/ (full size). Output goes to assets/img/ as
+name-<width>.<hash>.webp, so a changed picture always gets a new URL and the
+files can be cached for a year. Run from the repo root:
+
+    python3 tools/images.py
+
+It prints the file names; paste any that changed into the HTML.
+"""
+import hashlib
+import io
+import pathlib
+import sys
+
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "assets" / "img"
+
+# source -> widths to make (never wider than the source)
+JOBS = {
+    "assets/circuit-sketch.webp": [480, 760, 960],
+    "assets/whatsrecall.webp": [640, 1000],
+    "assets/whatsrecall-mobile.webp": [240, 400],
+    "assets/nadhir.webp": [400, 720],
+    "assets/glide.webp": [220, 330],
+    "assets/iu-table.webp": [400, 720],
+    "assets/pitex.webp": [400, 720],
+    "assets/logos/alshhbaa-mark.webp": [144],
+    "assets/logos/ium-mark.webp": [112],
+    "assets/logos/kaust-academy-mark.webp": [76],
+    "assets/logos/kaust-academy-mark-dark.webp": [76],
+}
+# Extra sources passed on the command line as path=widths, e.g. for case-study figures
+for arg in sys.argv[1:]:
+    path, widths = arg.split("=")
+    JOBS[path] = [int(w) for w in widths.split(",")]
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    for src, widths in JOBS.items():
+        im = Image.open(ROOT / src if not src.startswith("/") else src)
+        im = im.convert("RGBA") if im.mode in ("P", "LA") else im
+        stem = pathlib.Path(src).stem
+        for w in widths:
+            w = min(w, im.width)
+            h = round(im.height * w / im.width)
+            buf = io.BytesIO()
+            im.resize((w, h), Image.LANCZOS).save(buf, "WEBP", quality=78, method=6)
+            data = buf.getvalue()
+            digest = hashlib.sha256(data).hexdigest()[:8]
+            for old in OUT.glob(f"{stem}-{w}.*.webp"):
+                old.unlink()
+            name = f"{stem}-{w}.{digest}.webp"
+            (OUT / name).write_bytes(data)
+            print(f"{name}\t{w}x{h}\t{len(data) // 1024} KiB")
+
+
+if __name__ == "__main__":
+    main()
