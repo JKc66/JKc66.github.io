@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-const PAGES = ['index.html', '404.html', 'work/circuitvision/index.html', 'work/misbar/index.html', 'work/alshhbaa/index.html'];
+const PAGES = ['index.html', '404.html', 'work/circuitvision/index.html', 'work/misbar/index.html', 'work/alshhbaa/index.html', 'work/nadhir/index.html'];
 
 const css = readFileSync('styles.css', 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '')          // comments

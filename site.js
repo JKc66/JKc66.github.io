@@ -22,18 +22,24 @@
   const nav = document.querySelector('.nav');
   if (nav) { const s = () => nav.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', s, { passive: true }); s(); }
 
-  // Count up the bigger figures in the hero
-  document.querySelectorAll('[data-n]').forEach(el => {
-    const n = +el.dataset.n;
-    if (n < 5) return;
-    const t0 = performance.now() + 500;
-    const step = now => {
-      const k = Math.max(0, Math.min(1, (now - t0) / 1400));
-      el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    el.textContent = 0; requestAnimationFrame(step);
-  });
+  // Phones: tuck the section row away while scrolling down, bring it back on the way up
+  if (nav) {
+    let last = scrollY;
+    addEventListener('scroll', () => {
+      const y = scrollY, d = y - last;
+      if (Math.abs(d) < 6) return;
+      nav.classList.toggle('tuck', d > 0 && y > 160);
+      last = y;
+    }, { passive: true });
+  }
+
+  // Click-to-load embeds (nothing from the other site loads until asked)
+  document.querySelectorAll('[data-embed]').forEach(b => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = b.dataset.embed; f.title = b.dataset.title || ''; f.loading = 'lazy';
+    f.setAttribute('allowtransparency', 'true'); f.setAttribute('scrolling', 'no');
+    b.replaceWith(f);
+  }));
 
   // Reveal on scroll. Threshold 0 so tall blocks on phones still show.
   const items = document.querySelectorAll('.reveal');

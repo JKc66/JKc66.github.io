@@ -37,6 +37,24 @@ main{max-width:900px;margin:0 auto;padding:1rem var(--pad) 2rem}
 .load{display:grid;place-items:center;min-height:60vh;color:var(--muted);text-align:center;padding:2rem;border:1px dashed var(--line-2);border-radius:var(--r)}
 .load a{color:var(--ink)}
 @media (max-width:599px){main{padding:0 0 1rem}.page{border:0;border-radius:0}}
+.cv{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.15rem 1.6rem;font-size:.98rem;line-height:1.55}
+.cv .nm{font:600 1.9rem/1.1 "DM Sans",Arial,sans-serif;letter-spacing:-.02em}
+.cv .hl{margin:.3rem 0 0;font-size:1.05rem;color:var(--muted)}
+.cv .ct{margin:.8rem 0 0;display:flex;flex-wrap:wrap;gap:.15rem .9rem;font-size:.92rem}
+.cv .ct a,.cv .ct span{display:inline-flex;align-items:center;min-height:32px}
+.cv h2{margin:1.6rem 0 .5rem;padding-bottom:.3rem;border-bottom:1px solid var(--line-2);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cv h3{margin:1rem 0 0;font-size:1rem;font-weight:400;line-height:1.4}
+.cv h3 b{font-weight:600}
+.cv .mt{margin:.1rem 0 0;font-size:.86rem;color:var(--muted)}
+.cv p{margin:.4rem 0 0}
+.cv ul{margin:.35rem 0 0;padding-left:1.1rem}
+.cv li+li{margin-top:.3rem}
+.cv li::marker{color:var(--accent)}
+.cv a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.cv a:hover{text-decoration-color:var(--accent)}
+.cv [dir=rtl]{text-align:right}
+@media (max-width:599px){.cv{border:0;border-radius:0;padding:1.2rem 1.1rem 1.6rem}}
+
 </style>
 </head>
 <body>
@@ -63,9 +81,91 @@ addEventListener('DOMContentLoaded', () => {
   const fail = () => { load.innerHTML = 'The CV could not be shown here. <a href="' + fresh + '">Open the PDF</a>'; };
   if (!window.pdfjsLib) return fail();
   pdfjsLib.GlobalWorkerOptions.workerSrc = '/cv/pdfjs/pdf.worker.min.js';
-  let doc, lastW = 0;
-  const render = async () => {
-    const w = box.clientWidth; if (!doc || Math.abs(w - lastW) < 40) return; lastW = w;
+  let doc, lastW = 0, mode = '';
+  const REFLOW = 700; // narrower screens get the CV as text, wider ones the page itself
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // Phones: rebuild the CV as readable text from the same PDF, so it always matches the download
+  const reflow = async () => {
+    const lines = [], links = [];
+    let pageW = 595, fontChars = {};
+    for (let n = 1; n <= doc.numPages; n++) {
+      const page = await doc.getPage(n);
+      pageW = page.getViewport({ scale: 1 }).width;
+      const anns = (await page.getAnnotations()).filter(a => a.subtype === 'Link' && a.url);
+      const items = (await page.getTextContent()).items.filter(t => t.str.trim()).map(t => {
+        const x = t.transform[4], y = t.transform[5], h = Math.abs(t.transform[3]) || t.height;
+        const cx = x + t.width / 2, cy = y + h * .3;
+        const a = anns.find(a => cx >= a.rect[0] && cx <= a.rect[2] && cy >= a.rect[1] - 2 && cy <= a.rect[3] + 2);
+        fontChars[t.fontName] = (fontChars[t.fontName] || 0) + t.str.length;
+        return { x, y: y - n * 2000, w: t.width, h, f: t.fontName, s: t.str, url: a ? a.url : '' };
+      }).sort((a, b) => b.y - a.y || a.x - b.x);
+      items.forEach(it => {
+        const ln = lines.find(l => Math.abs(l.y - it.y) < 2);
+        ln ? ln.items.push(it) : lines.push({ y: it.y, items: [it] });
+      });
+    }
+    lines.sort((a, b) => b.y - a.y).forEach(l => l.items.sort((a, b) => a.x - b.x));
+    const body = Object.keys(fontChars).sort((a, b) => fontChars[b] - fontChars[a])[0];
+    // Text of a run of items: spaces where the PDF left a gap, bold and links kept
+    const html = its => {
+      let out = '', end = null, open = '';
+      its.forEach(it => {
+        const t = esc(it.s.replace(/\s+/g, ' ').trim());
+        const gap = end !== null && it.x - end > 1.2 ? ' ' : '';
+        if (open !== it.url) { if (open) out += '</a>'; out += gap; if (it.url) out += '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">'; open = it.url; }
+        else out += gap;
+        out += it.f !== body ? '<b>' + t + '</b>' : t;
+        end = it.x + it.w;
+      });
+      if (open) out += '</a>';
+      return out.replace(/<\/b>(\s*)<b>/g, '$1').trim();
+    };
+    const out = [];
+    let list = null, ent = null, para = null;
+    const close = () => { if (list) out.push('<ul>' + list.map(li => '<li>' + li + '</li>').join('') + '</ul>'); list = null; if (para) out.push('<p>' + para + '</p>'); para = null; };
+    lines.forEach(l => {
+      // split off text set at the right edge: dates and places
+      let left = l.items, right = [];
+      for (let i = 1; i < l.items.length; i++) {
+        const p = l.items[i - 1], c = l.items[i];
+        if (c.x > pageW * .62 && c.x - (p.x + p.w) > 25) { left = l.items.slice(0, i); right = l.items.slice(i); break; }
+      }
+      const first = left[0], size = first.h, rightTxt = right.map(r => r.s.trim()).join(' ');
+      const text = left.map(i => i.s).join('').trim();
+      if (size > 15) { close(); out.push('<p class="nm">' + esc(text) + '</p>'); return; }
+      if (size > 10 && first.f !== body && first.x < pageW * .1) { close(); out.push('<h2>' + esc(text) + '</h2>'); ent = null; return; }
+      if (size > 10) { close(); out.push('<p class="hl">' + html(left) + '</p>'); return; }
+      if (size < 9.2) { close(); out.push('<p class="ct">' + left.filter(i => i.s.trim() !== '·').map(i => i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.s.trim()) + '</a>' : '<span>' + esc(i.s.trim()) + '</span>').join('') + '</p>'); return; }
+      if (text === '•' || text.startsWith('•')) {
+        const rest = text === '•' ? left.slice(1) : left;
+        if (rest === left) rest[0] = Object.assign({}, rest[0], { s: rest[0].s.replace(/^•\s*/, '') });
+        if (para) { out.push('<p>' + para + '</p>'); para = null; }
+        (list = list || []).push(html(rest));
+        if (rightTxt && ent) ent.meta.push(esc(rightTxt));
+        return;
+      }
+      const cont = list && first.x > pageW * .09;
+      if (cont) { list[list.length - 1] += ' ' + html(left); if (rightTxt && ent) ent.meta.push(esc(rightTxt)); return; }
+      if (first.f !== body && !/:\s*$/.test(first.s)) {
+        close();
+        ent = { meta: rightTxt ? [esc(rightTxt)] : [] };
+        out.push(ent);
+        ent.head = html(left);
+        return;
+      }
+      if (first.f !== body) { close(); out.push('<p>' + html(left) + '</p>'); return; }
+      if (list) close();
+      para = para ? para + ' ' + html(left) : html(left);
+    });
+    close();
+    const cv = document.createElement('article'); cv.className = 'cv';
+    cv.innerHTML = out.map(o => typeof o === 'string' ? o : '<h3>' + o.head + '</h3>' + (o.meta.length ? '<p class="mt">' + o.meta.join(' · ') + '</p>' : '')).join('')
+      .replace(/(<a href="([^"]+)"[^>]*>)((?:(?!<\/a>).)*)<\/a>(\s*)<a href="\2"[^>]*>/g, '$1$3$4');
+    box.replaceChildren(cv);
+  };
+
+  const pages = async w => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     const frag = document.createDocumentFragment();
     for (let n = 1; n <= doc.numPages; n++) {
@@ -115,6 +215,13 @@ addEventListener('DOMContentLoaded', () => {
       frag.appendChild(wrap);
     }
     box.replaceChildren(frag);
+  };
+  const render = async () => {
+    const w = box.clientWidth; if (!doc) return;
+    const m = innerWidth < REFLOW ? 'text' : 'pages';
+    if (m === mode && (m === 'text' || Math.abs(w - lastW) < 40)) return;
+    mode = m; lastW = w;
+    try { m === 'text' ? await reflow() : await pages(w); } catch (e) { if (m === 'text') { mode = 'pages'; await pages(w); } else throw e; }
   };
   pdfjsLib.getDocument(fresh).promise.then(d => { doc = d; return render(); }).catch(fail);
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 250); });
