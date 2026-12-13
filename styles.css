@@ -667,7 +667,7 @@ html { -webkit-tap-highlight-color: transparent; }
 [dir="rtl"] svg { direction: ltr; } /* drawings keep their left-to-right layout */
 [dir="rtl"] .foot nav a::after { left: .2rem; right: calc(6px + .65rem); transform-origin: right; }
 [dir="rtl"] .ic:has(use[href="#i-arrow"]) { transform: scaleX(-1); }
-[dir="rtl"] main p a, [dir="rtl"] .roles time { unicode-bidi: isolate; white-space: nowrap; } /* Latin names and dates stay whole inside Arabic lines */
+[dir="rtl"] main p a, [dir="rtl"] main p bdi, [dir="rtl"] .roles time { unicode-bidi: isolate; white-space: nowrap; } /* Latin names and dates stay whole inside Arabic lines */
 /* case studies: a small terminal block */
 .cs .term { margin: 0; padding: 1.1rem 1.2rem; border-radius: 16px; overflow-x: auto; background: #111; color: #d6d4cf; border: 1px solid var(--line); font: 500 .8rem/1.75 var(--mono); white-space: pre; text-align: left; }
 .cs .term b { color: #facc15; font-weight: 500; } .cs .term i { font-style: normal; color: #7aa2ff; } .cs .term .c { color: #8a8a8a; }
