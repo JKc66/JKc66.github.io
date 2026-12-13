@@ -132,7 +132,22 @@ document.querySelectorAll('[data-top]').forEach(a => a.addEventListener('click',
 // footer: start its animations when it comes into view; a soft glow follows the pointer
 (() => {
   const f = document.querySelector('.foot'); if (!f) return;
-  if (!('IntersectionObserver' in window)) { f.classList.add('on'); return; }
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.classList.add('on'); o.disconnect(); } }, { threshold: .2 }).observe(f);
+  if (!('IntersectionObserver' in window)) { f.classList.add('on'); f.querySelector('.sig')?.classList.add('go'); return; }
+  const sig = f.querySelector('.sig');
+  const sign = () => { if (!sig) return; sig.classList.remove('go'); void sig.getBoundingClientRect(); sig.classList.add('go'); };
+  f.querySelector('.sigbtn')?.addEventListener('click', sign);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.classList.add('on'); sign(); o.disconnect(); } }, { threshold: .2 }).observe(f);
   f.addEventListener('pointermove', e => { const r = f.getBoundingClientRect(); f.style.setProperty('--mx', (e.clientX - r.left) + 'px'); f.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
+})();
+
+// footer trace: a pulse runs along the line after JK is signed, then now and then, and on hover or tap
+(() => {
+  const t = document.querySelector('[data-trace]'); if (!t || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const f = t.closest('.foot'); let busy = false, loop;
+  const fire = () => { if (busy) return; busy = true; t.classList.remove('go'); void t.getBoundingClientRect(); t.classList.add('go'); setTimeout(() => { busy = false; }, 2200); };
+  f.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') fire(); });
+  t.addEventListener('click', fire);
+  t.addEventListener('pointerenter', fire);
+  if (!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => { clearInterval(loop); clearTimeout(t._d); if (e.isIntersecting) { t._d = setTimeout(fire, f.classList.contains('on') ? 300 : 3100); loop = setInterval(fire, 6500); } }, { threshold: .2 }).observe(f);
 })();

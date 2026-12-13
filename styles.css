@@ -362,7 +362,21 @@ p { margin: 0; }
 
 /* ---------- Footer ---------- */
 .foot { padding: 2.4rem var(--pad) 2.6rem; text-align: center; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); }
-.foot .sig { display: block; font: 700 3rem/1 var(--hand); color: var(--muted); }
+.sigbtn { display: block; margin: 0 auto; padding: .2rem .6rem; border: 0; background: none; color: var(--muted); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.foot .sig { display: block; width: auto; height: 4.2rem; overflow: visible; }
+.ecg { display: block; width: min(320px, 86%); height: 40px; margin: .9rem auto .2rem; overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ecg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ecg .base { stroke: var(--line-2); stroke-width: 1.5; }
+.ecg .run { stroke: var(--bolt); stroke-width: 2.4; stroke-dasharray: .16 1.3; stroke-dashoffset: .16; opacity: 0; filter: drop-shadow(0 0 4px var(--bolt)); }
+.ecg circle { fill: var(--canvas); stroke: var(--line-2); stroke-width: 1.5; }
+.ecg.go .run { animation: run 1.7s cubic-bezier(.45, 0, .3, 1); }
+.ecg.go .n1 { animation: lit .7s ease-out; }
+.ecg.go .n2 { animation: lit .8s ease-out 1.45s; }
+.ecg .blip { stroke: var(--bolt); stroke-width: 2; opacity: 0; filter: drop-shadow(0 0 6px var(--bolt)); }
+.ecg.go .blip { animation: blip 1.7s linear; }
+@keyframes blip { 0%, 42% { opacity: 0; } 55%, 68% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes run { 0% { stroke-dashoffset: .16; opacity: 1; } 88% { opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes lit { 0%, 100% { fill: var(--canvas); stroke: var(--line-2); } 25% { fill: var(--bolt); stroke: var(--bolt); } }
 .foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4rem; margin-top: .8rem; }
 .foot nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 .2rem; color: var(--ink-2); text-decoration: none; }
 .foot nav a:hover { color: var(--accent); }
@@ -605,15 +619,20 @@ html { -webkit-tap-highlight-color: transparent; }
 .foot:hover::after { opacity: 1; }
 .foot.on::before { animation: wire 3.6s cubic-bezier(.5, 0, .5, 1) .3s infinite; }
 @keyframes wire { to { transform: translateX(calc(100vw + 20px)); } }
-.js .foot .sig { clip-path: inset(0 100% 0 0); }
-.foot .sig { transition: clip-path 1.1s cubic-bezier(.6, 0, .2, 1), color .3s; }
-.js .foot.on .sig { clip-path: inset(0 0 0 0); }
-.foot .sig:hover { color: var(--bolt-ink); }
-.foot nav a, .foot .totop, .foot p { transition: opacity .5s, transform .5s, color .2s; }
-.js .foot nav a, .js .foot .totop, .js .foot p { opacity: 0; transform: translateY(8px); }
-.js .foot.on nav a, .js .foot.on .totop, .js .foot.on p { opacity: 1; transform: none; }
+.js .foot .sig [pathLength] { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.foot .sig.go .s1 { animation: sign 1.1s cubic-bezier(.45, 0, .35, 1) .3s forwards; }
+.foot .sig.go .s2 { animation: sign .45s ease-in-out 1.55s forwards; }
+.foot .sig.go .s3 { animation: sign .4s ease-in-out 2.1s forwards; }
+.foot .sig.go .s4 { animation: sign .45s ease-out 2.55s forwards; }
+@keyframes sign { to { stroke-dashoffset: 0; } }
+.sigbtn { transition: color .3s; }
+.sigbtn:hover, .sigbtn:focus-visible { color: var(--bolt-ink); }
+.foot .ecg, .foot nav a, .foot .totop, .foot p { transition: opacity .5s, transform .5s, color .2s; }
+.js .foot .ecg, .js .foot nav a, .js .foot .totop, .js .foot p { opacity: 0; transform: translateY(8px); }
+.js .foot.on .ecg, .js .foot.on nav a, .js .foot.on .totop, .js .foot.on p { opacity: 1; transform: none; }
 .foot.on nav a:nth-child(1) { transition-delay: .5s, .5s, 0s; } .foot.on nav a:nth-child(2) { transition-delay: .6s, .6s, 0s; }
 .foot.on nav a:nth-child(3) { transition-delay: .7s, .7s, 0s; } .foot.on nav a:nth-child(4) { transition-delay: .8s, .8s, 0s; }
+.foot.on .ecg { transition-delay: 1s, 1s, 0s; }
 .foot.on .totop, .foot.on p { transition-delay: .9s, .9s, 0s; }
 .foot nav a { position: relative; gap: .45rem; }
 .foot nav a::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--line-2); transition: background .2s, box-shadow .2s; }
@@ -624,7 +643,8 @@ html { -webkit-tap-highlight-color: transparent; }
 @keyframes nudge { to { transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) {
   .foot.on::before { animation: none; }
-  .js .foot .sig, .js .foot nav a, .js .foot .totop, .js .foot p { clip-path: none; opacity: 1; transform: none; transition: none; }
+  .js .foot .sig [pathLength] { stroke-dashoffset: 0; animation: none !important; }
+  .js .foot .ecg, .js .foot nav a, .js .foot .totop, .js .foot p { clip-path: none; opacity: 1; transform: none; transition: none; }
 }
 
 /* language switch */
@@ -647,3 +667,9 @@ html { -webkit-tap-highlight-color: transparent; }
 [dir="rtl"] svg { direction: ltr; } /* drawings keep their left-to-right layout */
 [dir="rtl"] .foot nav a::after { left: .2rem; right: calc(6px + .65rem); transform-origin: right; }
 [dir="rtl"] .ic:has(use[href="#i-arrow"]) { transform: scaleX(-1); }
+[dir="rtl"] main p a, [dir="rtl"] .roles time { unicode-bidi: isolate; white-space: nowrap; } /* Latin names and dates stay whole inside Arabic lines */
+/* case studies: a small terminal block */
+.cs .term { margin: 0; padding: 1.1rem 1.2rem; border-radius: 16px; overflow-x: auto; background: #111; color: #d6d4cf; border: 1px solid var(--line); font: 500 .8rem/1.75 var(--mono); white-space: pre; text-align: left; }
+.cs .term b { color: #facc15; font-weight: 500; } .cs .term i { font-style: normal; color: #7aa2ff; } .cs .term .c { color: #8a8a8a; }
+@media (max-width: 599px) { .cs .term { font-size: .62rem; padding: 1rem .9rem; } .cs .term i { display: block; padding-left: 5ch; } }
+.cs code { font: 500 .85em var(--mono); padding: .05em .35em; border-radius: 6px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--ink); }
