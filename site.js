@@ -129,22 +129,44 @@
 // Back to top
 document.querySelectorAll('[data-top]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
 
-// footer: start its animations when it comes into view; a soft glow follows the pointer
+// footer: JK gets signed stroke by stroke when it comes into view; a soft glow follows the pointer or finger
 (() => {
   const f = document.querySelector('.foot'); if (!f) return;
-  if (!('IntersectionObserver' in window)) { f.classList.add('on'); f.querySelector('.sig')?.classList.add('go'); return; }
   const sig = f.querySelector('.sig');
-  const sign = () => { if (!sig) return; sig.classList.remove('go'); void sig.getBoundingClientRect(); sig.classList.add('go'); };
+  // SMIL inside the mask: repaints in every browser, and plays even with reduced motion on
+  const T = 3.4, steps = [['s1', .3, 1.45, '.45 0 .35 1'], ['s2', 1.6, 2.1, '.42 0 .58 1'], ['s3', 2.2, 2.65, '.42 0 .58 1'], ['s4', 2.75, 3.3, '0 0 .58 1']];
+  const anims = [];
+  if (sig) for (const [c, t0, t1, ease] of steps) {
+    const path = sig.querySelector('.' + c); if (!path) continue;
+    path.setAttribute('stroke-dashoffset', '1');
+    const an = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+    const k = v => (v / T).toFixed(4);
+    Object.entries({ attributeName: 'stroke-dashoffset', values: '1;1;0;0', keyTimes: `0;${k(t0)};${k(t1)};1`, calcMode: 'spline', keySplines: `0 0 1 1;${ease};0 0 1 1`, dur: T + 's', begin: 'indefinite', fill: 'freeze' }).forEach(([n, v]) => an.setAttribute(n, v));
+    path.appendChild(an); anims.push(an);
+  }
+  const sign = () => anims.forEach(a => { try { a.beginElement(); } catch (e) {} });
+  if (anims.length && !anims[0].beginElement) sig.querySelectorAll('[pathLength]').forEach(x => x.setAttribute('stroke-dashoffset', '0'));
   f.querySelector('.sigbtn')?.addEventListener('click', sign);
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.classList.add('on'); sign(); o.disconnect(); } }, { threshold: .2 }).observe(f);
-  f.addEventListener('pointermove', e => { const r = f.getBoundingClientRect(); f.style.setProperty('--mx', (e.clientX - r.left) + 'px'); f.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
+  if (!('IntersectionObserver' in window)) { f.classList.add('on'); sign(); return; }
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.classList.add('on'); o.disconnect(); } }, { threshold: .15 }).observe(f);
+  if (sig) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { sign(); o.disconnect(); } }, { threshold: .9 }).observe(sig);
+  const at = (x, y) => { const r = f.getBoundingClientRect(); f.style.setProperty('--mx', (x - r.left) + 'px'); f.style.setProperty('--my', (y - r.top) + 'px'); };
+  f.addEventListener('pointermove', e => at(e.clientX, e.clientY), { passive: true });
+  let off;
+  const touch = e => { const t = e.touches[0]; if (!t) return; at(t.clientX, t.clientY); clearTimeout(off); f.classList.add('touch'); };
+  f.addEventListener('touchstart', touch, { passive: true });
+  f.addEventListener('touchmove', touch, { passive: true });
+  f.addEventListener('touchend', () => { clearTimeout(off); off = setTimeout(() => f.classList.remove('touch'), 900); }, { passive: true });
 })();
 
 // footer trace: a pulse runs along the line after JK is signed, then now and then, and on hover or tap
 (() => {
-  const t = document.querySelector('[data-trace]'); if (!t || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const t = document.querySelector('[data-trace]'); if (!t) return;
   const f = t.closest('.foot'); let busy = false, loop;
-  const fire = () => { if (busy) return; busy = true; t.classList.remove('go'); void t.getBoundingClientRect(); t.classList.add('go'); setTimeout(() => { busy = false; }, 2200); };
+  const leds = [...f.querySelectorAll('nav a')];
+  const chase = () => leds.forEach((a, i) => { setTimeout(() => a.classList.add('lit'), i * 150); setTimeout(() => a.classList.remove('lit'), i * 150 + 520); });
+  const fire = () => { if (busy) return; busy = true; t.classList.remove('go'); void t.getBoundingClientRect(); t.classList.add('go'); setTimeout(chase, 1500); setTimeout(() => { busy = false; }, 2200); };
+  f.addEventListener('touchstart', e => { if (!e.target.closest('a, button')) fire(); }, { passive: true });
   f.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') fire(); });
   t.addEventListener('click', fire);
   t.addEventListener('pointerenter', fire);
