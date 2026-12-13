@@ -314,7 +314,7 @@ document.querySelectorAll("[data-top]").forEach((a) =>
   const f = t.closest(".foot");
   let busy = false,
     loop;
-  const leds = [...f.querySelectorAll("nav a")];
+  const leds = [...f.querySelectorAll("nav a:not(.totop)")];
   const chase = () =>
     leds.forEach((a, i) => {
       setTimeout(() => a.classList.add("lit"), i * 150);

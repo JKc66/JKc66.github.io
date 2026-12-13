@@ -2939,11 +2939,11 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
 }
 
 /* footer: back to top on phones */
-.foot .totop {
+.foot nav .totop {
   display: none;
 }
 @media (max-width: 719px) {
-  .foot .totop {
+  .foot nav .totop {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -2952,7 +2952,7 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
     color: var(--ink-2);
     text-decoration: none;
   }
-  .foot .totop .ic {
+  .foot nav .totop .ic {
     width: 0.95em;
     height: 0.95em;
   }
@@ -3075,11 +3075,11 @@ html {
 .foot.on p {
   transition-delay: 0.9s, 0.9s, 0s;
 }
-.foot nav a {
+.foot nav a:not(.totop) {
   position: relative;
   gap: 0.45rem;
 }
-.foot nav a::before {
+.foot nav a:not(.totop)::before {
   content: "";
   width: 6px;
   height: 6px;
@@ -3089,7 +3089,7 @@ html {
     background 0.2s,
     box-shadow 0.2s;
 }
-.foot nav a::after {
+.foot nav a:not(.totop)::after {
   content: "";
   position: absolute;
   left: calc(6px + 0.65rem);
@@ -3101,15 +3101,15 @@ html {
   transform-origin: left;
   transition: transform 0.25s;
 }
-.foot nav a:hover::before,
-.foot nav a:focus-visible::before,
-.foot nav a.lit::before,
-.foot nav a:active::before {
+.foot nav a:not(.totop):hover::before,
+.foot nav a:not(.totop):focus-visible::before,
+.foot nav a:not(.totop).lit::before,
+.foot nav a:not(.totop):active::before {
   background: var(--bolt);
   box-shadow: 0 0 8px var(--bolt);
 }
-.foot nav a:hover::after,
-.foot nav a:focus-visible::after {
+.foot nav a:not(.totop):hover::after,
+.foot nav a:not(.totop):focus-visible::after {
   transform: scaleX(1);
 }
 .foot .totop:hover .ic {
@@ -3195,7 +3195,7 @@ html {
 [dir="rtl"] svg {
   direction: ltr;
 } /* drawings keep their left-to-right layout */
-[dir="rtl"] .foot nav a::after {
+[dir="rtl"] .foot nav a:not(.totop)::after {
   left: 0.2rem;
   right: calc(6px + 0.65rem);
   transform-origin: right;
