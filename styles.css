@@ -425,15 +425,10 @@ p { margin: 0; }
 .cs .fig .fr svg { width: 100%; height: auto; display: block; }
 
 /* ---------- 404 ---------- */
-.lost { min-height: 70vh; display: grid; align-content: center; padding: 3rem var(--pad); text-align: center; }
-.lost h1 { margin-top: .6rem; font-family: var(--serif); font-size: clamp(2.6rem, 10vw, 4.6rem); line-height: 1; letter-spacing: -.03em; }
-.lost .sub, .lost .title { margin-inline: auto; }
-.lost .cta { justify-content: center; }
-.wave { display: block; width: 100%; max-width: 640px; height: 90px; margin: 2rem auto 0; border-radius: 16px; border: 1px solid var(--line); background: var(--paper); overflow: hidden; }
-.wave .gr { stroke: var(--line); stroke-width: 1; }
-.wave .flat { fill: none; stroke: var(--accent); stroke-width: 2; }
-.wave .run { animation: run 3.2s linear infinite; }
-@keyframes run { to { transform: translate3d(-400px, 0, 0); } }
+/* 404: the home hero's sky, with the content centred in it */
+.lost .hero-in { justify-content: center; padding-bottom: 14vh; }
+.lost .name { font-size: clamp(3rem, 11vw, 6.5rem); }
+.lost .cta { margin-top: 2rem; }
 
 /* ---------- Motion ---------- */
 .js .reveal { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .9s var(--ease), transform .9s var(--ease); }
@@ -548,7 +543,7 @@ p { margin: 0; }
   .cta { gap: .45rem; }
   .cta .btn { padding-inline: .95rem; }
   .cta .btn.icon { padding: 0; }
-  .hero .cta .btn.ghost:not(.icon) { display: none; }
+  .hero:not(.lost) .cta .btn.ghost:not(.icon) { display: none; }
   .contact .cta { display: grid; grid-template-columns: 1fr; width: min(100%, 20rem); margin-inline: auto; }
 }
 
