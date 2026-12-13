@@ -399,7 +399,7 @@ p { margin: 0; }
 .contact .out.in path { stroke-dashoffset: 0; }
 .contact .sub { margin-inline: auto; }
 .mail { margin-top: 1.4rem; font-family: var(--serif); font-size: clamp(1.4rem, 6vw, 2.2rem); }
-.mail a { display: inline-flex; align-items: center; min-height: 3rem; text-decoration: none; border-bottom: 2px solid var(--accent); }
+.mail a { display: inline-flex; align-items: center; min-height: 3rem; text-decoration: none; border-bottom: 2px solid var(--bolt); }
 .contact .cta { justify-content: center; }
 
 /* ---------- Footer ---------- */
