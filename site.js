@@ -33,12 +33,14 @@
     }, { passive: true });
   }
 
-  // Click-to-load embeds (nothing from the other site loads until asked)
-  document.querySelectorAll('[data-embed]').forEach(b => b.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = b.dataset.embed; f.title = b.dataset.title || ''; f.loading = 'lazy';
-    f.setAttribute('allowtransparency', 'true'); f.setAttribute('scrolling', 'no');
-    b.replaceWith(f);
+  // Click-to-load Instagram post, with Instagram's own embed script
+  document.querySelectorAll('[data-ig]').forEach(b => b.addEventListener('click', () => {
+    const url = b.dataset.ig, q = document.createElement('blockquote');
+    q.className = 'instagram-media'; q.setAttribute('data-instgrm-permalink', url + '?utm_source=ig_embed'); q.setAttribute('data-instgrm-version', '14');
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'View this post on Instagram'; q.append(a);
+    b.replaceWith(q);
+    if (window.instgrm) { instgrm.Embeds.process(); return; }
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.append(s);
   }));
 
   // Reveal on scroll. Threshold 0 so tall blocks on phones still show.
@@ -94,3 +96,6 @@
   let timer;
   new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) { pass(); timer = setInterval(pass, 1800); } }).observe(board);
 })();
+
+// Back to top
+document.querySelectorAll('[data-top]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
