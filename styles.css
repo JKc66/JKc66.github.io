@@ -669,3 +669,4 @@ html { -webkit-tap-highlight-color: transparent; }
 .cs .term b { color: #facc15; font-weight: 500; } .cs .term i { font-style: normal; color: #7aa2ff; } .cs .term .c { color: #8a8a8a; }
 @media (max-width: 599px) { .cs .term { font-size: .62rem; padding: 1rem .9rem; } .cs .term i { display: block; padding-left: 5ch; } }
 .cs code { font: 500 .85em var(--mono); padding: .05em .35em; border-radius: 6px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--ink); }
+.wins .lk { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: 0; }
