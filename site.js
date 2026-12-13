@@ -33,15 +33,34 @@
     }, { passive: true });
   }
 
-  // Click-to-load Instagram post, with Instagram's own embed script
-  document.querySelectorAll('[data-ig]').forEach(b => b.addEventListener('click', () => {
+  // Instagram post, with Instagram's own embed script. Loads on its own once the page has
+  // finished loading and the post is within ~1.5 screens, so it never competes with first paint.
+  // A tap still loads it straight away.
+  const igs = document.querySelectorAll('[data-ig]');
+  const igLoad = b => {
+    if (b.dataset.on) return;
+    b.dataset.on = 1;
+    // The card stays as the placeholder; the post is built underneath it and covers it once rendered
     const url = b.dataset.ig, q = document.createElement('blockquote');
     q.className = 'instagram-media'; q.setAttribute('data-instgrm-permalink', url + '?utm_source=ig_embed'); q.setAttribute('data-instgrm-version', '14');
     const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'View this post on Instagram'; q.append(a);
-    b.replaceWith(q);
+    b.after(q);
+    // Blocked or offline: drop the card and the reserved space, leave the plain link
+    const box = b.closest('.ig-box');
+    if (box) setTimeout(() => { if (!box.querySelector('iframe')) box.classList.add('off'); }, 10000);
     if (window.instgrm) { instgrm.Embeds.process(); return; }
-    const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.append(s);
-  }));
+    if (document.getElementById('ig-js')) return;
+    const s = document.createElement('script'); s.id = 'ig-js'; s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.append(s);
+  };
+  if (igs.length) {
+    igs.forEach(b => b.addEventListener('click', () => igLoad(b)));
+    const watch = () => {
+      if (!('IntersectionObserver' in window)) { igs.forEach(igLoad); return; }
+      const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { o.unobserve(e.target); igLoad(e.target); } }), { rootMargin: '150% 0px' });
+      igs.forEach(b => o.observe(b));
+    };
+    if (document.readyState === 'complete') watch(); else addEventListener('load', watch, { once: true });
+  }
 
   // Reveal on scroll. Threshold 0 so tall blocks on phones still show.
   const items = document.querySelectorAll('.reveal');

@@ -555,7 +555,15 @@ p { margin: 0; }
 /* Misbar: press and the Instagram post */
 .proof { display: grid; gap: .9rem; margin-top: 1rem; }
 .ig { display: grid; gap: .3rem; justify-items: start; }
-.ig-load { width: 100%; display: grid; justify-items: center; gap: .35rem; padding: 2rem 1.2rem; border-radius: 16px; border: 1px dashed var(--line-2); background: var(--paper); color: var(--ink); font: inherit; text-align: center; cursor: pointer; transition: border-color .2s; }
+/* Room for the post before it arrives (this post: 4:5 image + Instagram's header and footer), so nothing jumps */
+.ig { container-type: inline-size; }
+.ig-box { display: grid; width: 100%; max-width: 540px; min-height: 640px; min-height: calc(min(100cqw, 540px) * 1.25 + 205px); }
+.ig-box > * { grid-area: 1 / 1; }
+.ig-box blockquote.instagram-media { visibility: hidden; }
+.ig-box:has(iframe) .ig-load, .ig-box.off .ig-load { display: none; }
+.ig-box.off { min-height: 0; }
+.ig-box.off blockquote.instagram-media { visibility: visible; }
+.ig-load { width: 100%; display: grid; justify-items: center; align-content: center; gap: .35rem; padding: 2rem 1.2rem; border-radius: 16px; border: 1px dashed var(--line-2); background: var(--paper); color: var(--ink); font: inherit; text-align: center; cursor: pointer; transition: border-color .2s; }
 .ig-load:hover { border-color: var(--accent); }
 .ig-load .ic { width: 2rem; height: 2rem; color: var(--accent); }
 .ig-load b { font-family: var(--serif); font-weight: 500; font-size: 1.25rem; }
