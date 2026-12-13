@@ -42,6 +42,9 @@ JOBS = {
     "assets/src/alshhbaa-shop-m.webp": [260, 420],
     "assets/src/misbar-el-results.webp": [900, 1600],
     "assets/src/misbar-ir-cm.webp": [700, 1200],
+    "assets/src/cv-card.webp": [520, 900],
+    "assets/src/nadhir-card.webp": [440, 820],
+    "assets/src/misbar-ig.webp": [400, 640],
 }
 # Already-compressed photos served byte for byte at full size: re-encoding them
 # only loses detail, and the hero needs every pixel on high-density phones
