@@ -535,6 +535,9 @@ p { margin: 0; }
   .nav.tuck .links { max-height: 0; opacity: 0; }
   .nav { transition: border-color .3s, background .3s, padding .3s var(--ease); }
   .nav.tuck { padding-bottom: .45rem; }
+  /* fixed, so tucking the section row never moves the page (no flicker on fast scroll) */
+  .nav { position: fixed; top: 0; left: 0; right: 0; }
+  body { padding-top: var(--navh, 6.0117rem); }
   .hero { margin-top: -6.4rem; padding-top: 8.4rem; }
   .badge { font-size: .8rem; padding-right: .75rem; }
   .badge .lg { display: none; } .badge .sm { display: inline; }
@@ -583,3 +586,9 @@ p { margin: 0; }
   .foot .totop { display: inline-flex; align-items: center; gap: .35rem; min-height: 48px; padding: 0 .2rem; color: var(--ink-2); text-decoration: none; }
   .foot .totop .ic { width: .95em; height: .95em; }
 }
+
+/* taps: no blue flash, a small press instead */
+html { -webkit-tap-highlight-color: transparent; }
+:is(.btn, .pill, .theme):active { transform: scale(.97); }
+.card .in > p a { text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.card .in > p a:hover { color: var(--accent); text-decoration-color: var(--accent); }

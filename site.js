@@ -24,12 +24,22 @@
 
   // Phones: tuck the section row away while scrolling down, bring it back on the way up
   if (nav) {
-    let last = scrollY;
+    // the header is fixed on phones: keep room for its full height
+    const room = () => { if (!nav.classList.contains('tuck')) document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px'); };
+    room(); addEventListener('resize', room);
+    let last = scrollY, run = 0, tick = false;
     addEventListener('scroll', () => {
-      const y = scrollY, d = y - last;
-      if (Math.abs(d) < 6) return;
-      nav.classList.toggle('tuck', d > 0 && y > 160);
-      last = y;
+      if (tick) return; tick = true;
+      requestAnimationFrame(() => {
+        tick = false;
+        const max = document.documentElement.scrollHeight - innerHeight, y = Math.min(Math.max(scrollY, 0), max);
+        const d = y - last; last = y;
+        if (!d) return;
+        run = (run > 0) === (d > 0) ? run + d : d;   // distance in one direction
+        if (y < 160) nav.classList.remove('tuck');
+        else if (run > 24) nav.classList.add('tuck');
+        else if (run < -24) nav.classList.remove('tuck');
+      });
     }, { passive: true });
   }
 
