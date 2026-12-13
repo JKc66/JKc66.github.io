@@ -8,7 +8,7 @@
   const btn = document.getElementById('theme');
   const paint = () => {
     const d = dark();
-    if (btn) btn.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme');
+    if (btn) btn.setAttribute('aria-label', document.documentElement.lang === 'ar' ? (d ? 'التبديل إلى المظهر الفاتح' : 'التبديل إلى المظهر الداكن') : (d ? 'Switch to light theme' : 'Switch to dark theme'));
     document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = d ? '#111111' : '#f7f6f3'; });
   };
   paint();
@@ -128,3 +128,11 @@
 
 // Back to top
 document.querySelectorAll('[data-top]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }));
+
+// footer: start its animations when it comes into view; a soft glow follows the pointer
+(() => {
+  const f = document.querySelector('.foot'); if (!f) return;
+  if (!('IntersectionObserver' in window)) { f.classList.add('on'); return; }
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.classList.add('on'); o.disconnect(); } }, { threshold: .2 }).observe(f);
+  f.addEventListener('pointermove', e => { const r = f.getBoundingClientRect(); f.style.setProperty('--mx', (e.clientX - r.left) + 'px'); f.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
+})();

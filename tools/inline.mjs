@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-const PAGES = ['index.html', '404.html', 'work/circuitvision/index.html', 'work/misbar/index.html', 'work/alshhbaa/index.html', 'work/nadhir/index.html'];
+const PAGES = ['index.html', '404.html', 'work/circuitvision/index.html', 'work/misbar/index.html', 'work/alshhbaa/index.html', 'work/nadhir/index.html', 'ar/index.html'];
 
 const css = readFileSync('styles.css', 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '')          // comments
@@ -24,6 +24,8 @@ const js = execFileSync('npx', ['-y', 'esbuild@0.24.0', '--minify', '--loader=js
 
 const nav = readFileSync('tools/nav.html', 'utf8').trim();
 const footer = readFileSync('tools/footer.html', 'utf8').trim();
+const navAr = readFileSync('tools/nav.ar.html', 'utf8').trim();
+const footerAr = readFileSync('tools/footer.ar.html', 'utf8').trim();
 
 for (const page of PAGES) {
   let html = readFileSync(page, 'utf8');
@@ -33,8 +35,9 @@ for (const page of PAGES) {
   };
   swap(/<style id="css">[\s\S]*?<\/style>/, `<style id="css">${css}</style>`, '<style id="css">');
   swap(/<script id="js">[\s\S]*?<\/script>/, `<script id="js">${js}</script>`, '<script id="js">');
-  swap(/<header class="nav"[\s\S]*?<\/header>/, nav, '<header class="nav">');
-  swap(/<footer class="foot">[\s\S]*?<\/footer>/, footer, '<footer class="foot">');
+  const ar = page.startsWith('ar/');
+  swap(/<header class="nav"[\s\S]*?<\/header>/, ar ? navAr : nav, '<header class="nav">');
+  swap(/<footer class="foot">[\s\S]*?<\/footer>/, ar ? footerAr : footer, '<footer class="foot">');
   writeFileSync(page, html);
   console.log(`${page}: ${css.length} B CSS, ${js.length} B JS`);
 }
