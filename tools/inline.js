@@ -38,10 +38,15 @@ export async function minifyJs() {
 if (import.meta.main) {
   const css = minifyCss(readFileSync("styles.css", "utf8"));
   const js = await minifyJs();
-  const nav = readFileSync("tools/nav.html", "utf8").trim();
-  const footer = readFileSync("tools/footer.html", "utf8").trim();
-  const navAr = readFileSync("tools/nav.ar.html", "utf8").trim();
-  const footerAr = readFileSync("tools/footer.ar.html", "utf8").trim();
+  const indent = (block, pad = "    ") =>
+    block
+      .split("\n")
+      .map((line, i) => (i === 0 || !line ? line : pad + line))
+      .join("\n");
+  const nav = indent(readFileSync("tools/nav.html", "utf8").trim());
+  const footer = indent(readFileSync("tools/footer.html", "utf8").trim());
+  const navAr = indent(readFileSync("tools/nav.ar.html", "utf8").trim());
+  const footerAr = indent(readFileSync("tools/footer.ar.html", "utf8").trim());
 
   for (const page of PAGES) {
     let html = readFileSync(page, "utf8");
