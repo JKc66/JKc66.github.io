@@ -313,12 +313,12 @@ p { margin: 0; }
   .thumb.duo img:not(.phone) { display: none; }
   .thumb.duo img.phone { width: 46%; height: auto; border-radius: 18px 18px 0 0; border: 5px solid #2a2a2a; border-bottom: 0; object-position: top; }
 }
-.thumb.phoneframe { display: flex; justify-content: center; align-items: flex-start; padding: .95rem 1rem 0; background: linear-gradient(160deg, #1b1b1b, #0b0b0b); }
-.thumb.phoneframe img { width: min(64%, 15.5rem); height: auto; border-radius: 18px 18px 0 0; border: 5px solid #2a2a2a; border-bottom: 0; object-position: top; }
-.thumb.fit { background: #fff; display: grid; place-items: center; padding: .55rem; }
-.thumb.fit img { object-fit: contain; object-position: center; border-radius: 6px; }
-.thumb.pitex { background: #141414; display: grid; place-items: center; padding: .5rem; }
-.thumb.pitex img { object-fit: contain; object-position: center; border-radius: 6px; }
+.thumb.phoneframe { display: flex; justify-content: center; align-items: flex-start; padding: .7rem 1rem 0; background: linear-gradient(160deg, #1b1b1b, #0b0b0b); }
+.thumb.phoneframe img { width: min(56%, 13.2rem); height: auto; border-radius: 18px 18px 0 0; border: 5px solid #2a2a2a; border-bottom: 0; object-position: top; }
+.thumb.fit { background: #eef1f5; display: flex; align-items: center; justify-content: center; padding: .85rem; }
+.thumb.fit img { width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: center; border-radius: 10px; box-shadow: 0 6px 20px -6px rgba(17,17,17,.14); border: 1px solid rgba(17,17,17,.08); }
+.thumb.pitex { background: #1e1e1e; display: flex; align-items: center; justify-content: center; padding: .45rem; }
+.thumb.pitex img { width: auto; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; border-radius: 6px; }
 .card .in { padding: 1.15rem 1.2rem 1.1rem; display: flex; flex-direction: column; flex: 1; }
 .card h3 { margin-top: .45rem; font-family: var(--serif); font-size: 1.5rem; line-height: 1.15; letter-spacing: -.01em; }
 .card .in > p:not(.tag):not(.go):not(.win):not(.role) { margin-top: .5rem; font-size: .96rem; color: var(--ink-2); }

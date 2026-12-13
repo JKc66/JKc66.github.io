@@ -21,12 +21,12 @@ OUT = ROOT / "assets" / "img"
 
 # source -> widths to make (never wider than the source)
 JOBS = {
-    "assets/whatsrecall.webp": [640, 1000],
-    "assets/whatsrecall-mobile.webp": [240, 400],
+    "assets/whatsrecall.webp": [900, 1200],
+    "assets/whatsrecall-mobile.webp": [360, 458],
     "assets/nadhir.webp": [400, 720],
-    "assets/glide.webp": [220, 330],
-    "assets/iu-table.webp": [400, 720],
-    "assets/pitex.webp": [400, 720],
+    "assets/glide.webp": [480, 600],
+    "assets/iu-table.webp": [800, 1200],
+    "assets/pitex.webp": [720, 864],
     "assets/logos/alshhbaa-mark.webp": [144],
     "assets/logos/ium-mark.webp": [112],
     "assets/logos/kaust-academy-mark.webp": [76],
@@ -36,15 +36,15 @@ JOBS = {
     "assets/src/cv-p1-detect.webp": [520, 980],
     "assets/src/cv-p1-crop.webp": [520, 980],
     "assets/src/cv-p1-direction.webp": [520, 980],
-    "assets/src/alshhbaa-site.webp": [640, 1100],
-    "assets/src/alshhbaa-shop.webp": [640, 1100],
-    "assets/src/alshhbaa-site-m.webp": [260, 420],
-    "assets/src/alshhbaa-shop-m.webp": [260, 420],
+    "assets/src/alshhbaa-site.webp": [800, 1200],
+    "assets/src/alshhbaa-shop.webp": [800, 1200],
+    "assets/src/alshhbaa-site-m.webp": [320, 420],
+    "assets/src/alshhbaa-shop-m.webp": [320, 420],
     "assets/src/misbar-el-results.webp": [900, 1600],
     "assets/src/misbar-ir-cm.webp": [700, 1200],
-    "assets/src/cv-card.webp": [520, 900],
-    "assets/src/nadhir-card.webp": [440, 820],
-    "assets/src/misbar-ig.webp": [400, 640],
+    "assets/src/cv-card.webp": [760, 1167],
+    "assets/src/nadhir-card.webp": [800, 1150],
+    "assets/src/misbar-ig.webp": [480, 640],
 }
 # Already-compressed photos served byte for byte at full size: re-encoding them
 # only loses detail, and the hero needs every pixel on high-density phones
@@ -65,7 +65,7 @@ def main() -> None:
             w = min(w, im.width)
             h = round(im.height * w / im.width)
             buf = io.BytesIO()
-            im.resize((w, h), Image.LANCZOS).save(buf, "WEBP", quality=78, method=6)
+            im.resize((w, h), Image.LANCZOS).save(buf, "WEBP", quality=94, method=6)
             data = buf.getvalue()
             digest = hashlib.sha256(data).hexdigest()[:8]
             for old in OUT.glob(f"{stem}-{w}.*.webp"):
