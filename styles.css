@@ -637,8 +637,9 @@ html { -webkit-tap-highlight-color: transparent; }
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC; }
 :root[lang="ar"] { --serif: "Readex Pro", "Newsreader", "Serif fb", serif; --sans: "Readex Pro", "DM Sans", "DM Sans fb", system-ui, sans-serif; --mono: "JetBrains Mono", "Readex Pro", ui-monospace, monospace; }
 :root[lang="ar"] body { font-size: 1.0625rem; line-height: 1.8; }
-:root[lang="ar"] h1, :root[lang="ar"] h2, :root[lang="ar"] h3, :root[lang="ar"] .title { font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+:root[lang="ar"] h1, :root[lang="ar"] h2, :root[lang="ar"] h3 { font-weight: 600; letter-spacing: 0; line-height: 1.4; }
 :root[lang="ar"] .name { line-height: 1.2; }
+:root[lang="ar"] .title { letter-spacing: 0; line-height: 1.5; }
 :root[lang="ar"] .tag, :root[lang="ar"] .more-g, :root[lang="ar"] .more small, :root[lang="ar"] time, :root[lang="ar"] .label { letter-spacing: 0; text-transform: none; }
 :root[lang="ar"] em { font-style: normal; }
 [dir="rtl"] .sky { transform: scaleX(-1); }
