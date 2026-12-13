@@ -22,25 +22,19 @@
   const nav = document.querySelector('.nav');
   if (nav) { const s = () => nav.classList.toggle('scrolled', scrollY > 8); addEventListener('scroll', s, { passive: true }); s(); }
 
-  // Phones: tuck the section row away while scrolling down, bring it back on the way up
+  // Phones: the header is fixed, so keep room for its height; the menu button opens the sections, CV and language
   if (nav) {
-    // the header is fixed on phones: keep room for its full height
-    const room = () => { if (!nav.classList.contains('tuck')) document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px'); };
+    const room = () => document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');
     room(); addEventListener('resize', room);
-    let last = scrollY, run = 0, tick = false;
-    addEventListener('scroll', () => {
-      if (tick) return; tick = true;
-      requestAnimationFrame(() => {
-        tick = false;
-        const max = document.documentElement.scrollHeight - innerHeight, y = Math.min(Math.max(scrollY, 0), max);
-        const d = y - last; last = y;
-        if (!d) return;
-        run = (run > 0) === (d > 0) ? run + d : d;   // distance in one direction
-        if (y < 160) nav.classList.remove('tuck');
-        else if (run > 24) nav.classList.add('tuck');
-        else if (run < -24) nav.classList.remove('tuck');
-      });
-    }, { passive: true });
+    const burger = nav.querySelector('.burger');
+    if (burger) {
+      const set = o => { nav.classList.toggle('open', o); burger.setAttribute('aria-expanded', o); };
+      burger.addEventListener('click', () => set(!nav.classList.contains('open')));
+      nav.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => set(false)));
+      addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+      document.addEventListener('click', e => { if (!nav.contains(e.target)) set(false); });
+      matchMedia('(min-width: 720px)').addEventListener('change', () => set(false));
+    }
   }
 
   // Instagram post, with Instagram's own embed script. Loads on its own once the page has
