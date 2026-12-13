@@ -1,148 +1,392 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CV, Jawad Khan</title>
-<meta name="description" content="CV of Jawad Khan — Software and AI engineer, from circuits to production systems.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="profile">
-<meta property="og:url" content="https://jawadk.me/cv/">
-<meta property="og:site_name" content="Jawad Khan">
-<meta property="og:title" content="CV — Jawad Khan, Software and AI Engineer">
-<meta property="og:description" content="Software and AI engineer in Saudi Arabia: 7 live systems at Alshhbaa Brassware, 5 awards (3 first places), BS Electrical Engineering.">
-<meta property="og:image" content="https://jawadk.me/assets/og-cv.jpg?v=13">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Curriculum Vitae of Jawad Khan, Software and AI Engineer.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CV — Jawad Khan, Software and AI Engineer">
-<meta name="twitter:description" content="Software and AI engineer in Saudi Arabia: 7 live systems at Alshhbaa Brassware, 5 awards (3 first places).">
-<meta name="twitter:image" content="https://jawadk.me/assets/og-cv.jpg?v=13">
-<link rel="canonical" href="https://jawadk.me/cv/">
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="manifest" href="/site.webmanifest">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<style>
-@font-face{font-family:"DM Sans";font-weight:400 600;font-display:swap;src:url(/assets/fonts/dmsans.9fea608a.woff2) format("woff2")}
-:root{--canvas:#f7f6f3;--paper:#fffefb;--ink:#111111;--muted:#6b6a67;--line:rgba(17,17,17,.1);--line-2:rgba(17,17,17,.18);--accent:#2457d6;--r:8px;--pad:clamp(.75rem,4vw,2rem);color-scheme:light}
-:root[data-theme="dark"]{--canvas:#111111;--paper:#1a1a19;--ink:#f7f6f3;--muted:#a1a1aa;--line:rgba(247,246,243,.1);--line-2:rgba(247,246,243,.2);--accent:#7aa2ff;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--canvas:#111111;--paper:#1a1a19;--ink:#f7f6f3;--muted:#a1a1aa;--line:rgba(247,246,243,.1);--line-2:rgba(247,246,243,.2);--accent:#7aa2ff;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;font:400 1rem/1.5 "DM Sans",Arial,system-ui,sans-serif;color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.ic{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.skip{position:absolute;left:var(--pad);top:-4rem;z-index:10;padding:.7rem 1rem;background:var(--ink);color:var(--canvas);font-weight:600;text-decoration:none}
-.skip:focus{top:.4rem}
-.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.3rem var(--pad);background:var(--canvas);border-bottom:1px solid var(--line)}
-.btn{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--line-2);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem;white-space:nowrap}
-.btn:hover{border-color:var(--accent)}
-.btn.back{border-color:transparent;padding-left:.4rem}
-.btn.solid{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
-main{max-width:900px;margin:0 auto;padding:1rem var(--pad) 2rem}
-#pages{display:grid;gap:1rem}
-.page{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.page canvas{display:block;width:100%;height:auto}
-.page a{position:absolute;display:block}
-.page a:hover,.page a:focus-visible{background:rgba(36,87,214,.16);outline:2px solid #2457d6;outline-offset:0}
-.load{display:grid;place-items:center;min-height:60vh;color:var(--muted);text-align:center;padding:2rem;border:1px dashed var(--line-2);border-radius:var(--r)}
-.load a{color:var(--ink)}
-@media (max-width:599px){main{padding:.6rem .6rem 1rem}#pages{gap:.6rem}.page{border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 24px -12px rgba(0,0,0,.25)}}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CV, Jawad Khan</title>
+    <meta
+      name="description"
+      content="CV of Jawad Khan — Software and AI engineer, from circuits to production systems."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://jawadk.me/cv/" />
+    <meta property="og:site_name" content="Jawad Khan" />
+    <meta property="og:title" content="CV — Jawad Khan, Software and AI Engineer" />
+    <meta
+      property="og:description"
+      content="Software and AI engineer in Saudi Arabia: 7 live systems at Alshhbaa Brassware, 5 awards (3 first places), BS Electrical Engineering."
+    />
+    <meta property="og:image" content="https://jawadk.me/assets/og-cv.jpg?v=13" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Curriculum Vitae of Jawad Khan, Software and AI Engineer." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CV — Jawad Khan, Software and AI Engineer" />
+    <meta
+      name="twitter:description"
+      content="Software and AI engineer in Saudi Arabia: 7 live systems at Alshhbaa Brassware, 5 awards (3 first places)."
+    />
+    <meta name="twitter:image" content="https://jawadk.me/assets/og-cv.jpg?v=13" />
+    <link rel="canonical" href="https://jawadk.me/cv/" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <style>
+      @font-face {
+        font-family: "DM Sans";
+        font-weight: 400 600;
+        font-display: swap;
+        src: url(/assets/fonts/dmsans.9fea608a.woff2) format("woff2");
+      }
+      :root {
+        --canvas: #f7f6f3;
+        --paper: #fffefb;
+        --ink: #111111;
+        --muted: #6b6a67;
+        --line: rgba(17, 17, 17, 0.1);
+        --line-2: rgba(17, 17, 17, 0.18);
+        --accent: #2457d6;
+        --r: 8px;
+        --pad: clamp(0.75rem, 4vw, 2rem);
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        --canvas: #111111;
+        --paper: #1a1a19;
+        --ink: #f7f6f3;
+        --muted: #a1a1aa;
+        --line: rgba(247, 246, 243, 0.1);
+        --line-2: rgba(247, 246, 243, 0.2);
+        --accent: #7aa2ff;
+        color-scheme: dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --canvas: #111111;
+          --paper: #1a1a19;
+          --ink: #f7f6f3;
+          --muted: #a1a1aa;
+          --line: rgba(247, 246, 243, 0.1);
+          --line-2: rgba(247, 246, 243, 0.2);
+          --accent: #7aa2ff;
+          color-scheme: dark;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          400 1rem/1.5 "DM Sans",
+          Arial,
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: var(--canvas);
+        -webkit-font-smoothing: antialiased;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .vh {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .ic {
+        width: 1.05em;
+        height: 1.05em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .skip {
+        position: absolute;
+        left: var(--pad);
+        top: -4rem;
+        z-index: 10;
+        padding: 0.7rem 1rem;
+        background: var(--ink);
+        color: var(--canvas);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .skip:focus {
+        top: 0.4rem;
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.3rem var(--pad);
+        background: var(--canvas);
+        border-bottom: 1px solid var(--line);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 44px;
+        padding: 0 1rem;
+        border-radius: 999px;
+        border: 1px solid var(--line-2);
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        border-color: var(--accent);
+      }
+      .btn.back {
+        border-color: transparent;
+        padding-left: 0.4rem;
+      }
+      .btn.solid {
+        background: var(--ink);
+        color: var(--canvas);
+        border-color: var(--ink);
+      }
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 1rem var(--pad) 2rem;
+      }
+      #pages {
+        display: grid;
+        gap: 1rem;
+      }
+      .page {
+        position: relative;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        overflow: hidden;
+      }
+      .page canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .page a {
+        position: absolute;
+        display: block;
+      }
+      .page a:hover,
+      .page a:focus-visible {
+        background: rgba(36, 87, 214, 0.16);
+        outline: 2px solid #2457d6;
+        outline-offset: 0;
+      }
+      .load {
+        display: grid;
+        place-items: center;
+        min-height: 60vh;
+        color: var(--muted);
+        text-align: center;
+        padding: 2rem;
+        border: 1px dashed var(--line-2);
+        border-radius: var(--r);
+      }
+      .load a {
+        color: var(--ink);
+      }
+      @media (max-width: 599px) {
+        main {
+          padding: 0.6rem 0.6rem 1rem;
+        }
+        #pages {
+          gap: 0.6rem;
+        }
+        .page {
+          border-radius: 6px;
+          box-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.08),
+            0 8px 24px -12px rgba(0, 0, 0, 0.25);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the CV</a>
+    <header class="bar">
+      <a class="btn back" href="/" id="back"
+        ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>Back</a
+      >
+      <a class="btn solid" href="/cv.pdf?v=8e42b04d92" download="Jawad_Khan_CV.pdf"
+        ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>Download
+        PDF</a
+      >
+    </header>
+    <main id="main">
+      <h1 class="vh">Jawad Khan, CV</h1>
+      <div id="pages"><div class="load" id="load">Loading the CV…</div></div>
+    </main>
+    <script defer src="/cv/pdfjs/pdf.min.js"></script>
+    <script>
+      addEventListener("DOMContentLoaded", () => {
+        // A fresh address on every visit, so a new CV shows the moment the site updates
+        const fresh = "/cv.pdf?t=" + Date.now();
+        document.querySelectorAll('a[href^="/cv.pdf"]').forEach((a) => {
+          a.href = fresh;
+        });
+        // The name goes back in history when the visitor came from this site, so the page they left keeps its place
+        const back = document.getElementById("back");
+        try {
+          if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1)
+            back.addEventListener("click", (e) => {
+              e.preventDefault();
+              history.back();
+            });
+        } catch (e) {}
 
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to the CV</a>
-<header class="bar">
-  <a class="btn back" href="/" id="back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
-  <a class="btn solid" href="/cv.pdf?v=8e42b04d92" download="Jawad_Khan_CV.pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
-</header>
-<main id="main">
-  <h1 class="vh">Jawad Khan, CV</h1>
-  <div id="pages"><div class="load" id="load">Loading the CV…</div></div>
-</main>
-<script defer src="/cv/pdfjs/pdf.min.js"></script>
-<script>
-addEventListener('DOMContentLoaded', () => {
-  // A fresh address on every visit, so a new CV shows the moment the site updates
-  const fresh = '/cv.pdf?t=' + Date.now();
-  document.querySelectorAll('a[href^="/cv.pdf"]').forEach(a => { a.href = fresh; });
-  // The name goes back in history when the visitor came from this site, so the page they left keeps its place
-  const back = document.getElementById('back');
-  try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) back.addEventListener('click', e => { e.preventDefault(); history.back(); }); } catch (e) {}
+        const box = document.getElementById("pages"),
+          load = document.getElementById("load");
+        const fail = () => {
+          load.innerHTML = 'The CV could not be shown here. <a href="' + fresh + '">Open the PDF</a>';
+        };
+        if (!window.pdfjsLib) return fail();
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "/cv/pdfjs/pdf.worker.min.js";
+        let doc,
+          lastW = 0;
 
-  const box = document.getElementById('pages'), load = document.getElementById('load');
-  const fail = () => { load.innerHTML = 'The CV could not be shown here. <a href="' + fresh + '">Open the PDF</a>'; };
-  if (!window.pdfjsLib) return fail();
-  pdfjsLib.GlobalWorkerOptions.workerSrc = '/cv/pdfjs/pdf.worker.min.js';
-  let doc, lastW = 0;
+        const pages = async (w) => {
+          // Sharp enough to pinch-zoom into on a phone: at least 1700 pixels across, at most 2600
+          const dpr = Math.min(Math.max(Math.min(window.devicePixelRatio || 1, 2.5), 1700 / w), 2600 / w);
+          const frag = document.createDocumentFragment();
+          for (let n = 1; n <= doc.numPages; n++) {
+            const page = await doc.getPage(n);
+            const base = page.getViewport({ scale: 1 });
+            const vp = page.getViewport({ scale: (w / base.width) * dpr });
+            const wrap = document.createElement("div");
+            wrap.className = "page";
+            wrap.setAttribute("role", "group");
+            wrap.setAttribute("aria-label", "CV page " + n + " of " + doc.numPages);
+            const c = document.createElement("canvas");
+            c.width = Math.floor(vp.width);
+            c.height = Math.floor(vp.height);
+            c.setAttribute("aria-hidden", "true");
+            wrap.appendChild(c);
+            await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
 
-  const pages = async w => {
-    // Sharp enough to pinch-zoom into on a phone: at least 1700 pixels across, at most 2600
-    const dpr = Math.min(Math.max(Math.min(window.devicePixelRatio || 1, 2.5), 1700 / w), 2600 / w);
-    const frag = document.createDocumentFragment();
-    for (let n = 1; n <= doc.numPages; n++) {
-      const page = await doc.getPage(n);
-      const base = page.getViewport({ scale: 1 });
-      const vp = page.getViewport({ scale: (w / base.width) * dpr });
-      const wrap = document.createElement('div'); wrap.className = 'page';
-      wrap.setAttribute('role', 'group'); wrap.setAttribute('aria-label', 'CV page ' + n + ' of ' + doc.numPages);
-      const c = document.createElement('canvas'); c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
-      c.setAttribute('aria-hidden', 'true');
-      wrap.appendChild(c);
-      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-
-      // The PDF splits one link into several boxes (its text, the link icon, each wrapped line).
-      // Draw every box so all of them stay clickable, but expose each address to keyboards and
-      // screen readers once, named by the words it covers.
-      const css = page.getViewport({ scale: w / base.width });
-      const text = (await page.getTextContent()).items.filter(t => t.str.trim());
-      const under = rect => text.filter(t => {
-        const x = t.transform[4], y = t.transform[5];
-        return x + t.width / 2 >= rect[0] - 1 && x + t.width / 2 <= rect[2] + 1 && y >= rect[1] - 2 && y <= rect[3] + 1;
-      }).map(t => t.str.trim()).join(' ');
-      const groups = new Map();
-      (await page.getAnnotations()).forEach(a => {
-        if (a.subtype !== 'Link' || !a.url) return;
-        if (!groups.has(a.url)) groups.set(a.url, []);
-        groups.get(a.url).push(a.rect);
-      });
-      groups.forEach((rects, url) => {
-        const words = rects.map(under).filter(Boolean).join(' ').replace(/\s+/g, ' ').replace(/^[\s,.;:()]+|[\s,.;:()]+$/g, '');
-        let host = ''; try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (e) {}
-        const name = url.startsWith('mailto:') ? 'Email ' + url.slice(7)
-          : url.startsWith('tel:') ? 'Phone ' + (words || url.slice(4))
-          : words && host && words.toLowerCase() !== host ? words + ' (' + host + ')' : (words || host || url);
-        rects.forEach((rect, i) => {
-          const r = css.convertToViewportRectangle(rect);
-          const x = Math.min(r[0], r[2]), y = Math.min(r[1], r[3]);
-          const l = document.createElement('a'); l.href = url; l.target = '_blank'; l.rel = 'noopener';
-          if (i === 0) l.setAttribute('aria-label', name + ', opens in a new tab');
-          else { l.setAttribute('aria-hidden', 'true'); l.tabIndex = -1; }
-          // Give small links at least a 24px hit area, centred on the text
-          const h = Math.abs(r[3] - r[1]), hh = Math.max(h, 24), wd = Math.abs(r[2] - r[0]), ww = Math.max(wd, 24);
-          Object.assign(l.style, { left: (x - (ww - wd) / 2) / w * 100 + '%', top: (y - (hh - h) / 2) + 'px', width: ww / w * 100 + '%', height: hh + 'px' });
-          wrap.appendChild(l);
+            // The PDF splits one link into several boxes (its text, the link icon, each wrapped line).
+            // Draw every box so all of them stay clickable, but expose each address to keyboards and
+            // screen readers once, named by the words it covers.
+            const css = page.getViewport({ scale: w / base.width });
+            const text = (await page.getTextContent()).items.filter((t) => t.str.trim());
+            const under = (rect) =>
+              text
+                .filter((t) => {
+                  const x = t.transform[4],
+                    y = t.transform[5];
+                  return (
+                    x + t.width / 2 >= rect[0] - 1 &&
+                    x + t.width / 2 <= rect[2] + 1 &&
+                    y >= rect[1] - 2 &&
+                    y <= rect[3] + 1
+                  );
+                })
+                .map((t) => t.str.trim())
+                .join(" ");
+            const groups = new Map();
+            (await page.getAnnotations()).forEach((a) => {
+              if (a.subtype !== "Link" || !a.url) return;
+              if (!groups.has(a.url)) groups.set(a.url, []);
+              groups.get(a.url).push(a.rect);
+            });
+            groups.forEach((rects, url) => {
+              const words = rects
+                .map(under)
+                .filter(Boolean)
+                .join(" ")
+                .replace(/\s+/g, " ")
+                .replace(/^[\s,.;:()]+|[\s,.;:()]+$/g, "");
+              let host = "";
+              try {
+                host = new URL(url).hostname.replace(/^www\./, "");
+              } catch (e) {}
+              const name = url.startsWith("mailto:")
+                ? "Email " + url.slice(7)
+                : url.startsWith("tel:")
+                  ? "Phone " + (words || url.slice(4))
+                  : words && host && words.toLowerCase() !== host
+                    ? words + " (" + host + ")"
+                    : words || host || url;
+              rects.forEach((rect, i) => {
+                const r = css.convertToViewportRectangle(rect);
+                const x = Math.min(r[0], r[2]),
+                  y = Math.min(r[1], r[3]);
+                const l = document.createElement("a");
+                l.href = url;
+                l.target = "_blank";
+                l.rel = "noopener";
+                if (i === 0) l.setAttribute("aria-label", name + ", opens in a new tab");
+                else {
+                  l.setAttribute("aria-hidden", "true");
+                  l.tabIndex = -1;
+                }
+                // Give small links at least a 24px hit area, centred on the text
+                const h = Math.abs(r[3] - r[1]),
+                  hh = Math.max(h, 24),
+                  wd = Math.abs(r[2] - r[0]),
+                  ww = Math.max(wd, 24);
+                Object.assign(l.style, {
+                  left: ((x - (ww - wd) / 2) / w) * 100 + "%",
+                  top: y - (hh - h) / 2 + "px",
+                  width: (ww / w) * 100 + "%",
+                  height: hh + "px",
+                });
+                wrap.appendChild(l);
+              });
+            });
+            frag.appendChild(wrap);
+          }
+          box.replaceChildren(frag);
+        };
+        const render = async () => {
+          const w = box.clientWidth;
+          if (!doc) return;
+          if (Math.abs(w - lastW) < 40) return; // the same paper page on every screen, redrawn only when the width really changes
+          lastW = w;
+          await pages(w);
+        };
+        pdfjsLib
+          .getDocument(fresh)
+          .promise.then((d) => {
+            doc = d;
+            return render();
+          })
+          .catch(fail);
+        let t;
+        addEventListener("resize", () => {
+          clearTimeout(t);
+          t = setTimeout(render, 250);
         });
       });
-      frag.appendChild(wrap);
-    }
-    box.replaceChildren(frag);
-  };
-  const render = async () => {
-    const w = box.clientWidth; if (!doc) return;
-    if (Math.abs(w - lastW) < 40) return; // the same paper page on every screen, redrawn only when the width really changes
-    lastW = w;
-    await pages(w);
-  };
-  pdfjsLib.getDocument(fresh).promise.then(d => { doc = d; return render(); }).catch(fail);
-  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(render, 250); });
-});
-</script>
-</body>
+    </script>
+  </body>
 </html>
