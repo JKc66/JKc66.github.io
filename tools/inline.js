@@ -9,6 +9,7 @@ const PAGES = [
   "work/misbar/index.html",
   "work/alshhbaa/index.html",
   "work/nadhir/index.html",
+  "work/whatsrecall/index.html",
   "ar/index.html",
 ];
 

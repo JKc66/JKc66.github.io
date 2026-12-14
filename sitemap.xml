@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://jawadk.me/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawadk.me/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jawadk.me/ar/" />
+  </url>
+  <url>
+    <loc>https://jawadk.me/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawadk.me/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jawadk.me/ar/" />
+  </url>
+  <url><loc>https://jawadk.me/cv/</loc></url>
+  <url><loc>https://jawadk.me/work/alshhbaa/</loc></url>
+  <url><loc>https://jawadk.me/work/whatsrecall/</loc></url>
+  <url><loc>https://jawadk.me/work/misbar/</loc></url>
+  <url><loc>https://jawadk.me/work/nadhir/</loc></url>
+  <url><loc>https://jawadk.me/work/circuitvision/</loc></url>
+</urlset>
