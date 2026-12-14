@@ -1802,6 +1802,11 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
   border-radius: 999px;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--accent) 9%, transparent);
+  white-space: nowrap;
+}
+.roles .loc {
+  font: 0.8rem var(--mono);
+  color: var(--ink-2);
 }
 .roles p {
   flex-basis: 100%;
