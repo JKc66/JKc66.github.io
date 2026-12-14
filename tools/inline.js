@@ -10,6 +10,7 @@ const PAGES = [
   "work/alshhbaa/index.html",
   "work/nadhir/index.html",
   "work/whatsrecall/index.html",
+  "work/agent-skills/index.html",
   "ar/index.html",
 ];
 
