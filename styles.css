@@ -1704,9 +1704,8 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
 }
 
 /* ---------- Experience and toolkit ---------- */
-.two {
-  display: grid;
-  gap: 3.5rem;
+#experience .jobs {
+  max-width: 52rem;
 }
 .jobs {
   list-style: none;
@@ -1819,37 +1818,6 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
 }
 .roles p a:hover {
   color: var(--accent);
-}
-.skills {
-  display: grid;
-  gap: 1.4rem;
-}
-.skills h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  font-size: 1rem;
-}
-.skills h3 .ic {
-  color: var(--accent);
-}
-.skills p {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.6rem;
-}
-.skills span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.28rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid var(--line-2);
-  font-size: 0.86rem;
-  color: var(--ink-2);
-  background: var(--paper);
 }
 
 /* ---------- Contact ---------- */
@@ -2351,9 +2319,6 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
     grid-template-columns: repeat(4, 1fr);
     padding-bottom: 1.5rem;
   }
-  .skills {
-    grid-template-columns: 1fr 1fr;
-  }
   .panels {
     grid-auto-flow: row;
     grid-auto-columns: auto;
@@ -2380,10 +2345,6 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
     grid-template-columns: 1.15fr 1fr;
     padding: 1.4rem;
     align-items: center;
-  }
-  .two {
-    grid-template-columns: 1.1fr 1fr;
-    gap: 5rem;
   }
   .title {
     max-width: 34ch;
