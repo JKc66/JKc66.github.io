@@ -65,7 +65,9 @@
     }
   }
 
-  // Instagram post: thumbnail is visible immediately, click loads Instagram's official embed
+  // Instagram post: the photo shows at once; Instagram's official embed loads on its own once the
+  // page has finished loading and the post is within ~1.5 screens, so it never slows first paint.
+  // A tap loads it straight away.
   const igs = document.querySelectorAll("[data-ig]");
   const igLoad = (b) => {
     if (b.dataset.on) return;
@@ -82,7 +84,7 @@
     a.textContent = "View this post on Instagram";
     q.append(a);
     b.after(q);
-    // Blocked or offline: keep the link visible if iframe fails to arrive
+    // Blocked or offline: keep the photo and drop the empty embed
     const box = b.closest(".ig-box");
     if (box)
       setTimeout(() => {
@@ -99,7 +101,25 @@
     s.src = "https://www.instagram.com/embed.js";
     document.body.append(s);
   };
-  if (igs.length) igs.forEach((b) => b.addEventListener("click", () => igLoad(b)));
+  if (igs.length) {
+    igs.forEach((b) => b.addEventListener("click", () => igLoad(b)));
+    const watch = () => {
+      if (!("IntersectionObserver" in window)) return igs.forEach(igLoad);
+      const o = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              o.unobserve(e.target);
+              igLoad(e.target);
+            }
+          }),
+        { rootMargin: "150% 0px" },
+      );
+      igs.forEach((b) => o.observe(b));
+    };
+    if (document.readyState === "complete") watch();
+    else addEventListener("load", watch, { once: true });
+  }
 
   // Reveal on scroll. Threshold 0 so tall blocks on phones still show.
   const items = document.querySelectorAll(".reveal");

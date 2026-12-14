@@ -2797,7 +2797,7 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
   }
 }
 
-/* Misbar: press and the Instagram post (visible thumbnail, click loads embed) */
+/* Misbar: press and the Instagram post (photo first, then the official embed covers it) */
 .proof {
   display: grid;
   gap: 0.9rem;
@@ -2808,10 +2808,19 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
   gap: 0.3rem;
   justify-items: start;
 }
+.ig {
+  container-type: inline-size;
+}
+/* Room for the post before it arrives (4:5 image plus Instagram's header and footer), so nothing jumps */
 .ig-box {
   display: grid;
   width: 100%;
   max-width: 440px;
+  min-height: calc(min(100cqw, 440px) * 1.25 + 205px);
+  align-items: start;
+}
+.ig-box.off {
+  min-height: 0;
 }
 .ig-box > * {
   grid-area: 1 / 1;
@@ -2819,12 +2828,11 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
 .ig-box blockquote.instagram-media {
   visibility: hidden;
 }
-.ig-box:has(iframe) .ig-load,
-.ig-box.off .ig-load {
+.ig-box:has(iframe) .ig-load {
   display: none;
 }
 .ig-box.off blockquote.instagram-media {
-  visibility: visible;
+  display: none;
 }
 .ig-load {
   position: relative;
