@@ -1794,9 +1794,14 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
 }
 .roles time {
   font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--muted);
-  letter-spacing: 0.03em;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 .roles p {
   flex-basis: 100%;
@@ -3293,4 +3298,32 @@ html {
   flex-wrap: wrap;
   gap: 0 1.2rem;
   margin: 0;
+}
+
+/* AI apps group: folded by default so the stronger work scans first */
+details.gp > summary {
+  list-style: none;
+  cursor: pointer;
+  border-bottom-color: transparent;
+}
+details.gp > summary::-webkit-details-marker {
+  display: none;
+}
+details.gp[open] > summary {
+  border-bottom-color: var(--line);
+}
+details.gp > summary em span {
+  margin-inline-start: 0.4rem;
+  color: var(--gc);
+}
+details.gp .gp-hide,
+details.gp[open] .gp-show {
+  display: none;
+}
+details.gp[open] .gp-hide {
+  display: inline;
+}
+details.gp > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
