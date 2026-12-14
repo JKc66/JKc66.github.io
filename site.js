@@ -5,7 +5,7 @@
   const dark = () =>
     (root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
 
-  // Theme: follows the system until the visitor picks one, then remembered
+  // Theme: dark for new visitors (set in each page head); the toggle choice is remembered
   const btn = document.getElementById("theme");
   const paint = () => {
     const d = dark();
