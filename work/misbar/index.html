@@ -6,7 +6,7 @@
     <title>Misbar case study, Jawad Khan</title>
     <meta
       name="description"
-      content="Misbar: defect detection for solar panel production lines. YOLOv8 on electroluminescence and infrared images, a bilingual dashboard, 1st place in the Industrial Hackathon 2025 automation track."
+      content="Misbar: defect detection for solar panel production lines. YOLOv8 on electroluminescence images, a 12-class infrared classifier, a bilingual dashboard, 1st place in the Industrial Hackathon 2025 automation track."
     />
     <meta name="author" content="Jawad Khan" />
     <meta name="robots" content="index, follow" />
@@ -18,7 +18,7 @@
     <meta property="og:title" content="Misbar: solar panel inspection, 1st place at Industrial Hackathon 2025" />
     <meta
       property="og:description"
-      content="Misbar: defect detection for solar panel production lines. YOLOv8 on electroluminescence and infrared images, a bilingual dashboard, 1st place in the Industrial Hackathon 2025 automation track."
+      content="Misbar: defect detection for solar panel production lines. YOLOv8 on electroluminescence images, a 12-class infrared classifier, a bilingual dashboard, 1st place in the Industrial Hackathon 2025 automation track."
     />
     <meta property="og:image" content="https://jawadk.me/assets/og-misbar.jpg?v=14" />
     <meta property="og:image:width" content="1200" />
@@ -132,7 +132,7 @@
             </div>
             <div>
               <dt>Stack</dt>
-              <dd>Python, YOLOv8, React, TypeScript, Vite, Recharts</dd>
+              <dd>Python, PyTorch, YOLOv8, React, TypeScript, Vite, Recharts</dd>
             </div>
             <div>
               <dt>Result</dt>
@@ -156,8 +156,8 @@
           <p>
             <strong>Headline metrics:</strong> <strong>1st place</strong> in the Industrial Hackathon 2025 automation
             track (60 finalists from 960+ registered teams, 330 in automation). Dual-model pipeline:
-            <strong>YOLOv8 EL</strong> defect detection trained for 100 epochs (precision ~0.90, mAP50 ~0.76) paired
-            with <strong>12-class IR</strong> thermal anomaly classification.
+            <strong>YOLOv8n</strong> for EL defects (precision 0.86, mAP50 0.76 on the validation split), paired with a
+            <strong>12-class IR</strong> anomaly classifier built on 20,000 infrared module images.
           </p>
           <figure class="fig mk-solar mock anim">
             <div class="fr" aria-hidden="true">
@@ -212,16 +212,18 @@
             and a tired inspector misses defects.
           </p>
           <p>
-            Misbar automates that check: each image goes through a model trained for its inspection point, and every
-            result lands on one dashboard.
+            Misbar is designed to automate that check: each image goes through a model trained for its inspection point,
+            and every result lands on one dashboard.
           </p>
 
           <h2>The approach</h2>
           <h3>1. EL defect detection</h3>
           <p>
-            A custom-trained <strong>YOLOv8</strong> model finds defects in EL images, such as cracks, corrosion,
-            discoloration and inactive cells. It was trained for 100 epochs; the curves below come straight from the
-            training run in the repo.
+            A <strong>YOLOv8n</strong> model finds <strong>12 classes of defect</strong> in EL images, such as cracks,
+            finger defects, black cores and short circuits. I trained it for 100 epochs at 640 px on the PVEL-AD EL
+            dataset. On the validation split, the released weights reach <strong>precision 0.86</strong> and
+            <strong>mAP50 0.76</strong>. The curves below come straight from that run, and the
+            <a href="https://github.com/JKc66/Misbar_system/blob/main/Training_models/train_yolov8_EL.ipynb">training notebook</a> is in the repo.
           </p>
           <figure class="fig wide white">
             <a href="/assets/img/misbar-el-results-1600.be64332e.webp"
@@ -246,28 +248,11 @@
           <h3>2. IR anomaly classes</h3>
           <p>
             The IR model sorts thermal images into <strong>12 classes</strong>: cell and multi-cell faults, cracking,
-            hot spots, shadowing, diode faults, vegetation, soiling, offline modules and no anomaly. Most errors sit
-            between classes that look alike, such as shadowing and multi-diode faults.
+            hot spots, shadowing, diode faults, vegetation, soiling, offline modules and no anomaly. It was built on
+            <strong>20,000 infrared module images</strong>, split within each class into 85% for training, 14% for
+            testing and 1% for validation. The
+            <a href="https://github.com/JKc66/Misbar_system/blob/main/Training_models/IR_training_PV.ipynb">training notebook</a> compares five CNNs.
           </p>
-          <figure class="fig white">
-            <a href="/assets/img/misbar-ir-cm-1200.8fa9715d.webp"
-              ><img
-                src="/assets/img/misbar-ir-cm-1200.8fa9715d.webp"
-                srcset="
-                  /assets/img/misbar-ir-cm-700.41ff3194.webp   700w,
-                  /assets/img/misbar-ir-cm-1200.8fa9715d.webp 1200w
-                "
-                sizes="min(800px, 100vw)"
-                width="1200"
-                height="975"
-                alt="Confusion matrix for the 12 IR anomaly classes, with most counts on the diagonal"
-                loading="lazy"
-                decoding="async"
-            /></a>
-            <figcaption>
-              IR model confusion matrix from the repo. Rows are the true class, columns the prediction.
-            </figcaption>
-          </figure>
 
           <h3>3. The dashboard</h3>
           <ul>
@@ -276,9 +261,13 @@
               <strong>Production line:</strong> the EL and IR inspection points, each with its own feed and detections.
             </li>
             <li><strong>Gallery:</strong> every inspected panel, to go back and check a result.</li>
-            <li><strong>Model test:</strong> upload an image and run the trained models on it.</li>
+            <li><strong>Model test:</strong> a screen to upload an image and see its result.</li>
             <li>Arabic by default, with English one tap away.</li>
           </ul>
+          <p>
+            The public version is an interface prototype that runs on sample data. The models are trained and tested
+            separately, in the notebooks.
+          </p>
 
           <h2>Result</h2>
           <p>

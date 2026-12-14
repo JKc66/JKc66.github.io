@@ -115,11 +115,11 @@
           <dl class="facts">
             <div>
               <dt>Context</dt>
-              <dd>Senior design project, Islamic University of Madinah, Aug 2024 – May 2025</dd>
+              <dd>Senior design project, Islamic University of Madinah, Aug 2024 – May 2025. Rebuilt in Dec 2026.</dd>
             </div>
             <div>
               <dt>My role</dt>
-              <dd>Web interface, UX, EXIF/debug pipeline, and integration</dd>
+              <dd>The work around the models: processing pipeline, netlist, simulation, web app and hosting</dd>
             </div>
             <div>
               <dt>Team</dt>
@@ -127,12 +127,12 @@
                 Senior design team with <a href="https://mahmoud-sameh.me/">Mahmoud Sameh</a> (<a
                   href="https://www.linkedin.com/in/mah-sam"
                   >LinkedIn</a
-                >, <a href="https://github.com/mah-sam">GitHub</a>), who led the models
+                >, <a href="https://github.com/mah-sam">GitHub</a>), who led the models (YOLOv11 and SAM 2)
               </dd>
             </div>
             <div>
               <dt>Stack</dt>
-              <dd>Python, PyTorch, YOLOv11, SAM 2, Gemini, Streamlit, Docker</dd>
+              <dd>Python, PyTorch, YOLOv11, SAM 2, OpenCV, Gemini, FastAPI, SolidJS, ngspice, CircuitJS1</dd>
             </div>
             <div>
               <dt>Result</dt>
@@ -142,7 +142,8 @@
               <dt>Links</dt>
               <dd>
                 <a href="https://circuitvision.jawadk.me">Live demo</a> ·
-                <a href="https://github.com/JKc66/CircuitVision">Code on GitHub</a>
+                <a href="https://github.com/JKc66/CircuitVision">Code on GitHub</a> ·
+                <a href="https://www.kaggle.com/code/mah01sam/yolov11-training-and-project-pipeline">YOLOv11 notebook</a>
               </dd>
             </div>
           </dl>
@@ -170,9 +171,10 @@
 
           <h3>1. Find the components</h3>
           <p>
-            A <strong>YOLOv11</strong> model, fine-tuned on electrical circuit datasets, finds each component and draws
-            a box around it. Overlapping duplicates are removed with non-maximum suppression on confidence. It reaches a
-            <strong>mAP50 of 0.93</strong>.
+            A <strong>YOLOv11</strong> model finds each component and draws a box around it. It was fine-tuned on
+            hand-drawn circuits from the CGHD dataset plus schematic-component images, with augmentation, and reaches a
+            <strong>mAP50 of 0.93</strong>. Overlapping duplicates are removed with non-maximum suppression on
+            confidence.
           </p>
           <div class="wide">
             <ol class="panels">
@@ -262,12 +264,13 @@
           <h3>2. Trace the wires</h3>
           <p>
             The image is cropped to the area the components cover, which strips out background noise. A fine-tuned
-            <strong>SAM 2</strong> then produces a mask of the conductive traces. Trained on only 267 images, it
-            segments wires with <strong>98.7% accuracy</strong>.
+            <strong>SAM 2</strong> then produces a mask of the conductive traces. Fine-tuned on only 267 segmentation maps from CGHD, it
+            reaches <strong>98.7% pixel accuracy</strong>.
           </p>
           <p>
             With the component areas cut out of the mask, a custom node algorithm, including a pixel-based corner
-            finder, works out which parts connect to which.
+            finder, works out which parts connect to which. Wires that cross without joining are kept apart where YOLO
+            finds the crossing.
           </p>
           <figure class="fig wide">
             <a href="/assets/img/cv-phase2-1600.ec0fb8be.webp"
@@ -291,6 +294,13 @@
             each number, such as 10 kΩ, 100 µF or 12 V. This also cross-checks the types YOLO found. Incomplete entries
             are filtered out, so the output is ready for SPICE.
           </p>
+          <p>
+            Each source also needs a direction, because flipping one changes the sign of its answer. I replaced the AI
+            call for this with plain <strong>image processing</strong>: it reads the + sign or the arrow inside the
+            symbol in about 40 ms. I tested it on 127 hand-drawn sources, each as drawn and upside down. It got
+            <strong>226 of 254 right</strong>, said "not sure" on 28 and got none wrong. I tuned its rules on those same
+            drawings, so new ones may do a little worse. When it isn't sure, it falls back to Gemini's answer.
+          </p>
           <figure class="fig">
             <a href="/assets/img/cv-phase3-1400.468db162.webp"
               ><img
@@ -308,8 +318,9 @@
 
           <h3>4. Simulate</h3>
           <p>
-            The netlist runs through a SPICE simulation, which returns the circuit's operating point: the voltages and
-            currents you would otherwise work out by hand.
+            The netlist runs through <strong>ngspice</strong>, which returns the voltages and currents you would otherwise
+            work out by hand: the operating point for DC circuits, and phasors for AC. One click opens the same circuit in
+            CircuitJS1, where you can edit it and watch it run.
           </p>
           <figure class="fig">
             <a href="/assets/img/cv-phase4-1100.c81131bf.webp"
@@ -339,7 +350,10 @@
               Debug panels show the intermediate images, including the numbered image sent to Gemini, so you can see why
               a result came out the way it did.
             </li>
-            <li>It ships as a Docker image and runs as a public demo.</li>
+            <li>
+              In December 2026 I rebuilt it. A FastAPI server and a SolidJS page replaced the Streamlit app, and it runs
+              as a public demo on a server I manage, on desktop and phone.
+            </li>
           </ul>
 
           <h2>Results</h2>
@@ -350,7 +364,11 @@
             </div>
             <div>
               <dt>Segmentation</dt>
-              <dd>98.7% wire segmentation accuracy, trained on 267 images</dd>
+              <dd>98.7% pixel accuracy on wire masks, fine-tuned on 267 CGHD maps</dd>
+            </div>
+            <div>
+              <dt>Source direction</dt>
+              <dd>226 of 254 readings right, 28 not sure, none wrong</dd>
             </div>
             <div>
               <dt>Recognition</dt>
