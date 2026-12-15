@@ -1,0 +1,391 @@
+/* "My year in code": GitHub activity tiles with a year switch (markup in scripts/github-view.js). */
+
+.gh {
+  --gh-on-bolt: #1c1600;
+  --gh-pink: #ff5fa2;
+  --gh-on-pink: #1a0710;
+  --gh-blue: #2457d6;
+}
+
+/* Year switch */
+.gh-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.gh-years button {
+  min-height: 40px;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 0.9rem var(--sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.gh-years button:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+.gh-years button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--canvas);
+}
+
+/* Tiles */
+.gh .bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(150px, auto);
+  gap: 0.8rem;
+}
+.gh .t {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease);
+}
+.gh .t:hover {
+  transform: translateY(-3px);
+}
+.gh .t .k {
+  font: 500 0.72rem var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.gh .t > b {
+  font: 600 clamp(2rem, 4vw, 2.9rem) / 1 var(--serif);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.gh .t em {
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Total, with month (or year) bars */
+.gh .t-big {
+  grid-column: span 2;
+  grid-row: span 2;
+  border: 0;
+  background: var(--bolt);
+  color: var(--gh-on-bolt);
+}
+.gh .t-big .k,
+.gh .t-big .rd {
+  color: color-mix(in srgb, var(--gh-on-bolt) 70%, transparent);
+}
+.gh .t-big > b {
+  font-size: clamp(3rem, 7vw, 5rem);
+}
+.gh .mbars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  gap: 5px;
+  min-height: 150px;
+  margin-top: 0.8rem;
+}
+.gh .mbars.few {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 14px;
+}
+.gh .mbars i {
+  position: relative;
+  height: var(--h);
+  min-height: 4px;
+  border-radius: 6px 6px 3px 3px;
+  background: color-mix(in srgb, var(--gh-on-bolt) 35%, transparent);
+  cursor: pointer;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition:
+    transform 0.8s var(--ease),
+    background 0.2s;
+}
+.gh .in .mbars i {
+  transform: scaleY(1);
+}
+.gh .mbars i.hi,
+.gh .mbars i.on {
+  background: var(--gh-on-bolt);
+}
+.gh .mbars b {
+  position: absolute;
+  bottom: -1.3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 500 0.68rem var(--mono);
+}
+.gh .rd {
+  margin: 1.6rem 0 0;
+  font: 500 0.82rem var(--mono);
+}
+
+/* Streak */
+.gh .t-streak {
+  border: 0;
+  background: var(--gh-pink);
+  color: var(--gh-on-pink);
+}
+.gh .t-streak .k,
+.gh .t-streak em {
+  color: color-mix(in srgb, var(--gh-on-pink) 70%, transparent);
+}
+.gh .dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: auto;
+}
+.gh .dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--gh-on-pink);
+}
+
+/* Weekly pace */
+.gh .t-pace {
+  border: 0;
+  background: var(--gh-blue);
+  color: #fff;
+}
+.gh .t-pace .k,
+.gh .t-pace em {
+  color: rgb(255 255 255 / 0.75);
+}
+
+/* Weekdays, hours, languages, years */
+.gh .t-day,
+.gh .t-hour,
+.gh .t-lang,
+.gh .t-years {
+  grid-column: span 2;
+}
+.gh .wbars {
+  display: grid;
+  gap: 3px;
+  margin-top: 0.5rem;
+}
+.gh .wbars span {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr 2.8rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.gh .wbars em {
+  font-size: 0.75rem;
+}
+.gh .wbars b {
+  font: 500 0.75rem var(--sans);
+  text-align: end;
+}
+.gh .wbars i {
+  position: relative;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.gh .wbars i::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--w);
+  border-radius: 4px;
+  background: var(--ink-2);
+  opacity: 0.45;
+}
+.gh .wbars .hi {
+  color: var(--ink);
+}
+.gh .wbars .hi i::after {
+  background: var(--bolt);
+  opacity: 1;
+}
+.gh .hbars {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  align-items: end;
+  gap: 2px;
+  height: 70px;
+  margin-top: auto;
+}
+.gh .hbars i {
+  height: var(--h);
+  min-height: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 25%, transparent);
+}
+.gh .hbars i.hi {
+  background: var(--bolt);
+}
+.gh .hax {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.3rem;
+  font: 500 0.62rem var(--mono);
+  color: var(--muted);
+}
+.gh .lbar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  margin-top: auto;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.gh .lbar i {
+  flex: var(--p);
+  background: var(--c);
+}
+.gh .lkey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.gh .lkey i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 0.35rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+.gh .lkey b {
+  font: 500 0.78rem var(--sans);
+  color: var(--ink);
+}
+.gh .yrs {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.4rem;
+}
+.gh .yr {
+  display: grid;
+  grid-template-columns: 3rem 1fr 3.6rem;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 32px;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: start;
+  cursor: pointer;
+}
+.gh .yr:hover,
+.gh .yr[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--bolt) 14%, transparent);
+}
+.gh .yr b {
+  font-weight: 500;
+  color: var(--muted);
+}
+.gh .yr[aria-pressed="true"] b {
+  color: var(--ink);
+}
+.gh .yr em {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.gh .yr i {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.gh .yr i::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--w);
+  border-radius: 4px;
+  background: var(--bolt);
+}
+.gh .tot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: auto 0 0;
+  padding-top: 0.6rem;
+  color: var(--muted);
+}
+.gh .tot b {
+  font: 600 2.2rem / 1 var(--serif);
+  color: var(--ink);
+}
+.gh .tot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 4px;
+}
+.gh .tot a:hover {
+  color: var(--accent);
+}
+.gh .tot .ic {
+  width: 1em;
+  height: 1em;
+}
+.gh .tot .ic.ext {
+  width: 0.72em;
+  height: 0.72em;
+  opacity: 0.5;
+}
+
+[dir="rtl"] .gh .t-pace > b {
+  direction: ltr;
+  text-align: right;
+}
+
+.gh-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+@media (max-width: 899px) {
+  .gh .bento {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gh .t-big {
+    grid-row: auto;
+  }
+}

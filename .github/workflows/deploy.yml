@@ -5,7 +5,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
   schedule:
-    # Weekly rebuild so live numbers (Chrome Web Store users and rating) stay current.
+    # Weekly rebuild so live numbers (Chrome Web Store users and rating, GitHub activity) stay current.
     - cron: "0 6 * * 1"
 
 permissions:
@@ -37,6 +37,9 @@ jobs:
 
       - name: Build site
         run: bun run build
+        env:
+          # Read-only use: GitHub search API for the "My year in code" numbers.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run tests
         run: bun test

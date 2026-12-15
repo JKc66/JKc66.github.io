@@ -3,6 +3,7 @@
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+import { applyGithubStats, fetchGithubData, summarize } from "./github-stats.js";
 import { applyStoreStats, fetchStoreStats } from "./store-stats.js";
 
 export const ROOT = process.cwd();
@@ -78,6 +79,7 @@ export async function buildSite() {
   ]);
 
   const storeStats = await fetchStoreStats();
+  const github = summarize(await fetchGithubData());
 
   const nav = indentBlock(readFileSync(join(PARTIALS_DIR, "nav.html"), "utf8").trim());
   const footer = indentBlock(readFileSync(join(PARTIALS_DIR, "footer.html"), "utf8").trim());
@@ -156,6 +158,7 @@ export async function buildSite() {
     }
 
     html = applyStoreStats(html, storeStats);
+    html = applyGithubStats(html, github, isAr ? "ar" : "en");
 
     mkdirSync(dirname(outPath), { recursive: true });
     writeFileSync(outPath, html);

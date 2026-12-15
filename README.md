@@ -6,10 +6,12 @@ Personal site of Jawad Khan. Plain HTML, CSS, and JS, built into `.build/` and d
 
 - `src/pages/` — Clean page HTML (`index.html`, `ar/index.html`, `cv/index.html`, `404.html`, and `work/*/index.html`).
 - `src/partials/` — Shared `<header>` and `<footer>` fragments (`en` and `ar`).
-- `src/styles/` — Modular CSS (`tokens.css`, `base.css`, `nav.css`, `hero.css`, `how.css`, `work.css`, `wins.css`, `experience.css`, `contact.css`, `footer.css`, `case-study.css`, `rtl.css`, `motion.css`, `404.css`, `cv.css`) imported via `main.css`.
-- `src/scripts/` — Modular JS (`theme-init.js`, `main.js`, `theme.js`, `nav.js`, `instagram.js`, `reveal.js`, `board.js`, `footer.js`, `not-found.js`, `cv.js`).
+- `src/styles/` — Modular CSS (`tokens.css`, `base.css`, `nav.css`, `hero.css`, `how.css`, `work.css`, `wins.css`, `github.css`, `experience.css`, `contact.css`, `footer.css`, `case-study.css`, `rtl.css`, `motion.css`, `404.css`, `cv.css`) imported via `main.css`.
+- `src/scripts/` — Modular JS (`theme-init.js`, `main.js`, `theme.js`, `nav.js`, `instagram.js`, `reveal.js`, `board.js`, `github.js`, `github-view.js`, `footer.js`, `not-found.js`, `cv.js`).
 - `src/static/` — Root static files (`CNAME`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, favicons, `cv.pdf`, and `cv/pdfjs/`).
 - `assets/` — Self-hosted fonts, logos, OG images, and responsive WebP media (`assets/src/` keeps unshipped originals and is excluded from `.build/`).
+- `src/data/github.json` — Snapshot of GitHub activity for the "My year in code" section.
+- `tools/github-stats.js` — Refreshes that section from GitHub on each deploy (falls back to the snapshot). Refresh the snapshot by hand with `GITHUB_TOKEN=$(gh auth token) LIVE_STATS=1 bun tools/github-stats.js`.
 - `tools/build.js` — Bundles and minifies CSS & JS with Bun, injects shared partials into each page, and emits the deployable site to `.build/`.
 
 ## Commands

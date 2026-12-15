@@ -2,6 +2,7 @@
 
 import { initBoard } from "./board.js";
 import { initFooter } from "./footer.js";
+import { initGithub } from "./github.js";
 import { initInstagram } from "./instagram.js";
 import { initNav } from "./nav.js";
 import { initReveal } from "./reveal.js";
@@ -12,4 +13,5 @@ initNav();
 initInstagram();
 initReveal();
 initBoard();
+initGithub();
 initFooter();
