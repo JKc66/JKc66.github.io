@@ -91,6 +91,7 @@
               <dd>
                 <a href="https://circuitvision.jawadk.me">Live demo</a> ·
                 <a href="https://github.com/JKc66/CircuitVision">Code on GitHub</a> ·
+                <a href="https://jawadk.me/CircuitVision/">Project page</a> ·
                 <a href="https://www.kaggle.com/code/mah01sam/yolov11-training-and-project-pipeline"
                   >YOLOv11 notebook</a
                 >
@@ -123,9 +124,11 @@
           <p>
             A <strong>YOLOv11</strong> model finds each component and draws a box around it. It was fine-tuned on
             hand-drawn circuits from the CGHD dataset plus schematic-component images, with augmentation, and reaches a
-            <strong>mAP50 of 0.93</strong>. Overlapping duplicates are removed with non-maximum suppression on
-            confidence. Phone photos are turned upright from their EXIF data first. Then the image is cropped to the
-            main group of parts, widened so nearby value labels stay in, and every box moves into the crop.
+            <strong>mAP50 of 0.93</strong>. CGHD has both <strong>IEEE/ANSI and IEC/DIN symbols</strong>, so it reads
+            both standards: a zigzag and a box resistor are both a resistor. Overlapping duplicates are removed with
+            non-maximum suppression on confidence. Phone photos are turned upright from their EXIF data first. Then the
+            image is cropped to the main group of parts, widened so nearby value labels stay in, and every box moves
+            into the crop.
           </p>
           <div class="wide">
             <ol class="panels">
@@ -336,6 +339,35 @@
             analysis shows how each source was read, so a wrong sign can be traced to what the code actually saw. AC
             sources drawn as a sine wave are recognised too: a sine wave has no + side, so it gets no warning.
           </p>
+          <p>
+            Batteries used to be left to Gemini, but a vision model can make things up, and a battery's + is plain to
+            see: it is the longer end plate. So batteries are read from the pixels too. The flat strokes across the wire
+            are found in 12 clean-ups, and the end with the clearly longer plate wins. On 49 hand-drawn CGHD batteries,
+            each read both ways up, it got <strong>70 of 98 right</strong>, said "not sure" on 28 and got none wrong.
+            The reader only knows signs inside the circle, so an IEC source with its + written beside it still gets its
+            direction from Gemini.
+          </p>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-app-battery-1600.67ca8f45.webp"
+              ><img
+                src="/assets/img/cv-app-battery-1600.67ca8f45.webp"
+                srcset="
+                  /assets/img/cv-app-battery-900.1eb02b79.webp   900w,
+                  /assets/img/cv-app-battery-1600.67ca8f45.webp 1600w
+                "
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="321"
+                alt="A battery in the app's Pipeline tab: the symbol in the drawing, turned upright, its strokes, the long plate boxed in green and the short one in orange, and a 12 to 0 vote for + on the top wire"
+                loading="lazy"
+                decoding="async"
+              ></a
+            >
+            <figcaption>
+              A battery in the Pipeline tab. Green: the longer plate, which is +. Orange: the shorter one. All 12
+              clean-ups voted for the top wire.
+            </figcaption>
+          </figure>
           <figure class="fig wide">
             <a href="/assets/img/cv-app-sources-1600.5dad26fb.webp"
               ><img
@@ -526,6 +558,10 @@
             <div>
               <dt>Source direction</dt>
               <dd>226 of 254 readings right, 28 not sure, none wrong</dd>
+            </div>
+            <div>
+              <dt>Battery polarity</dt>
+              <dd>70 of 98 readings right, 28 not sure, none wrong</dd>
             </div>
             <div>
               <dt>Recognition</dt>
