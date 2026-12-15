@@ -1,0 +1,60 @@
+/* Contact section. */
+
+.contact {
+  text-align: center;
+}
+.contact .out {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-bottom: 2rem;
+}
+.contact .out path {
+  fill: none;
+  stroke: var(--bolt);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  transition: stroke-dashoffset 2.2s var(--ease);
+}
+.contact .out.in path {
+  stroke-dashoffset: 0;
+}
+.contact .sub {
+  margin-inline: auto;
+}
+.mail {
+  margin-top: 1.4rem;
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 6vw, 2.2rem);
+}
+.mail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  text-decoration: none;
+  border-bottom: 2px solid var(--bolt);
+}
+.contact .cta {
+  justify-content: center;
+}
+.contact .btn {
+  min-height: 3.25rem;
+  padding: 0.85rem 1.4rem;
+  font-size: 1rem;
+}
+.contact .btn.icon {
+  width: 3.25rem;
+  padding: 0;
+}
+
+@media (max-width: 719px) {
+  .contact .cta {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: min(100%, 20rem);
+    margin-inline: auto;
+  }
+}

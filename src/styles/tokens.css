@@ -1,0 +1,129 @@
+/* Design tokens, web fonts, fallback metrics, and light/dark theme variables. */
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(/assets/fonts/newsreader-500.5613e2fc.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/newsreader-italic.fa9b9004.woff2) format("woff2");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/assets/fonts/dmsans.9fea608a.woff2) format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/jbmono-500.cb182fee.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/assets/fonts/caveat-jk.794681ea.woff2) format("woff2");
+}
+
+/* Fallbacks sized to match the web fonts, so the swap barely moves anything */
+@font-face {
+  font-family: "DM Sans fb";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 104.4%;
+  ascent-override: 95%;
+  descent-override: 29.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Serif fb";
+  src: local("Georgia"), local("Times New Roman"), local("Liberation Serif");
+  size-adjust: 96%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --canvas: #f7f6f3;
+  --paper: #fffefb;
+  --ink: #111111;
+  --ink-2: #3d3c39;
+  --muted: #6b6a67;
+  --line: rgba(17, 17, 17, 0.14);
+  --line-2: rgba(17, 17, 17, 0.18);
+  --accent: #2457d6;
+  --bolt: #facc15;
+  --bolt-ink: #6b4f00;
+  --purple: #6d28d9;
+  --shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 12px 32px -12px rgba(17, 17, 17, 0.14);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --serif: "Newsreader", "Serif fb", Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", "DM Sans fb", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --hand: "Caveat", "Segoe Script", cursive;
+  --wrap: 1120px;
+  --pad: clamp(1.15rem, 5vw, 2rem);
+  --sky: url(/assets/img/sky-day-1344.1862df9b.webp);
+  --sky-x: center;
+  --sky-top: #9fd4fc;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --canvas: #111111;
+  --paper: #1a1a19;
+  --ink: #f7f6f3;
+  --ink-2: #d6d4cf;
+  --muted: #a1a1aa;
+  --line: rgba(247, 246, 243, 0.1);
+  --line-2: rgba(247, 246, 243, 0.2);
+  --accent: #7aa2ff;
+  --bolt-ink: #facc15;
+  --purple: #c084fc;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  --sky: url(/assets/img/sky-night-1344.05e5edcb.webp);
+  --sky-x: center;
+  --sky-top: #102542;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #111111;
+    --paper: #1a1a19;
+    --ink: #f7f6f3;
+    --ink-2: #d6d4cf;
+    --muted: #a1a1aa;
+    --line: rgba(247, 246, 243, 0.1);
+    --line-2: rgba(247, 246, 243, 0.2);
+    --accent: #7aa2ff;
+    --bolt-ink: #facc15;
+    --purple: #c084fc;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+    --sky: url(/assets/img/sky-night-1344.05e5edcb.webp);
+    --sky-x: center;
+    --sky-top: #102542;
+    color-scheme: dark;
+  }
+}
+
+/* Light theme: firmer borders so cards stay crisp against the warm canvas */
+:root[data-theme="light"] :is(.card, .feature, .board, .facts, .next .tl) {
+  border-color: rgba(17, 17, 17, 0.16);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) :is(.card, .feature, .board, .facts, .next .tl) {
+    border-color: rgba(17, 17, 17, 0.16);
+  }
+}

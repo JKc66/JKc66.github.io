@@ -2,8 +2,9 @@
   "name": "jawadk.me",
   "private": true,
   "scripts": {
-    "build": "bun tools/inline.js",
+    "build": "bun tools/build.js",
     "test": "bun test",
-    "format": "bunx prettier --write --print-width 120 --html-whitespace-sensitivity css styles.css site.js tools/inline.js tools/site.test.js tools/nav.html tools/nav.ar.html tools/footer.html tools/footer.ar.html index.html 404.html ar/index.html cv/index.html work/alshhbaa/index.html work/misbar/index.html work/circuitvision/index.html work/nadhir/index.html && bun tools/inline.js"
+    "format": "bunx prettier --write \"src/{pages,partials,scripts,styles}/**/*.{html,css,js}\" \"tools/**/*.js\" \"package.json\" \".prettierrc.json\" \".github/**/*.yml\"",
+    "format:check": "bunx prettier --check \"src/{pages,partials,scripts,styles}/**/*.{html,css,js}\" \"tools/**/*.js\" \"package.json\" \".prettierrc.json\" \".github/**/*.yml\""
   }
 }

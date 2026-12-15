@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Agent skills, Jawad Khan</title>
+    <meta
+      name="description"
+      content="Agent skills by Jawad Khan: arabic-ui teaches coding agents natural Arabic and right-to-left layouts, and custom-icons makes consistent SVG and transparent icon sets."
+    />
+    <meta name="author" content="Jawad Khan" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jawadk.me/work/agent-skills/" />
+    <meta property="og:site_name" content="Jawad Khan" />
+    <meta property="og:title" content="Agent skills: natural Arabic and custom icons for coding agents" />
+    <meta
+      property="og:description"
+      content="Agent skills by Jawad Khan: arabic-ui teaches coding agents natural Arabic and right-to-left layouts, and custom-icons makes consistent SVG and transparent icon sets."
+    />
+    <meta property="og:image" content="https://jawadk.me/assets/og-agent-skills.jpg?v=1" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://jawadk.me/assets/og-agent-skills.jpg?v=1" />
+    <link rel="canonical" href="https://jawadk.me/work/agent-skills/" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/assets/fonts/newsreader-500.5613e2fc.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/dmsans.9fea608a.woff2" as="font" type="font/woff2" crossorigin />
+    <script id="theme-init"></script>
+    <style id="css"></style>
+    <script defer data-site="qasz2g69" data-domain="jawadk.me" src="https://analytics.jawadk.me/piqo.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24">
+          <path d="M6 2h8l5 5v15H6z" />
+          <path d="M14 2v5h5M9 13h7M9 17h5" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
+      </defs>
+    </svg>
+    <header class="nav"></header>
+    <main id="main">
+      <section class="cs-hero">
+        <div class="cs">
+          <a class="crumb" href="/#work"
+            ><svg class="ic" aria-hidden="true"><use href="#i-back" /></svg>All work</a
+          >
+          <h1>Agent skills</h1>
+          <p class="dek">
+            Two open-source skills that teach coding agents a craft they get wrong by default: natural Arabic and
+            right-to-left layouts, and consistent custom icons.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Context</dt>
+              <dd>Open-source projects, 2026</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Wrote both skills, their references, scripts and tests</dd>
+            </div>
+            <div>
+              <dt>Works with</dt>
+              <dd>Coding agents that load skills, such as Claude Code, Codex and Antigravity</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>Markdown instructions, TypeScript, Python, Pillow, Potrace, SVGO</dd>
+            </div>
+            <div>
+              <dt>Links</dt>
+              <dd>
+                <a href="https://github.com/JKc66/arabic-ui">arabic-ui</a> ·
+                <a href="https://github.com/JKc66/custom-icons-skill">custom-icons-skill</a> (both MIT)
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="band">
+        <article class="cs">
+          <h2>What a skill is</h2>
+          <p>
+            A skill is a folder an agent loads when a task matches it: a <strong>SKILL.md</strong> with the workflow,
+            reference files it reads when needed, and scripts it can run. Each one installs with one command.
+          </p>
+          <figure class="fig">
+            <pre class="term" dir="ltr"><span class="c"># add a skill to your agent</span>
+<b>npx</b> skills add jkc66/arabic-ui
+<b>npx</b> skills add jkc66/custom-icons-skill</pre>
+          </figure>
+
+          <h2>arabic-ui</h2>
+          <h3>The problem</h3>
+          <p>
+            Agents write Arabic that reads like a word-for-word translation from English, known as
+            <span lang="ar" dir="rtl">العرنجية</span>. They also get plurals wrong, since Arabic has six plural forms,
+            and break right-to-left layouts with mixed text and numbers.
+          </p>
+          <h3>What the skill does</h3>
+          <div class="tbl">
+            <table>
+              <thead>
+                <tr>
+                  <th>In English</th>
+                  <th>Word for word</th>
+                  <th>With the skill</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Saved successfully</td>
+                  <td lang="ar" dir="rtl">تم الحفظ بنجاح</td>
+                  <td lang="ar" dir="rtl">حُفظت التغييرات</td>
+                </tr>
+                <tr>
+                  <td>Enter your email</td>
+                  <td lang="ar" dir="rtl">قم بإدخال البريد الإلكتروني الخاص بك</td>
+                  <td lang="ar" dir="rtl">أدخل بريدك الإلكتروني</td>
+                </tr>
+                <tr>
+                  <td>Failed to connect</td>
+                  <td lang="ar" dir="rtl">فشل في الاتصال بالخادم</td>
+                  <td lang="ar" dir="rtl">تعذّر الاتصال بالخادم</td>
+                </tr>
+                <tr>
+                  <td>2 hours ago</td>
+                  <td lang="ar" dir="rtl">منذ 2 ساعات</td>
+                  <td lang="ar" dir="rtl">قبل ساعتين</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>
+              <strong>A glossary of 85+ calques</strong> with natural replacements, drawn from Ahmad Al-Ghamdi's book
+              <span lang="ar" dir="rtl">«العرنجية»</span>.
+            </li>
+            <li>
+              <strong>Interface grammar:</strong> buttons use a verbal noun (<span lang="ar" dir="rtl">حفظ</span>),
+              input hints use the imperative (<span lang="ar" dir="rtl">أدخل بريدك</span>).
+            </li>
+            <li>
+              <strong>Plurals:</strong> a small TypeScript helper picks the right form for any count, including the
+              dual, with tests for each form.
+            </li>
+            <li>
+              <strong>Right to left:</strong> CSS logical properties and isolation for mixed text such as
+              <span dir="ltr">2 GB / 10 GB</span>.
+            </li>
+            <li><strong>Long-form writing:</strong> a second mode for articles and docs that cuts filler openers.</li>
+          </ul>
+
+          <h2>custom-icons</h2>
+          <h3>The problem</h3>
+          <p>
+            Ask an agent for a set of icons and you get a mix of styles, clipped edges, white backgrounds and SVGs full
+            of noise.
+          </p>
+          <h3>What the skill does</h3>
+          <ol>
+            <li>Fixes the subject, style, palette, format and size of each icon before drawing anything.</li>
+            <li>Picks a branch: SVG for line art and flat shapes, transparent PNG or WebP for 3D and detailed art.</li>
+            <li>
+              Runs scripts for each branch: tracing with <strong>Potrace</strong>, removing a flat background colour,
+              normalising the canvas and optimising with <strong>SVGO</strong>.
+            </li>
+            <li>
+              Checks every file with a validator: canvas size, transparent corners, and an SVG with no scripts or
+              embedded images.
+            </li>
+          </ol>
+          <h3>A blind test</h3>
+          <p>
+            Ten fresh agents each got the skill, one made-up concept and the same style brief. None could see the
+            others' work. All ten files passed the validator. Seven are transparent PNGs, and three are SVGs the agents
+            drew directly.
+          </p>
+          <ul class="icons" aria-label="Icons from the blind test">
+            <li>
+              <img
+                src="/assets/img/icon-chronobloom-240.abed95f0.webp"
+                srcset="
+                  /assets/img/icon-chronobloom-240.abed95f0.webp 1x,
+                  /assets/img/icon-chronobloom-480.2f933bc0.webp 2x
+                "
+                width="240"
+                height="240"
+                alt="Chronobloom, a 3D icon made with the skill"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Chronobloom <i>PNG</i></span>
+            </li>
+            <li>
+              <img
+                src="/assets/img/icon-stormkeeper-240.e40aad79.webp"
+                srcset="
+                  /assets/img/icon-stormkeeper-240.e40aad79.webp 1x,
+                  /assets/img/icon-stormkeeper-480.22ee04e5.webp 2x
+                "
+                width="240"
+                height="240"
+                alt="Stormkeeper, a 3D icon made with the skill"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Stormkeeper <i>PNG</i></span>
+            </li>
+            <li>
+              <img
+                src="/assets/img/icon-echo-forge-240.1075df64.webp"
+                srcset="
+                  /assets/img/icon-echo-forge-240.1075df64.webp 1x,
+                  /assets/img/icon-echo-forge-480.bfa5c805.webp 2x
+                "
+                width="240"
+                height="240"
+                alt="Echo Forge, a 3D icon made with the skill"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Echo Forge <i>PNG</i></span>
+            </li>
+            <li>
+              <img
+                src="/assets/img/icon-memory-orchard-240.94e21493.webp"
+                srcset="
+                  /assets/img/icon-memory-orchard-240.94e21493.webp 1x,
+                  /assets/img/icon-memory-orchard-480.edeb047c.webp 2x
+                "
+                width="240"
+                height="240"
+                alt="Memory Orchard, a 3D icon made with the skill"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Memory Orchard <i>PNG</i></span>
+            </li>
+            <li>
+              <img
+                src="/assets/img/icon-tide-compass-240.93ed450f.webp"
+                srcset="
+                  /assets/img/icon-tide-compass-240.93ed450f.webp 1x,
+                  /assets/img/icon-tide-compass-480.08e2baea.webp 2x
+                "
+                width="240"
+                height="240"
+                alt="Tide Compass, a 3D icon made with the skill"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Tide Compass <i>PNG</i></span>
+            </li>
+            <li>
+              <img
+                src="/assets/img/icon-dream-relay-240.14f68278.webp"
+                srcset="
+                  /assets/img/icon-dream-relay-240.14f68278.webp 1x,
+                  /assets/img/icon-dream-relay-480.8dcb59aa.webp 2x
+                "
+                width="240"
+                height="240"
+                alt="Dream Relay, a 3D icon made with the skill"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Dream Relay <i>PNG</i></span>
+            </li>
+            <li>
+              <img
+                src="/assets/img/icon-gravity-loom-240.f2c04867.webp"
+                srcset="
+                  /assets/img/icon-gravity-loom-240.f2c04867.webp 1x,
+                  /assets/img/icon-gravity-loom-480.5239e495.webp 2x
+                "
+                width="240"
+                height="240"
+                alt="Gravity Loom, a 3D icon made with the skill"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Gravity Loom <i>PNG</i></span>
+            </li>
+            <li>
+              <img
+                src="/assets/img/icon-kindness-engine.75d6b199.svg"
+                width="240"
+                height="240"
+                alt="Kindness Engine, an SVG icon drawn by an agent with the skill"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Kindness Engine <i>SVG</i></span>
+            </li>
+            <li>
+              <img
+                src="/assets/img/icon-idea-cistern.db6ad0b7.svg"
+                width="240"
+                height="240"
+                alt="Idea Cistern, an SVG icon drawn by an agent with the skill"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Idea Cistern <i>SVG</i></span>
+            </li>
+            <li>
+              <img
+                src="/assets/img/icon-quiet-signal.c7098659.svg"
+                width="240"
+                height="240"
+                alt="Quiet Signal, an SVG icon drawn by an agent with the skill"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>Quiet Signal <i>SVG</i></span>
+            </li>
+          </ul>
+
+          <h2>Honest limits</h2>
+          <ul>
+            <li>The validator checks structure, not taste. Whether an icon looks good is still a person's call.</li>
+            <li>The 3D icons need an image model; tracing needs Potrace installed.</li>
+            <li>arabic-ui is a style guide with firm opinions. It writes formal Arabic, not dialect.</li>
+          </ul>
+          <p class="go">
+            <a href="https://github.com/JKc66/arabic-ui"
+              >arabic-ui on GitHub<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></a
+            ><a href="https://github.com/JKc66/custom-icons-skill"
+              >custom-icons-skill on GitHub<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
+            ></a>
+          </p>
+          <nav class="next" aria-label="More work">
+            <a class="tl" href="/work/alshhbaa/"
+              >Next: Alshhbaa, a company's whole stack<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
+            ></a>
+            <a class="tl" href="/work/whatsrecall/"
+              >More work: WhatsRecall, a WhatsApp archive<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
+            ></a>
+          </nav>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot"></footer>
+    <script id="js"></script>
+  </body>
+</html>

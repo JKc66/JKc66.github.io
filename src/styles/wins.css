@@ -1,0 +1,91 @@
+/* Wins timeline section. */
+
+.wins {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.wins::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.45rem;
+  top: 0.6rem;
+  bottom: 2rem;
+  width: 2px;
+  background: linear-gradient(var(--bolt), var(--accent));
+  opacity: 0.5;
+}
+.wins li {
+  position: relative;
+  padding: 0 0 1.7rem;
+  padding-inline-start: 2.2rem;
+  display: grid;
+  gap: 0.15rem;
+}
+.wins li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.3rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--bolt);
+  border: 3px solid var(--canvas);
+  box-shadow: 0 0 0 1px var(--line-2);
+}
+.wins time {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+.wins b {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.wins span {
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+.wins a {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 4px;
+}
+.wins a:hover {
+  color: var(--accent);
+}
+.wins a .ic {
+  width: 0.9em;
+  height: 0.9em;
+}
+.wins .lk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+  margin: 0;
+}
+
+@media (min-width: 960px) {
+  #wins .wrap {
+    display: grid;
+    grid-template-columns: 0.85fr 1.3fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  #wins .head {
+    position: sticky;
+    top: 6rem;
+  }
+}

@@ -1,0 +1,42 @@
+/* Scroll reveals, hero entrance animations, and tactile press feedback. */
+
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.rise {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: rise 1s var(--ease) forwards;
+}
+.rise.d1 {
+  animation-delay: 0.08s;
+}
+.rise.d2 {
+  animation-delay: 0.16s;
+}
+.rise.d3 {
+  animation-delay: 0.24s;
+}
+.rise.d4 {
+  animation-delay: 0.36s;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:is(.btn, .cvb, .theme, .burger):active {
+  transform: scale(0.97);
+}

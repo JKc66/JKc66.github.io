@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>CircuitVision case study, Jawad Khan</title>
+    <meta
+      name="description"
+      content="How CircuitVision turns a photo of a circuit, even a hand-drawn one, into a SPICE netlist: YOLOv11 detection, SAM 2 segmentation, Gemini value reading and simulation."
+    />
+    <meta name="author" content="Jawad Khan" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jawadk.me/work/circuitvision/" />
+    <meta property="og:site_name" content="Jawad Khan" />
+    <meta property="og:title" content="CircuitVision: from a photo of a circuit to a simulation" />
+    <meta
+      property="og:description"
+      content="How CircuitVision turns a photo of a circuit, even a hand-drawn one, into a SPICE netlist: YOLOv11 detection, SAM 2 segmentation, Gemini value reading and simulation."
+    />
+    <meta property="og:image" content="https://jawadk.me/assets/og-circuitvision.jpg?v=14" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://jawadk.me/assets/og-circuitvision.jpg?v=14" />
+    <link rel="canonical" href="https://jawadk.me/work/circuitvision/" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/assets/fonts/newsreader-500.5613e2fc.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/dmsans.9fea608a.woff2" as="font" type="font/woff2" crossorigin />
+    <script id="theme-init"></script>
+    <style id="css"></style>
+    <script defer data-site="qasz2g69" data-domain="jawadk.me" src="https://analytics.jawadk.me/piqo.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24">
+          <path d="M6 2h8l5 5v15H6z" />
+          <path d="M14 2v5h5M9 13h7M9 17h5" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
+      </defs>
+    </svg>
+    <header class="nav"></header>
+    <main id="main">
+      <section class="cs-hero">
+        <div class="cs">
+          <a class="crumb" href="/#work"
+            ><svg class="ic" aria-hidden="true"><use href="#i-back" /></svg>All work</a
+          >
+          <h1>CircuitVision</h1>
+          <p class="dek">
+            A photo of a circuit goes in, a SPICE netlist you can simulate comes out. Even when the circuit is drawn by
+            hand on paper.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Context</dt>
+              <dd>Senior design project, Islamic University of Madinah, Aug 2024 – May 2025. Rebuilt in Dec 2026.</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>The work around the models: processing pipeline, netlist, simulation, web app and hosting</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>
+                Senior design team with <a href="https://mahmoud-sameh.me/">Mahmoud Sameh</a> (<a
+                  href="https://www.linkedin.com/in/mah-sam"
+                  >LinkedIn</a
+                >, <a href="https://github.com/mah-sam">GitHub</a>), who led the models (YOLOv11 and SAM 2)
+              </dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>Python, PyTorch, YOLOv11, SAM 2, OpenCV, Gemini, FastAPI, SolidJS, ngspice, CircuitJS1</dd>
+            </div>
+            <div>
+              <dt>Result</dt>
+              <dd>Winner, AI Hackathon at IUM, Nov 2024</dd>
+            </div>
+            <div>
+              <dt>Links</dt>
+              <dd>
+                <a href="https://circuitvision.jawadk.me">Live demo</a> ·
+                <a href="https://github.com/JKc66/CircuitVision">Code on GitHub</a> ·
+                <a href="https://www.kaggle.com/code/mah01sam/yolov11-training-and-project-pipeline"
+                  >YOLOv11 notebook</a
+                >
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="band">
+        <article class="cs">
+          <h2>The problem</h2>
+          <p>
+            To simulate a circuit you first have to retype it: every component, every value and every connection, by
+            hand, into a SPICE netlist. It is slow, and one wrong node breaks the whole result. Students and engineers
+            do this all the time for circuits that already exist as a drawing, a textbook figure or a photo of a
+            whiteboard.
+          </p>
+          <p>
+            We wanted the drawing itself to be the input. That means reading messy, real-world images: hand-drawn lines,
+            uneven lighting, different symbol styles, and values written as text next to each part.
+          </p>
+
+          <h2>The approach</h2>
+          <p>
+            No single model does all of this well, so CircuitVision chains four stages. Each one narrows the problem for
+            the next.
+          </p>
+
+          <h3>1. Find the components</h3>
+          <p>
+            A <strong>YOLOv11</strong> model finds each component and draws a box around it. It was fine-tuned on
+            hand-drawn circuits from the CGHD dataset plus schematic-component images, with augmentation, and reaches a
+            <strong>mAP50 of 0.93</strong>. Overlapping duplicates are removed with non-maximum suppression on
+            confidence. Phone photos are turned upright from their EXIF data first. Then the image is cropped to the
+            main group of parts, widened so nearby value labels stay in, and every box moves into the crop.
+          </p>
+          <div class="wide">
+            <ol class="panels">
+              <li>
+                <a href="/assets/img/cv-p1-input-980.c2603ddd.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-p1-input-980.c2603ddd.webp"
+                      srcset="
+                        /assets/img/cv-p1-input-520.9d922726.webp 520w,
+                        /assets/img/cv-p1-input-980.c2603ddd.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="737"
+                      alt="Photos of circuits CircuitVision takes in: a scribbled sketch, a circuit on yellow paper, a textbook problem and a green-tinted copy"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="cap"
+                    ><i>01</i><span><b>Input</b> · Photos and scans, neat or hand-drawn</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-p1-detect-980.45f4ba6e.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-p1-detect-980.45f4ba6e.webp"
+                      srcset="
+                        /assets/img/cv-p1-detect-520.6c784db6.webp 520w,
+                        /assets/img/cv-p1-detect-980.45f4ba6e.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="747"
+                      alt="The same circuits with YOLOv11 boxes on each component, junction and text label"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="cap"
+                    ><i>02</i><span><b>Detect</b> · YOLOv11 boxes every component, junction and label</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-p1-crop-980.8e3493cf.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-p1-crop-980.8e3493cf.webp"
+                      srcset="
+                        /assets/img/cv-p1-crop-520.d4f2315b.webp 520w,
+                        /assets/img/cv-p1-crop-980.8e3493cf.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="745"
+                      alt="Detected regions cropped out of the circuits for the next stage"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="cap"
+                    ><i>03</i><span><b>Crop</b> · Each region cut out so the next model reads it</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-p1-direction-980.fa165afc.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-p1-direction-980.fa165afc.webp"
+                      srcset="
+                        /assets/img/cv-p1-direction-520.bd5e397a.webp 520w,
+                        /assets/img/cv-p1-direction-980.fa165afc.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="745"
+                      alt="Two hand-drawn sources: in the drawing, turned upright, and the plus crossing and the arrow the image processing found"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="cap"
+                    ><i>04</i><span><b>Direction</b> · The + sign or arrow, read from the pixels</span></span
+                  ></a
+                >
+              </li>
+            </ol>
+          </div>
+
+          <figure class="fig wide">
+            <a href="/assets/img/cv-phase1-1600.42c86a8c.webp"
+              ><img
+                src="/assets/img/cv-phase1-1600.42c86a8c.webp"
+                srcset="/assets/img/cv-phase1-900.c14daf48.webp 900w, /assets/img/cv-phase1-1600.42c86a8c.webp 1600w"
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="579"
+                alt="Phase 1 in four steps: the photo, YOLOv11 boxes on every part and label, the crop window around the circuit, and the cropped image with its boxes"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>
+              Phase 1: photo, detection, crop window and the cropped image, from a real run of the hand-drawn example.
+            </figcaption>
+          </figure>
+
+          <h3>2. Trace the wires</h3>
+          <p>
+            The image is cropped to the area the components cover, which strips out background noise. A fine-tuned
+            <strong>SAM 2</strong> then produces a mask of the conductive traces. Fine-tuned on only 267 segmentation
+            maps from CGHD, it reaches <strong>98.7% pixel accuracy</strong>.
+          </p>
+          <p>
+            With the component areas cut out of the mask, a custom node algorithm, including a pixel-based corner
+            finder, works out which parts connect to which.
+          </p>
+          <p>
+            Wires drawn across each other without a dot were the hardest case. In the wire mask they are one blob, so
+            both wires became one node and parts went missing from the netlist. YOLO also boxes crossings, so I use
+            that: where exactly four wires enter a crossing box, the box is cut out of the mask and opposite wires are
+            joined again, so each wire keeps its own node. A dot on the crossing means the wires really do connect, and
+            if splitting leaves a wire that reaches fewer than two parts, the split is undone. Before this fix, all
+            <strong>7 test photos</strong> with crossings came out wrong; after it, all 7 were right. YOLO still misses
+            some crossings, which is a limit I list openly.
+          </p>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-crossings-1600.945f1f38.webp"
+              ><img
+                src="/assets/img/cv-crossings-1600.945f1f38.webp"
+                srcset="
+                  /assets/img/cv-crossings-900.98dd8899.webp   900w,
+                  /assets/img/cv-crossings-1600.945f1f38.webp 1600w
+                "
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="834"
+                alt="Two hand-drawn bridge rectifiers. Before the fix, crossing wires share one colour, so they are one node; after it, each wire keeps its own colour"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>
+              Each colour is one node. Before: crossing wires joined, parts lost. After: kept apart. Photos:
+              <a href="https://zenodo.org/records/17469897">CGHD v16</a>, CC BY 4.0.
+            </figcaption>
+          </figure>
+          <p>
+            The app shows this for every image: each crossing YOLO found, the four wires entering its box, the nodes
+            after the split and what was decided. I added a <em>Crossing wires</em> example so anyone can see it.
+          </p>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-app-crossing-1600.3554473b.webp"
+              ><img
+                src="/assets/img/cv-app-crossing-1600.3554473b.webp"
+                srcset="
+                  /assets/img/cv-app-crossing-900.30922391.webp   900w,
+                  /assets/img/cv-app-crossing-1600.3554473b.webp 1600w
+                "
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="581"
+                alt="The Crossing wires step in the app: the crossing in the drawing, the four wires entering its box in two colours, and the two separate nodes after the split, marked Kept apart"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>The Crossing wires step of the app's Pipeline tab, from the Crossing wires example.</figcaption>
+          </figure>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-phase2-1600.29f081af.webp"
+              ><img
+                src="/assets/img/cv-phase2-1600.29f081af.webp"
+                srcset="/assets/img/cv-phase2-900.30a5e2bb.webp 900w, /assets/img/cv-phase2-1600.29f081af.webp 1600w"
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="630"
+                alt="Phase 2 in five steps: the SAM 2 wire mask, the parts cut out, a crossing split into two nodes, the nodes in colour, and a source's + sign found by image processing"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>
+              Phase 2: wires, nodes, a crossing and a source direction, from real runs of two of the app's examples.
+            </figcaption>
+          </figure>
+
+          <h3>3. Read the values and write the netlist</h3>
+          <p>
+            First comes a structural netlist with no values: just which components sit between which nodes. Then each
+            component gets a numbered label on the image, and <strong>Gemini</strong> reads the type and value next to
+            each number, such as 10 kΩ, 100 µF or 12 V. This also cross-checks the types YOLO found. Incomplete entries
+            are filtered out, so the output is ready for SPICE.
+          </p>
+          <p>
+            Each source also needs a direction, because flipping one changes the sign of its answer. I replaced the AI
+            call for this with plain <strong>image processing</strong>: it reads the + sign or the arrow inside the
+            symbol in about 40 ms. The symbol is turned so its wires leave at the top and the bottom, the pen strokes
+            are separated from the paper, and then a + is where two strokes cross, a − is one short stroke and an arrow
+            is wider at its head. 24 differently cleaned copies of the crop vote, and without a clear winner the answer
+            is "not sure".
+          </p>
+          <p>
+            I tested it on 127 hand-drawn sources, each as drawn and upside down. It got
+            <strong>226 of 254 right</strong>, said "not sure" on 28 and got none wrong. I tuned its rules on those same
+            drawings, so new ones may do a little worse. When it isn't sure, it falls back to Gemini's answer. Every
+            analysis shows how each source was read, so a wrong sign can be traced to what the code actually saw. AC
+            sources drawn as a sine wave are recognised too: a sine wave has no + side, so it gets no warning.
+          </p>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-app-sources-1600.5dad26fb.webp"
+              ><img
+                src="/assets/img/cv-app-sources-1600.5dad26fb.webp"
+                srcset="
+                  /assets/img/cv-app-sources-900.c98d41df.webp   900w,
+                  /assets/img/cv-app-sources-1600.5dad26fb.webp 1600w
+                "
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="838"
+                alt="The Source directions step in the app: for each source the drawing, the symbol turned upright, its strokes and circle and the marks found, with vote bars and the verdict Set from the pixels"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>
+              The Source directions step of the app's Pipeline tab. Green: the + crossing. Orange: the − stroke. Violet:
+              the arrow. The bars show how the 24 clean-ups voted, with the 9 needed marked. Both readings are kept,
+              because only the value step says whether a part is a voltage or a current source; then the card says
+              whether the pixels or the vision model set the direction.
+            </figcaption>
+          </figure>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-phase3-1600.218443cf.webp"
+              ><img
+                src="/assets/img/cv-phase3-1600.218443cf.webp"
+                srcset="/assets/img/cv-phase3-900.b95aae75.webp 900w, /assets/img/cv-phase3-1600.218443cf.webp 1600w"
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="579"
+                alt="Phase 3: the numbered image, the netlist without values, the vision model's answer and the final SPICE netlist"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>Phase 3: from the numbered image to a SPICE netlist.</figcaption>
+          </figure>
+
+          <h3>4. Simulate</h3>
+          <p>
+            The netlist runs through <strong>ngspice</strong>, which returns the voltages and currents you would
+            otherwise work out by hand: the operating point for DC circuits, and phasors for AC. One click opens the
+            same circuit in CircuitJS1, where you can edit it and watch it run.
+          </p>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-phase4-1600.2bd311d0.webp"
+              ><img
+                src="/assets/img/cv-phase4-1600.2bd311d0.webp"
+                srcset="/assets/img/cv-phase4-900.7ac7af62.webp 900w, /assets/img/cv-phase4-1600.2bd311d0.webp 1600w"
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="579"
+                alt="Phase 4: the netlist, node voltages and currents from ngspice, and the circuit running in CircuitJS1"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>Phase 4: ngspice and CircuitJS1 on the same netlist.</figcaption>
+          </figure>
+
+          <h2>The product</h2>
+          <div class="wide">
+            <ol class="panels">
+              <li>
+                <a href="/assets/img/cv-app-home-980.7b4ff6a5.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-app-home-980.7b4ff6a5.webp"
+                      srcset="
+                        /assets/img/cv-app-home-520.ea6b1f54.webp 520w,
+                        /assets/img/cv-app-home-980.7b4ff6a5.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="737"
+                      alt="CircuitVision homepage in dark mode: upload box, nine example circuits and the four steps"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="cap"
+                    ><i>01</i><span><b>Upload</b> · A photo, the camera, or one of nine examples</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-app-pipeline-980.10be51bf.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-app-pipeline-980.10be51bf.webp"
+                      srcset="
+                        /assets/img/cv-app-pipeline-520.3d7b1822.webp 520w,
+                        /assets/img/cv-app-pipeline-980.10be51bf.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="737"
+                      alt="Pipeline tab: one card per stage; here the SAM 2 wire mask, the Crossing wires step with a crossing kept apart, and the node masks"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="cap"
+                    ><i>02</i><span><b>Debug</b> · One card per stage, down to each crossing and source</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-app-sim-980.e8e4c72a.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-app-sim-980.e8e4c72a.webp"
+                      srcset="
+                        /assets/img/cv-app-sim-520.af7e20ed.webp 520w,
+                        /assets/img/cv-app-sim-980.e8e4c72a.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="737"
+                      alt="Simulation tab: the netlist, node voltages and branch currents from ngspice"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="cap"
+                    ><i>03</i><span><b>Simulate</b> · ngspice gives node voltages and currents</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-app-cjs-980.d5ec4e58.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-app-cjs-980.d5ec4e58.webp"
+                      srcset="
+                        /assets/img/cv-app-cjs-520.71d199c4.webp 520w,
+                        /assets/img/cv-app-cjs-980.d5ec4e58.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="737"
+                      alt="CircuitJS1 tab: the same circuit running in the interactive simulator"
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span class="cap"
+                    ><i>04</i><span><b>Edit</b> · The circuit opens live in CircuitJS1</span></span
+                  ></a
+                >
+              </li>
+            </ol>
+          </div>
+          <ul>
+            <li>
+              Analysis starts as soon as an image is uploaded. Photos are turned upright from their EXIF data first.
+            </li>
+            <li>
+              A Pipeline tab shows every stage as a compact card: its time, a few facts and its images, from the EXIF
+              data and the crop window to the wire mask, each crossing, the nodes, each source's direction with its
+              votes, and the numbered image sent to Gemini. When a result is wrong, you can see which step went wrong.
+            </li>
+            <li>
+              In December 2026 I rebuilt it. A FastAPI server and a SolidJS 2.0 page replaced the Streamlit app, with a
+              queue, rate limits, share links and a disk cache. It runs as a public demo on a server I manage, on
+              desktop and phone, in light or dark mode, and adds a camera button, a <code>.cir</code> download and the
+              CircuitJS1 viewer.
+            </li>
+            <li>
+              The same month I fixed how it reads a circuit: crossing wires are kept apart, source directions come from
+              the pixels, sine-wave sources are recognised, a wire only joins a part it touches, and
+              <code>1M</code> is written as <code>1Meg</code> because SPICE reads <code>M</code> as milli. Nine
+              examples, each with checked values, show it without calling the paid model.
+            </li>
+          </ul>
+
+          <h2>Results</h2>
+          <dl class="facts">
+            <div>
+              <dt>Detection</dt>
+              <dd>0.93 mAP50 on circuit components</dd>
+            </div>
+            <div>
+              <dt>Segmentation</dt>
+              <dd>98.7% pixel accuracy on wire masks, fine-tuned on 267 CGHD maps</dd>
+            </div>
+            <div>
+              <dt>Crossing wires</dt>
+              <dd>7 of 7 test photos right, all 7 wrong before</dd>
+            </div>
+            <div>
+              <dt>Source direction</dt>
+              <dd>226 of 254 readings right, 28 not sure, none wrong</dd>
+            </div>
+            <div>
+              <dt>Recognition</dt>
+              <dd>Won the AI Hackathon at the Islamic University of Madinah, Nov 2024</dd>
+            </div>
+          </dl>
+
+          <nav class="next" aria-label="More work">
+            <a class="tl" href="/work/agent-skills/"
+              >Next: Agent skills, Arabic and icons<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
+            ></a>
+            <a class="tl" href="/work/alshhbaa/"
+              >More work: Alshhbaa, a company's whole stack<svg class="ic" aria-hidden="true">
+                <use href="#i-arrow" /></svg
+            ></a>
+          </nav>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot"></footer>
+    <script id="js"></script>
+  </body>
+</html>

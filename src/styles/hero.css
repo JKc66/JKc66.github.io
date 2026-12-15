@@ -1,0 +1,484 @@
+/* Hero sky (day and cloudy night), badge, display headline, inline word pictures, stats, and tool ribbon. */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: -4.1rem;
+  padding: 6rem var(--pad) 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 62%,
+    color-mix(in srgb, var(--canvas) 55%, transparent) 84%,
+    var(--canvas) 99%
+  );
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--sky-top) var(--sky) center bottom / cover no-repeat;
+  animation: drift 40s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.03) translate3d(-0.5%, 0, 0);
+  }
+  to {
+    transform: scale(1.07) translate3d(0.8%, -0.5%, 0);
+  }
+}
+@keyframes drift-sm {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.04) translate3d(0, -0.5%, 0);
+  }
+}
+
+.hero-in {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.badge {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+  max-width: 100%;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.badge img {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.badge b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.badge .sm {
+  display: none;
+}
+
+.name {
+  margin-top: 1.15rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(3.1rem, 9.5vw, 5.9rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.title {
+  margin-top: 0.9rem;
+  max-width: 34ch;
+  margin-inline: auto;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 3.6vw, 1.9rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  opacity: 0.9;
+  text-wrap: balance;
+}
+.title em {
+  font-style: italic;
+  color: var(--ink);
+}
+
+.lede {
+  margin-top: 0.75rem;
+  margin-inline: auto;
+  max-width: 46ch;
+  font-size: clamp(0.98rem, 2.5vw, 1.12rem);
+  line-height: 1.5;
+  color: var(--ink);
+  opacity: 0.82;
+  text-wrap: balance;
+}
+
+.nw {
+  white-space: nowrap;
+}
+
+/* Inline miniature SVG windows inside the hero sentence */
+.wimg {
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  width: 2em;
+  height: 1.15em;
+  margin: -0.2em 0 0;
+  margin-inline: 0.28em 0.08em;
+  border-radius: 0.32em;
+  overflow: hidden;
+  border: 2px solid var(--paper);
+  box-shadow: var(--shadow);
+  background: var(--paper);
+  transform: rotate(var(--r, -3deg));
+  animation:
+    pop 0.9s var(--ease) both,
+    float 5s ease-in-out infinite;
+  animation-delay: var(--dl, 0.3s), calc(var(--dl, 0.3s) + 1s);
+}
+.wimg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: rotate(var(--r, -3deg)) scale(0.4) translateY(0.3em);
+  }
+}
+@keyframes float {
+  50% {
+    transform: rotate(calc(var(--r, -3deg) * -1)) translateY(-0.06em);
+  }
+}
+@keyframes blinkbox {
+  0%,
+  15% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+  30%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.p-sun {
+  --r: -3deg;
+  --dl: 0.35s;
+  background: #0b1a33;
+}
+.p-sun .cells rect {
+  fill: #1e4fa3;
+  stroke: #6f9be8;
+  stroke-width: 0.6;
+}
+.p-sun .hit {
+  fill: none;
+  stroke: #ff5d5d;
+  stroke-width: 1.6;
+  animation: blinkbox 2.8s ease-in-out infinite 0.6s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.p-sun .scan {
+  fill: #5ee1ff;
+  animation: sweep2 2.2s linear infinite;
+}
+@keyframes sweep2 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(30px);
+  }
+}
+
+.p-law {
+  --r: 3deg;
+  --dl: 0.55s;
+  background: #14213d;
+}
+.p-law path,
+.p-law circle {
+  fill: none;
+  stroke: #f5d36b;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.p-law .cup {
+  fill: #f5d36b;
+  stroke: none;
+}
+.p-law svg {
+  animation: tip 3s ease-in-out infinite;
+  transform-origin: 50% 20%;
+}
+@keyframes tip {
+  25% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
+.p-app {
+  --r: -4deg;
+  --dl: 0.8s;
+  background: #111;
+}
+.p-app .win {
+  fill: #1b1b1f;
+  stroke: #333;
+}
+.p-app circle {
+  fill: #555;
+}
+.p-app .bars rect {
+  fill: #7aa2ff;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: bar 1.8s var(--ease) infinite alternate;
+}
+.p-app .bars rect:nth-child(even) {
+  fill: #b9cbff;
+}
+.p-app .bars rect:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.p-app .bars rect:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.p-app .bars rect:nth-child(4) {
+  animation-delay: 0.6s;
+}
+.p-app .btn2 {
+  fill: #7aa2ff;
+}
+
+.p-cir {
+  --r: -3deg;
+  --dl: 0.35s;
+  background: #0b1a33;
+}
+.p-cir .w {
+  fill: none;
+  stroke: #7aa2ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.p-cir .z {
+  fill: none;
+  stroke: #dbe6ff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.p-cir .sig {
+  fill: none;
+  stroke: var(--bolt);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 9 91;
+  animation: flow 2.2s linear infinite;
+}
+
+/* Key metrics strip at the foot of the hero */
+.figures {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: start;
+  margin: auto 0 0;
+  padding: 2.8rem 0 1.6rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.2rem;
+}
+.figures::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vw 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--canvas) 78%, transparent) 38%,
+    color-mix(in srgb, var(--canvas) 94%, transparent) 78%,
+    var(--canvas) 100%
+  );
+}
+.figures div {
+  border-top: 1px solid var(--line-2);
+  padding-top: 0.75rem;
+}
+.figures dt {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+  line-height: 1;
+  color: var(--ink);
+}
+.figures dd {
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink);
+  opacity: 0.82;
+}
+
+:root[data-theme="light"] .figures dd {
+  opacity: 1;
+  font-weight: 500;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .figures dd {
+    opacity: 1;
+    font-weight: 500;
+  }
+}
+
+/* High-voltage tool ribbon */
+.bus {
+  overflow: hidden;
+  background: var(--bolt);
+  color: #111;
+  border-block: 2px solid #111;
+}
+.bus-track {
+  display: flex;
+  width: max-content;
+  animation: bus 28s linear infinite;
+  will-change: transform;
+}
+.bus:hover .bus-track {
+  animation-play-state: paused;
+}
+.bus-track span {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 0.85rem 1.4rem 0.85rem 0;
+  font: 500 0.9rem/1 var(--mono);
+  white-space: nowrap;
+}
+.bus-track span::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #111;
+  transform: rotate(45deg);
+}
+@keyframes bus {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 719px) {
+  .sky {
+    background: var(--sky-top) var(--sky) center 78% / cover no-repeat;
+    animation-name: drift-sm;
+  }
+  .name,
+  .title,
+  .lede {
+    text-shadow: 0 1px 16px color-mix(in srgb, var(--sky-top) 60%, transparent);
+  }
+  .hero {
+    margin-top: calc(-1 * var(--navh, 3.7rem));
+    padding-top: calc(var(--navh, 3.7rem) + 2.4rem);
+  }
+  /* Show more of the meadow, path, and mountain ridge between the buttons and figures on phones */
+  .hero:not(.lost) {
+    padding-top: calc(var(--navh, 3.7rem) + 1rem);
+    min-height: max(106svh, 770px);
+  }
+  .hero:not(.lost) .sky {
+    bottom: 22%;
+    background: var(--sky-top) var(--sky) 64% bottom / cover no-repeat;
+  }
+  .hero:not(.lost)::after {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 54%,
+      color-mix(in srgb, var(--canvas) 55%, transparent) 68%,
+      var(--canvas) 79%
+    );
+  }
+  .figures {
+    padding: 1.4rem 0 1.4rem;
+    gap: 0.85rem 1rem;
+  }
+  .figures::before {
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in srgb, var(--canvas) 82%, transparent) 26%,
+      var(--canvas) 62%
+    );
+  }
+  .badge {
+    font-size: 0.72rem;
+    gap: 0.38rem;
+    padding: 0.24rem 0.68rem 0.24rem 0.3rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .badge img {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .badge .lg {
+    display: none;
+  }
+  .badge .sm {
+    display: inline;
+  }
+  .hero:not(.lost) .cta .btn.ghost:not(.icon) {
+    display: none;
+  }
+}
+
+@media (min-width: 720px) {
+  .figures {
+    grid-template-columns: repeat(4, 1fr);
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero {
+    padding-top: 6.4rem;
+  }
+  .title {
+    max-width: 34ch;
+  }
+}

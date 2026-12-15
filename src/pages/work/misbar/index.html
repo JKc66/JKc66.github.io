@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Misbar case study, Jawad Khan</title>
+    <meta
+      name="description"
+      content="Misbar: defect detection for solar panel production lines. YOLOv8 on electroluminescence images, a 12-class infrared classifier, a bilingual dashboard, 1st place in the Industrial Hackathon 2025 automation track."
+    />
+    <meta name="author" content="Jawad Khan" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jawadk.me/work/misbar/" />
+    <meta property="og:site_name" content="Jawad Khan" />
+    <meta property="og:title" content="Misbar: solar panel inspection, 1st place at Industrial Hackathon 2025" />
+    <meta
+      property="og:description"
+      content="Misbar: defect detection for solar panel production lines. YOLOv8 on electroluminescence images, a 12-class infrared classifier, a bilingual dashboard, 1st place in the Industrial Hackathon 2025 automation track."
+    />
+    <meta property="og:image" content="https://jawadk.me/assets/og-misbar.jpg?v=14" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://jawadk.me/assets/og-misbar.jpg?v=14" />
+    <link rel="canonical" href="https://jawadk.me/work/misbar/" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/assets/fonts/newsreader-500.5613e2fc.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/dmsans.9fea608a.woff2" as="font" type="font/woff2" crossorigin />
+    <script id="theme-init"></script>
+    <style id="css"></style>
+    <script defer data-site="qasz2g69" data-domain="jawadk.me" src="https://analytics.jawadk.me/piqo.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-ig" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <path d="M17.5 6.5v.01" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24">
+          <path d="M6 2h8l5 5v15H6z" />
+          <path d="M14 2v5h5M9 13h7M9 17h5" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
+      </defs>
+    </svg>
+    <header class="nav"></header>
+    <main id="main">
+      <section class="cs-hero">
+        <div class="cs">
+          <a class="crumb" href="/#work"
+            ><svg class="ic" aria-hidden="true"><use href="#i-back" /></svg>All work</a
+          >
+          <h1>Misbar</h1>
+          <p class="dek">
+            Defect detection for solar panel production lines. Models read electroluminescence and infrared images of
+            each panel, and a bilingual dashboard shows what they find.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Context</dt>
+              <dd>Industrial Hackathon 2025, Aug – Oct 2025, with support from Desert Technologies and SIDF</dd>
+            </div>
+            <div>
+              <dt>My role</dt>
+              <dd>Owned the AI side (YOLOv8 EL defect detection &amp; 12-class IR anomaly model)</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>Team of 4 from the Islamic University of Madinah</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>Python, PyTorch, YOLOv8, React, TypeScript, Vite, Recharts</dd>
+            </div>
+            <div>
+              <dt>Result</dt>
+              <dd>1st place, automation track. 60 teams in the final, out of 960+ registered (330 in automation).</dd>
+            </div>
+            <div>
+              <dt>Links</dt>
+              <dd>
+                <a href="https://saudishopper.com.sa/en/desert-technologies-leads-industry-hackathon-2025/"
+                  >Saudi Shopper</a
+                >
+                · <a href="https://sabq.org/article/7LLcnFc">Sabq</a> ·
+                <a href="https://github.com/JKc66/Misbar_system">Code on GitHub</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="band">
+        <article class="cs">
+          <p>
+            <strong>Headline metrics:</strong> <strong>1st place</strong> in the Industrial Hackathon 2025 automation
+            track (60 finalists from 960+ registered teams, 330 in automation). Dual-model pipeline:
+            <strong>YOLOv8n</strong> for EL defects (precision 0.86, mAP50 0.76 on the validation split), paired with a
+            <strong>12-class IR</strong> anomaly classifier built on 20,000 infrared module images.
+          </p>
+          <figure class="fig mk-solar mock anim">
+            <div class="fr" aria-hidden="true">
+              <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+                <rect width="320" height="200" class="bg" />
+                <rect x="46" y="28" width="228" height="148" class="frame" />
+                <g class="cells">
+                  <rect x="54" y="36" width="49" height="40" />
+                  <rect x="108" y="36" width="49" height="40" />
+                  <rect x="162" y="36" width="49" height="40" />
+                  <rect x="216" y="36" width="50" height="40" />
+                  <rect x="54" y="81" width="49" height="40" />
+                  <rect x="108" y="81" width="49" height="40" />
+                  <rect x="162" y="81" width="49" height="40" />
+                  <rect x="216" y="81" width="50" height="40" />
+                  <rect x="54" y="126" width="49" height="42" />
+                  <rect x="108" y="126" width="49" height="42" />
+                  <rect x="162" y="126" width="49" height="42" />
+                  <rect x="216" y="126" width="50" height="42" />
+                </g>
+                <path
+                  class="busl"
+                  d="M70 36v132M86 36v132M124 36v132M140 36v132M178 36v132M194 36v132M232 36v132M249 36v132"
+                />
+                <path class="crack" d="M120 92l9 7-4 6 10 9" />
+                <rect class="hot" x="229" y="137" width="18" height="18" />
+                <rect class="scan" x="46" y="28" width="228" height="2" />
+                <g class="det d1">
+                  <rect x="110" y="84" width="34" height="34" />
+                  <rect x="110" y="72" width="30" height="11" class="lab" />
+                  <text x="125" y="80.3" text-anchor="middle">Crack</text>
+                </g>
+                <g class="det d2">
+                  <rect x="224" y="132" width="30" height="30" />
+                  <rect x="208" y="120" width="46" height="11" class="lab" />
+                  <text x="231" y="128.3" text-anchor="middle">Hot spot</text>
+                </g>
+                <g class="chip">
+                  <rect x="10" y="10" width="62" height="16" />
+                  <text x="18" y="21.5">EL · IR</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption>Illustration: an inspection pass over one panel, with a crack and a hot spot boxed.</figcaption>
+          </figure>
+
+          <h2>The problem</h2>
+          <p>
+            Solar panels are checked at two points on the production line. An
+            <strong>electroluminescence (EL)</strong> camera shows cracks and dead cells that are invisible to the eye,
+            and an <strong>infrared (IR)</strong> camera shows cells that run hot. Reading those images by hand is slow,
+            and a tired inspector misses defects.
+          </p>
+          <p>
+            Misbar is designed to automate that check: each image goes through a model trained for its inspection point,
+            and every result lands on one dashboard.
+          </p>
+
+          <h2>The approach</h2>
+          <h3>1. EL defect detection</h3>
+          <p>
+            A <strong>YOLOv8n</strong> model finds <strong>12 classes of defect</strong> in EL images, such as cracks,
+            finger defects, black cores and short circuits. I trained it for 100 epochs at 640 px on the PVEL-AD EL
+            dataset. On the validation split, the released weights reach <strong>precision 0.86</strong> and
+            <strong>mAP50 0.76</strong>. The curves below come straight from that run, and the
+            <a href="https://github.com/JKc66/Misbar_system/blob/main/Training_models/train_yolov8_EL.ipynb"
+              >training notebook</a
+            >
+            is in the repo.
+          </p>
+          <figure class="fig wide white">
+            <a href="/assets/img/misbar-el-results-1600.be64332e.webp"
+              ><img
+                src="/assets/img/misbar-el-results-1600.be64332e.webp"
+                srcset="
+                  /assets/img/misbar-el-results-900.356afb49.webp   900w,
+                  /assets/img/misbar-el-results-1600.be64332e.webp 1600w
+                "
+                sizes="min(1180px, 100vw)"
+                width="1600"
+                height="800"
+                alt="Ten YOLOv8 training charts: box, class and DFL losses falling for training and validation, with precision, recall and mAP rising over 100 epochs"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>
+              EL model training run: losses fall and precision, recall and mAP50 climb over 100 epochs.
+            </figcaption>
+          </figure>
+
+          <h3>2. IR anomaly classes</h3>
+          <p>
+            The IR model sorts thermal images into <strong>12 classes</strong>: cell and multi-cell faults, cracking,
+            hot spots, shadowing, diode faults, vegetation, soiling, offline modules and no anomaly. It was built on
+            <strong>20,000 infrared module images</strong>, split within each class into 85% for training, 14% for
+            testing and 1% for validation. The
+            <a href="https://github.com/JKc66/Misbar_system/blob/main/Training_models/IR_training_PV.ipynb"
+              >training notebook</a
+            >
+            compares five CNNs.
+          </p>
+
+          <h3>3. The dashboard</h3>
+          <ul>
+            <li><strong>Dashboard:</strong> production numbers, defect rates and system health at a glance.</li>
+            <li>
+              <strong>Production line:</strong> the EL and IR inspection points, each with its own feed and detections.
+            </li>
+            <li><strong>Gallery:</strong> every inspected panel, to go back and check a result.</li>
+            <li><strong>Model test:</strong> a screen to upload an image and see its result.</li>
+            <li>Arabic by default, with English one tap away.</li>
+          </ul>
+          <p>
+            The public version is an interface prototype that runs on sample data. The models are trained and tested
+            separately, in the notebooks.
+          </p>
+
+          <h2>Result</h2>
+          <p>
+            Misbar won <strong>1st place in the automation track</strong> of the Industrial Hackathon 2025. 960+ teams
+            registered, 330 of them in automation, and 60 teams reached the final.
+          </p>
+          <h3>In the press</h3>
+          <div class="proof">
+            <div class="ig">
+              <div class="ig-box">
+                <button class="ig-load" type="button" data-ig="https://www.instagram.com/p/DQWu4KDCPLV/">
+                  <img
+                    class="ig-img"
+                    src="/assets/img/misbar-ig-640.9f04fc5b.webp"
+                    srcset="/assets/img/misbar-ig-480.6e895594.webp 480w, /assets/img/misbar-ig-640.9f04fc5b.webp 640w"
+                    sizes="(min-width: 720px) 440px, 92vw"
+                    width="640"
+                    height="640"
+                    alt="Desert Technologies award ceremony photo showing the Misbar team winning 1st place in the automation track"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="ig-cap"
+                    ><svg class="ic" aria-hidden="true"><use href="#i-ig" /></svg
+                    ><span class="ig-txt"
+                      ><b>Desert Technologies on Instagram</b><span>Tap to open the post here</span></span
+                    ></span
+                  >
+                </button>
+              </div>
+              <a class="ig-out" href="https://www.instagram.com/p/DQWu4KDCPLV/"
+                >Open on Instagram<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
+              ></a>
+            </div>
+            <a class="press" href="https://sabq.org/article/7LLcnFc">
+              <span class="src">Sabq · 28 Oct 2025</span>
+              <b lang="ar" dir="rtl">تكنولوجيات الصحراء تقود تحدي الأتمتة في "هاكاثون الصناعة 2025"</b>
+              <q lang="ar" dir="rtl"
+                >حقّق فريق الجامعة الإسلامية بالمدينة المنورة "مِسبَار" المركز الأول في مسار الأتمتة</q
+              >
+              <span class="rd"
+                >Read on Sabq<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
+              ></span>
+            </a>
+            <a class="press" href="https://saudishopper.com.sa/en/desert-technologies-leads-industry-hackathon-2025/">
+              <span class="src">Saudi Shopper · 28 Oct 2025</span>
+              <b>Desert Technologies Leads Industry Hackathon 2025</b>
+              <q>The Islamic University of Madinah's team "Misbar" secured first place in the Automation Track.</q>
+              <span class="rd"
+                >Read on Saudi Shopper<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
+              ></span>
+            </a>
+          </div>
+          <p class="go">
+            <a href="https://github.com/JKc66/Misbar_system"
+              >Code on GitHub<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
+            ></a>
+          </p>
+          <nav class="next" aria-label="More work">
+            <a class="tl" href="/work/nadhir/"
+              >Next: Nadhir, court case classification<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
+            ></a>
+            <a class="tl" href="/work/circuitvision/"
+              >More work: CircuitVision, circuit photo to netlist<svg class="ic" aria-hidden="true">
+                <use href="#i-arrow" /></svg
+            ></a>
+          </nav>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot"></footer>
+    <script id="js"></script>
+  </body>
+</html>

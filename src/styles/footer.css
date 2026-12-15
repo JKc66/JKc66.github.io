@@ -1,0 +1,298 @@
+/* Footer: handwritten signature, ECG trace pulse, LED nav links, and pointer glow. */
+
+.foot {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 2.4rem var(--pad) 2.6rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.foot::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--bolt), transparent);
+  transform: translateX(-160px);
+}
+.foot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 10%, transparent),
+    transparent 70%
+  );
+}
+.foot:hover::after,
+.foot.touch::after {
+  opacity: 1;
+}
+.foot.touch::after {
+  transition: opacity 0.2s;
+}
+.foot.on::before {
+  animation: wire 3.6s cubic-bezier(0.5, 0, 0.5, 1) 0.3s infinite;
+}
+
+@keyframes wire {
+  to {
+    transform: translateX(calc(100vw + 20px));
+  }
+}
+@keyframes sign {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sigbtn {
+  display: block;
+  margin: 0 auto;
+  padding: 0.2rem 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.3s;
+}
+.sigbtn:hover,
+.sigbtn:focus-visible {
+  color: var(--bolt-ink);
+}
+.foot .sig {
+  display: block;
+  width: auto;
+  height: 4.2rem;
+  overflow: visible;
+}
+
+.ecg {
+  display: block;
+  width: min(320px, 86%);
+  height: 40px;
+  margin: 0.9rem auto 0.2rem;
+  overflow: visible;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ecg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ecg .base {
+  stroke: var(--line-2);
+  stroke-width: 1.5;
+}
+.ecg .run {
+  stroke: var(--bolt);
+  stroke-width: 2.4;
+  stroke-dasharray: 0.16 1.3;
+  stroke-dashoffset: 0.16;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px var(--bolt));
+}
+.ecg circle {
+  fill: var(--canvas);
+  stroke: var(--line-2);
+  stroke-width: 1.5;
+}
+.ecg.go .run {
+  animation: run 1.7s cubic-bezier(0.45, 0, 0.3, 1);
+}
+.ecg.go .n1 {
+  animation: lit 0.7s ease-out;
+}
+.ecg.go .n2 {
+  animation: lit 0.8s ease-out 1.45s;
+}
+.ecg .blip {
+  stroke: var(--bolt);
+  stroke-width: 2;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px var(--bolt));
+}
+.ecg.go .blip {
+  animation: blip 1.7s linear;
+}
+
+@keyframes blip {
+  0%,
+  42% {
+    opacity: 0;
+  }
+  55%,
+  68% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes run {
+  0% {
+    stroke-dashoffset: 0.16;
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+@keyframes lit {
+  0%,
+  100% {
+    fill: var(--canvas);
+    stroke: var(--line-2);
+  }
+  25% {
+    fill: var(--bolt);
+    stroke: var(--bolt);
+  }
+}
+
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.4rem;
+  margin-top: 0.8rem;
+}
+.foot nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 0.2rem;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.foot nav a:hover {
+  color: var(--accent);
+}
+.foot p {
+  margin-top: 0.4rem;
+}
+
+.foot .ecg,
+.foot nav a,
+.foot .totop,
+.foot p {
+  transition:
+    opacity 0.5s,
+    transform 0.5s,
+    color 0.2s;
+}
+.js .foot .ecg,
+.js .foot nav a,
+.js .foot .totop,
+.js .foot p {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.js .foot.on .ecg,
+.js .foot.on nav a,
+.js .foot.on .totop,
+.js .foot.on p {
+  opacity: 1;
+  transform: none;
+}
+.foot.on nav a:nth-child(1) {
+  transition-delay: 0.5s, 0.5s, 0s;
+}
+.foot.on nav a:nth-child(2) {
+  transition-delay: 0.6s, 0.6s, 0s;
+}
+.foot.on nav a:nth-child(3) {
+  transition-delay: 0.7s, 0.7s, 0s;
+}
+.foot.on nav a:nth-child(4) {
+  transition-delay: 0.8s, 0.8s, 0s;
+}
+.foot.on .ecg {
+  transition-delay: 1s, 1s, 0s;
+}
+.foot.on .totop,
+.foot.on p {
+  transition-delay: 0.9s, 0.9s, 0s;
+}
+
+.foot nav a:not(.totop) {
+  position: relative;
+  gap: 0.45rem;
+}
+.foot nav a:not(.totop)::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-2);
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.foot nav a:not(.totop)::after {
+  content: "";
+  position: absolute;
+  left: calc(6px + 0.65rem);
+  right: 0.2rem;
+  bottom: 12px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+.foot nav a:not(.totop):hover::before,
+.foot nav a:not(.totop):focus-visible::before,
+.foot nav a:not(.totop).lit::before,
+.foot nav a:not(.totop):active::before {
+  background: var(--bolt);
+  box-shadow: 0 0 8px var(--bolt);
+}
+.foot nav a:not(.totop):hover::after,
+.foot nav a:not(.totop):focus-visible::after {
+  transform: scaleX(1);
+}
+
+.foot nav .totop {
+  display: none;
+}
+.foot .totop:hover .ic {
+  animation: nudge 0.6s ease-in-out infinite alternate;
+}
+@keyframes nudge {
+  to {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 719px) {
+  .foot nav .totop {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 48px;
+    padding: 0 0.2rem;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .foot nav .totop .ic {
+    width: 0.95em;
+    height: 0.95em;
+  }
+}

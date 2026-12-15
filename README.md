@@ -1,17 +1,26 @@
 # jawadk.me
 
-Personal site of Jawad Khan. Plain HTML and CSS, served by GitHub Pages behind Cloudflare.
+Personal site of Jawad Khan. Plain HTML, CSS, and JS, built into `.build/` and deployed to GitHub Pages via GitHub Actions behind Cloudflare.
 
-## Editing
+## Structure
 
-- **Shared parts:** edit `styles.css`, `site.js`, `tools/nav.html` or `tools/footer.html`, then run `node tools/inline.mjs`. It copies the CSS and JS, minified (JS through esbuild via npx), and the header and footer into every page listed in `PAGES` (home, the three case studies and `404.html`), so nothing blocks the first paint.
-- **Design:** warm off-white by day (`#f7f6f3`) and near-black by night (`#111111`), Newsreader serif headings over DM Sans, one blue accent and a high-voltage yellow for the tools ribbon, wins and the current that runs around the cards. The hero is a photo of mountains above the clouds, a sun by day and a crescent moon by night, swapped with the theme. The theme follows the system until the visitor picks one.
-- **Images:** put the full-size source in `assets/` or `assets/src/`, add it to `JOBS` in `tools/images.py`, run `python3 tools/images.py`, and use the printed `assets/img/name-<width>.<hash>.webp` files in a `srcset`. A changed image always gets a new name.
-- **Fonts:** self-hosted in `assets/fonts/`, with a hash in each name.
-- **CV:** built from the `Jawad_CV` repo with RenderCV, then `./update_site_cv.sh` copies `cv.pdf` here and bumps the version in `cv/index.html`.
-- **Social preview:** `assets/og.png` is a screenshot of `tools/og.html` at 1200×630, served from the local server. Bump the `?v=` on `og:image` when it changes.
-- **404:** `404.html` is GitHub Pages' not-found page.
+- `src/pages/` — Clean page HTML (`index.html`, `ar/index.html`, `cv/index.html`, `404.html`, and `work/*/index.html`).
+- `src/partials/` — Shared `<header>` and `<footer>` fragments (`en` and `ar`).
+- `src/styles/` — Modular CSS (`tokens.css`, `base.css`, `nav.css`, `hero.css`, `how.css`, `work.css`, `wins.css`, `experience.css`, `contact.css`, `footer.css`, `case-study.css`, `rtl.css`, `motion.css`, `404.css`, `cv.css`) imported via `main.css`.
+- `src/scripts/` — Modular JS (`theme-init.js`, `main.js`, `theme.js`, `nav.js`, `instagram.js`, `reveal.js`, `board.js`, `footer.js`, `not-found.js`, `cv.js`).
+- `src/static/` — Root static files (`CNAME`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, favicons, `cv.pdf`, and `cv/pdfjs/`).
+- `assets/` — Self-hosted fonts, logos, OG images, and responsive WebP media (`assets/src/` keeps unshipped originals and is excluded from `.build/`).
+- `tools/build.js` — Bundles and minifies CSS & JS with Bun, injects shared partials into each page, and emits the deployable site to `.build/`.
 
-## Caching
+## Commands
 
-Everything under `/assets/` has a content hash in its name, so it is safe to cache for a year. GitHub Pages can't set that header; add a Cloudflare Cache Rule for `jawadk.me/assets/*` with Browser TTL 1 year and Edge TTL 1 month.
+- **Build to `.build/`:** `bun run build`
+- **Format source files:** `bun run format`
+- **Verify integrity & build:** `bun test`
+
+## Design & Assets
+
+- **Design:** Warm off-white by day (`#f7f6f3`) and near-black by night (`#111111`), Newsreader serif headings over DM Sans (with Readex Pro for Arabic), one blue accent, and high-voltage yellow for the tools ribbon, wins, and signal traces.
+- **Performance:** `bun run build` inlines minified CSS, JS, and theme initialization directly into `.build/*.html` so nothing blocks first paint.
+- **GitHub Pages:** `.github/workflows/deploy.yml` runs `bun run build`, runs `bun test`, and publishes `.build/` using `actions/deploy-pages`.
+- **Caching:** Everything under `/assets/` has a content hash in its name, so it is safe to cache for a year via Cloudflare Cache Rules (`jawadk.me/assets/*`).

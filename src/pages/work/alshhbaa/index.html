@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Alshhbaa case study, Jawad Khan</title>
+    <meta
+      name="description"
+      content="The 7 production systems I built and run at Alshhbaa Brassware in Saudi Arabia: company website, online shop, warehouse and inventory, ERP/quotes, public API & MCP, status page, and backups."
+    />
+    <meta name="author" content="Jawad Khan" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://jawadk.me/work/alshhbaa/" />
+    <meta property="og:site_name" content="Jawad Khan" />
+    <meta property="og:title" content="Alshhbaa: a company's whole stack" />
+    <meta
+      property="og:description"
+      content="The 7 production systems I built and run at Alshhbaa Brassware in Saudi Arabia: company website, online shop, warehouse and inventory, ERP/quotes, public API & MCP, status page, and backups."
+    />
+    <meta property="og:image" content="https://jawadk.me/assets/og-alshhbaa.jpg?v=14" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://jawadk.me/assets/og-alshhbaa.jpg?v=14" />
+    <link rel="canonical" href="https://jawadk.me/work/alshhbaa/" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/assets/fonts/newsreader-500.5613e2fc.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/dmsans.9fea608a.woff2" as="font" type="font/woff2" crossorigin />
+    <script id="theme-init"></script>
+    <style id="css"></style>
+    <script defer data-site="qasz2g69" data-domain="jawadk.me" src="https://analytics.jawadk.me/piqo.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24">
+          <path d="M6 2h8l5 5v15H6z" />
+          <path d="M14 2v5h5M9 13h7M9 17h5" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
+      </defs>
+    </svg>
+    <header class="nav"></header>
+    <main id="main">
+      <section class="cs-hero">
+        <div class="cs">
+          <a class="crumb" href="/#work"
+            ><svg class="ic" aria-hidden="true"><use href="#i-back" /></svg>All work</a
+          >
+          <h1>Alshhbaa Brassware: a company's whole stack</h1>
+          <p class="dek">
+            A 20+ year lighting and brassware business in Saudi Arabia runs on 7 systems I built and keep running:
+            website, online shop, warehouse and inventory, ERP with quotes, public API and MCP servers, status page, and
+            automated backups.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Role</dt>
+              <dd>Sole Software Engineer, Apr 2026 – Present</dd>
+            </div>
+            <div>
+              <dt>Company</dt>
+              <dd>Alshhbaa Brassware, Saudi Arabia</dd>
+            </div>
+            <div>
+              <dt>Stack</dt>
+              <dd>Astro, Svelte, TypeScript, Cloudflare, Oracle Cloud, OpenAPI 3.1, MCP</dd>
+            </div>
+            <div>
+              <dt>Links</dt>
+              <dd>
+                <a href="https://alshhbaa.com">Website</a> · <a href="https://shop.alshhbaa.com">Online shop</a> ·
+                <a href="https://shop.alshhbaa.com/openapi.json">API spec</a> ·
+                <a href="https://github.com/Alshhbaa/alshhbaa-agent-kit">Agent kit</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="band">
+        <article class="cs">
+          <h2>The job</h2>
+          <p>
+            Alshhbaa Brassware designs, makes and installs chandeliers and brass lighting for homes, mosques and
+            projects. Its stock is sold through the shop and other channels, and much of it is ordered from factories in
+            China and other vendors. Those numbers have to agree everywhere at once.
+          </p>
+          <p>
+            I built and run all 7 systems that power the operation, as the company's sole software engineer, maintaining
+            <strong>99.96% uptime over 91 days</strong> with status monitoring and automated backups.
+          </p>
+          <figure class="fig wide anim">
+            <div class="fr" style="background: var(--paper); padding: 1rem">
+              <svg class="map" viewBox="0 0 900 290" role="img" aria-labelledby="map-t">
+                <title id="map-t">
+                  How the core systems connect: the website sends customers to the shop, the shop and warehouse share
+                  stock and orders, and the ERP handles quotes, factory orders, bills and shipments from suppliers into
+                  the warehouse.
+                </title>
+                <path class="w" d="M190 80H330M425 120V190M520 230H580M730 230H760" />
+                <rect class="bx" x="20" y="40" width="170" height="80" />
+                <text class="t" x="38" y="76">Website</text>
+                <text class="s" x="38" y="98">ASTRO · CLOUDFLARE</text>
+                <rect class="bx hi" x="330" y="40" width="190" height="80" />
+                <text class="t" x="348" y="76">Online shop</text>
+                <text class="s" x="348" y="98">SVELTE · ORDERS</text>
+                <rect class="bx hi" x="330" y="190" width="190" height="80" />
+                <text class="t" x="348" y="226">Warehouse</text>
+                <text class="s" x="348" y="248">STOCK · ALL CHANNELS</text>
+                <rect class="bx hi" x="580" y="190" width="150" height="80" />
+                <text class="t" x="598" y="226">ERP</text>
+                <text class="s" x="598" y="248">QUOTES · BILLS</text>
+                <rect class="bx" x="760" y="190" width="120" height="80" style="stroke-dasharray: 4 4" />
+                <text class="t" x="778" y="226">Suppliers</text>
+                <text class="s" x="778" y="248">CHINA · OTHERS</text>
+                <text class="s" x="204" y="70">CUSTOMERS</text>
+                <text class="s" x="440" y="160">STOCK + ORDERS</text>
+                <text class="s" x="527" y="220">IN</text>
+                <rect class="v" x="326" y="76" width="8" height="8" />
+                <rect class="v" x="421" y="186" width="8" height="8" />
+                <rect class="v" x="576" y="226" width="8" height="8" />
+                <rect class="v" x="756" y="226" width="8" height="8" />
+                <rect class="pk" x="421" y="148" width="8" height="8" />
+              </svg>
+            </div>
+            <figcaption>How the core systems connect and what moves between them.</figcaption>
+          </figure>
+
+          <h2>The public side</h2>
+          <h3>1. Company website</h3>
+          <p>
+            Built with <strong>Astro</strong> and served from <strong>Cloudflare</strong>. Arabic first, with an English
+            version, and fast on a phone.
+          </p>
+          <h3>2. Online shop</h3>
+          <p>
+            Built with <strong>Svelte</strong> and synced with the warehouse across 2 branches:
+            <strong>932 SKUs</strong> (442 published), 858 stock movements, 5 real staff using the tools daily, and the
+            store's first online paid orders.
+          </p>
+          <div class="wide shots">
+            <figure class="fig">
+              <a href="/assets/img/alshhbaa-site-1200.a1498576.webp"
+                ><img
+                  src="/assets/img/alshhbaa-site-1200.a1498576.webp"
+                  srcset="
+                    /assets/img/alshhbaa-site-800.0141f8d7.webp   800w,
+                    /assets/img/alshhbaa-site-1200.a1498576.webp 1200w
+                  "
+                  sizes="(min-width: 720px) 580px, 100vw"
+                  width="1200"
+                  height="750"
+                  alt="The Alshhbaa company website: a crystal chandelier photo beside the brand name and two buttons, in Arabic"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <figcaption><a href="https://alshhbaa.com">alshhbaa.com</a>, the company website.</figcaption>
+            </figure>
+            <figure class="fig">
+              <a href="/assets/img/alshhbaa-shop-1200.11679297.webp"
+                ><img
+                  src="/assets/img/alshhbaa-shop-1200.11679297.webp"
+                  srcset="
+                    /assets/img/alshhbaa-shop-800.0b7b02b1.webp   800w,
+                    /assets/img/alshhbaa-shop-1200.11679297.webp 1200w
+                  "
+                  sizes="(min-width: 720px) 580px, 100vw"
+                  width="1200"
+                  height="750"
+                  alt="The Alshhbaa online shop home page in its dark theme, with the chandeliers either side of the heading lit up"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <figcaption><a href="https://shop.alshhbaa.com">shop.alshhbaa.com</a>, the online shop.</figcaption>
+            </figure>
+          </div>
+          <div class="shots pair" style="margin-top: 1.1rem">
+            <figure class="fig phone">
+              <a href="/assets/img/alshhbaa-site-m-420.0c56d16d.webp"
+                ><img
+                  src="/assets/img/alshhbaa-site-m-420.0c56d16d.webp"
+                  srcset="
+                    /assets/img/alshhbaa-site-m-320.da626ea9.webp 320w,
+                    /assets/img/alshhbaa-site-m-420.0c56d16d.webp 420w
+                  "
+                  sizes="(min-width: 720px) 260px, 46vw"
+                  width="420"
+                  height="909"
+                  alt="The company website on a phone"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <figcaption>Website on a phone.</figcaption>
+            </figure>
+            <figure class="fig phone">
+              <a href="/assets/img/alshhbaa-shop-m-420.361f8f55.webp"
+                ><img
+                  src="/assets/img/alshhbaa-shop-m-420.361f8f55.webp"
+                  srcset="
+                    /assets/img/alshhbaa-shop-m-320.8f88af85.webp 320w,
+                    /assets/img/alshhbaa-shop-m-420.361f8f55.webp 420w
+                  "
+                  sizes="(min-width: 720px) 260px, 46vw"
+                  width="420"
+                  height="909"
+                  alt="The online shop on a phone, in the dark theme with the lights on"
+                  loading="lazy"
+                  decoding="async"
+              /></a>
+              <figcaption>Shop on a phone.</figcaption>
+            </figure>
+          </div>
+
+          <h2>A shop that AI agents can use</h2>
+          <p>
+            People are starting to shop through assistants like Claude and ChatGPT, so I opened the shop to them, with
+            limits that keep money in human hands.
+          </p>
+          <ul>
+            <li>
+              <strong>Public REST API.</strong> Documented in
+              <a href="https://shop.alshhbaa.com/openapi.json">OpenAPI 3.1</a>: product search with cursor pagination,
+              shipping cities, address suggestions, cart and coupon checks, order status and PDF invoices that are built
+              in the background. It sends rate-limit headers, takes idempotency keys on writes, batches up to 25 calls
+              in one request and signs its order webhooks with HMAC-SHA256.
+            </li>
+            <li>
+              <strong>Three MCP servers, 14 tools.</strong> Catalog, docs, and store tooling
+              (<code>search_products</code>, <code>get_product_details</code>, <code>list_categories</code>,
+              <code>validate_cart</code>, and more), so an agent can connect with one line of config.
+            </li>
+            <li>
+              <strong>Rules for agents.</strong> Agents can search, compare and fill a cart, but a person always
+              confirms checkout and payment on the site. Card details never pass through an agent, and prices and stock
+              always come from the API.
+            </li>
+            <li>
+              <strong>An open-source agent kit.</strong>
+              <a href="https://github.com/Alshhbaa/alshhbaa-agent-kit">alshhbaa-agent-kit</a> packages the MCP config, a
+              plugin manifest and six skills: store, catalog search, cart and checkout, order tracking, MCP setup and a
+              lighting advisor for chandelier sizes.
+            </li>
+          </ul>
+          <figure class="fig">
+            <pre class="term" dir="ltr"><span class="c"># what an agent sees</span>
+<b>connect</b> shop.alshhbaa.com/.well-known/mcp
+<span class="c">tools</span>  search_products · get_product_details
+       list_categories · validate_cart
+<b>GET</b>  /api/v1/products?q=chandelier&amp;limit=5   <i>200 · nextCursor</i>
+<b>POST</b> /api/v1/cart/sync  Idempotency-Key      <i>stock and VAT checked</i>
+<b>checkout</b>                                     <i>a person confirms</i></pre>
+            <figcaption>The agent side of the shop, from its API spec and MCP server.</figcaption>
+          </figure>
+
+          <h2>AI in the daily work</h2>
+          <p>
+            The shop needs good photos for every product. I wrote an
+            <a href="https://github.com/Alshhbaa/alshhbaa-product-images">image skill</a> that turns real photos of one
+            product into the five catalog images the shop uses: a white-background cut-out, a day room, a night room, a
+            close-up and a dimension drawing.
+          </p>
+          <p>
+            It works for every product type the company sells. It first asks for the type and size, counts the parts
+            (arms, bulbs, tiers) so every image keeps them, and works out where the piece hangs or stands in a real
+            room, so each piece shows at its real size.
+          </p>
+
+          <h2>The internal side</h2>
+          <p>These two are private company tools, so they are described here rather than shown.</p>
+          <h3>3. Warehouse and inventory</h3>
+          <p>
+            Tracks 932 SKUs across 2 branches and 858 stock movements, synced with the online shop and used by 5 staff.
+          </p>
+          <h3>4. ERP &amp; quotes</h3>
+          <p>
+            Handles 142 quotes, 11 suppliers, 18 supplier orders, supplier bills, and shipments from factories in China
+            and other vendors—cutting quote preparation from ~30 minutes manual to 3–5 minutes (~59 hours saved,
+            estimate).
+          </p>
+          <h2>Connecting it and keeping it up</h2>
+          <h3>5. Public API and MCP servers</h3>
+          <p>A REST API documented in OpenAPI 3.1, and 3 MCP servers with 14 tools, described above.</p>
+          <h3>6. Status page</h3>
+          <p>Live monitoring of the systems, with 99.96% uptime over 91 days.</p>
+          <h3>7. Backups</h3>
+          <p>Automated backups, so the data can be restored.</p>
+
+          <h2>How one engineer runs all of this</h2>
+          <p>
+            I build with AI coding agents. That is how one person keeps all 7 systems—website, online shop, warehouse,
+            ERP, public API &amp; MCP, status, and backups—running for a working company.
+          </p>
+          <nav class="next" aria-label="More work">
+            <a class="tl" href="/work/whatsrecall/"
+              >Next: WhatsRecall, a WhatsApp archive<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
+            ></a>
+            <a class="tl" href="/work/misbar/"
+              >More work: Misbar, solar panel inspection<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
+            ></a>
+          </nav>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot"></footer>
+    <script id="js"></script>
+  </body>
+</html>

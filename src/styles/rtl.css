@@ -1,0 +1,68 @@
+/* Arabic typography (Readex Pro for Arabic glyphs while keeping Latin/mono metrics) and RTL adjustments. */
+
+@font-face {
+  font-family: "Readex Pro";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(/assets/fonts/readex-ar.b5815b71.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+:root[lang="ar"] {
+  --serif: "Readex Pro", "Newsreader", "Serif fb", serif;
+  --sans: "Readex Pro", "DM Sans", "DM Sans fb", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Readex Pro", ui-monospace, monospace;
+}
+:root[lang="ar"] body {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+:root[lang="ar"] h1,
+:root[lang="ar"] h2,
+:root[lang="ar"] h3 {
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+:root[lang="ar"] .name {
+  line-height: 1.2;
+}
+:root[lang="ar"] .title {
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+:root[lang="ar"] .tag,
+:root[lang="ar"] time,
+:root[lang="ar"] .label {
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root[lang="ar"] em {
+  font-style: normal;
+}
+
+[dir="rtl"] .sky {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .bus {
+  direction: ltr;
+}
+[dir="rtl"] svg {
+  direction: ltr;
+}
+[dir="rtl"] .foot nav a:not(.totop)::after {
+  left: 0.2rem;
+  right: calc(6px + 0.65rem);
+  transform-origin: right;
+}
+[dir="rtl"] .ic:has(use[href="#i-arrow"]) {
+  transform: scaleX(-1);
+}
+/* Keep Latin names and dates unbroken inside Arabic lines */
+[dir="rtl"] main p a,
+[dir="rtl"] main p bdi,
+[dir="rtl"] .roles time {
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}

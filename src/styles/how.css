@@ -1,0 +1,293 @@
+/* "How it fits" chain, interactive signal board SVG, and orbiting border current. */
+
+.how-in {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.chain {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.2rem;
+}
+.chain li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  column-gap: 1rem;
+  align-items: start;
+}
+.chain .ic {
+  grid-row: span 2;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0.6rem;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background: var(--paper);
+  color: var(--accent);
+}
+.chain b {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.3rem;
+}
+.chain span {
+  color: var(--ink-2);
+  font-size: 0.97rem;
+}
+
+.board {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.board svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+}
+.board figcaption {
+  margin: 0.6rem 0.3rem 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.board .dot {
+  fill: var(--line-2);
+}
+.board .wire {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.board .wire.thin {
+  stroke-width: 1;
+  stroke: var(--line-2);
+}
+.board .lab {
+  font: 500 12px var(--mono);
+  fill: var(--muted);
+  letter-spacing: 0.08em;
+}
+.board .part,
+.board .mono {
+  font: 500 11px var(--mono);
+  fill: var(--accent);
+}
+.board .mono {
+  fill: var(--muted);
+}
+.board .via {
+  fill: var(--paper);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.board .frame {
+  fill: var(--canvas);
+  stroke: var(--line-2);
+}
+.board .tl.r {
+  fill: #ef6b5f;
+}
+.board .tl.y {
+  fill: #f5be4f;
+}
+.board .tl.g {
+  fill: #5fc454;
+}
+.board .url {
+  fill: var(--paper);
+  stroke: var(--line);
+}
+.board .ln {
+  fill: var(--ink);
+}
+.board .ln.soft {
+  fill: var(--line-2);
+}
+.board .btnr {
+  fill: var(--accent);
+}
+.board .bars rect {
+  fill: var(--accent);
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: bar 2.4s var(--ease) infinite alternate;
+}
+.board .bars rect:nth-child(even) {
+  fill: var(--bolt);
+}
+.board .bars rect:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.board .bars rect:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.board .bars rect:nth-child(4) {
+  animation-delay: 0.6s;
+}
+.board .bars rect:nth-child(5) {
+  animation-delay: 0.8s;
+}
+.board .bars rect:nth-child(6) {
+  animation-delay: 1s;
+}
+
+@keyframes bar {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.board .caret {
+  fill: var(--accent);
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.board .trace {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0.45;
+}
+.board .pulse {
+  fill: none;
+  stroke: var(--bolt);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 10 90;
+  animation: flow 2.6s linear infinite;
+}
+.board .pulse.p2 {
+  animation-delay: 1.3s;
+}
+@keyframes flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.board .edge {
+  stroke: var(--line-2);
+  stroke-width: 1.2;
+  animation: fire 2.4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.board .edge.hot {
+  animation: none;
+  stroke: var(--bolt);
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 3px var(--bolt));
+}
+.board .node {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  animation: node 2.4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.board .node.on {
+  animation: none;
+  fill: var(--bolt);
+  filter: drop-shadow(0 0 5px var(--bolt));
+}
+@keyframes fire {
+  0%,
+  100% {
+    stroke: var(--line-2);
+  }
+  35% {
+    stroke: var(--accent);
+  }
+}
+@keyframes node {
+  0%,
+  100% {
+    fill: var(--paper);
+  }
+  35% {
+    fill: color-mix(in srgb, var(--bolt) 70%, var(--paper));
+  }
+}
+
+/* Orbiting electric border around the board, feature, and cards */
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.board,
+.feature,
+.card {
+  position: relative;
+}
+.board::after,
+.feature::after,
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 2;
+  background: conic-gradient(
+    from var(--a),
+    transparent 0 74%,
+    color-mix(in srgb, var(--accent) 55%, transparent) 84%,
+    var(--accent) 94%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: orbit 5s linear infinite;
+}
+.card:nth-child(2n)::after {
+  animation-delay: -1.7s;
+}
+.card:nth-child(3n)::after {
+  animation-delay: -3.1s;
+}
+.board::after {
+  animation-duration: 3.6s;
+}
+.card:hover::after,
+.feature:hover::after {
+  animation-duration: 1.6s;
+}
+@keyframes orbit {
+  to {
+    --a: 360deg;
+  }
+}
+
+@media (min-width: 960px) {
+  .how-in {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+  }
+}
