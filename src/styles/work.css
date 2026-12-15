@@ -129,8 +129,15 @@
   text-decoration-color: var(--accent);
 }
 .go .ic {
-  width: 0.95em;
-  height: 0.95em;
+  width: 1.05em;
+  height: 1.05em;
+  color: var(--accent);
+}
+.go .ic.ext {
+  width: 0.75em;
+  height: 0.75em;
+  color: currentColor;
+  opacity: 0.5;
 }
 
 .tl {

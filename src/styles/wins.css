@@ -67,8 +67,15 @@
   color: var(--accent);
 }
 .wins a .ic {
-  width: 0.9em;
-  height: 0.9em;
+  width: 1em;
+  height: 1em;
+  color: var(--accent);
+}
+.wins a .ic.ext {
+  width: 0.72em;
+  height: 0.72em;
+  color: currentColor;
+  opacity: 0.5;
 }
 .wins .lk {
   display: flex;
