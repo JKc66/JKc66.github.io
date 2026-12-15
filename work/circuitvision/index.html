@@ -174,7 +174,8 @@
             A <strong>YOLOv11</strong> model finds each component and draws a box around it. It was fine-tuned on
             hand-drawn circuits from the CGHD dataset plus schematic-component images, with augmentation, and reaches a
             <strong>mAP50 of 0.93</strong>. Overlapping duplicates are removed with non-maximum suppression on
-            confidence.
+            confidence. Phone photos are turned upright from their EXIF data first. Then the image is cropped to the
+            main group of parts, widened so nearby value labels stay in, and every box moves into the crop.
           </p>
           <div class="wide">
             <ol class="panels">
@@ -239,18 +240,18 @@
                 >
               </li>
               <li>
-                <a href="/assets/img/cv-p1-direction-980.e1dbbe20.webp"
+                <a href="/assets/img/cv-p1-direction-980.fa165afc.webp"
                   ><span class="fr"
                     ><img
-                      src="/assets/img/cv-p1-direction-980.e1dbbe20.webp"
+                      src="/assets/img/cv-p1-direction-980.fa165afc.webp"
                       srcset="
-                        /assets/img/cv-p1-direction-520.b01c9a2e.webp 520w,
-                        /assets/img/cv-p1-direction-980.e1dbbe20.webp 980w
+                        /assets/img/cv-p1-direction-520.bd5e397a.webp 520w,
+                        /assets/img/cv-p1-direction-980.fa165afc.webp 980w
                       "
                       sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
                       width="980"
                       height="745"
-                      alt="Two hand-drawn sources, turned upright, with the plus sign and the arrow head the image processing found"
+                      alt="Two hand-drawn sources: in the drawing, turned upright, and the plus crossing and the arrow the image processing found"
                       loading="lazy"
                       decoding="async" /></span
                   ><span class="cap"
@@ -261,6 +262,21 @@
             </ol>
           </div>
 
+          <figure class="fig wide">
+            <a href="/assets/img/cv-phase1-1600.42c86a8c.webp"
+              ><img
+                src="/assets/img/cv-phase1-1600.42c86a8c.webp"
+                srcset="/assets/img/cv-phase1-900.c14daf48.webp 900w, /assets/img/cv-phase1-1600.42c86a8c.webp 1600w"
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="579"
+                alt="Phase 1 in four steps: the photo, YOLOv11 boxes on every part and label, the crop window around the circuit, and the cropped image with its boxes"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>Phase 1: photo, detection, crop window and the cropped image, from a real run of the hand-drawn example.</figcaption>
+          </figure>
+
           <h3>2. Trace the wires</h3>
           <p>
             The image is cropped to the area the components cover, which strips out background noise. A fine-tuned
@@ -269,9 +285,16 @@
           </p>
           <p>
             With the component areas cut out of the mask, a custom node algorithm, including a pixel-based corner
-            finder, works out which parts connect to which. Wires that cross without joining are kept apart where YOLO
-            finds the crossing. Before that fix, all 7 test photos with crossings came out with wires merged into one
-            node; after it, all 7 were right.
+            finder, works out which parts connect to which.
+          </p>
+          <p>
+            Wires drawn across each other without a dot were the hardest case. In the wire mask they are one blob, so
+            both wires became one node and parts went missing from the netlist. YOLO also boxes crossings, so I use
+            that: where exactly four wires enter a crossing box, the box is cut out of the mask and opposite wires are
+            joined again, so each wire keeps its own node. A dot on the crossing means the wires really do connect,
+            and if splitting leaves a wire that reaches fewer than two parts, the split is undone. Before this fix, all
+            <strong>7 test photos</strong> with crossings came out wrong; after it, all 7 were right. YOLO still misses
+            some crossings, which is a limit I list openly.
           </p>
           <figure class="fig wide">
             <a href="/assets/img/cv-crossings-1600.945f1f38.webp"
@@ -290,19 +313,37 @@
               <a href="https://zenodo.org/records/17469897">CGHD v16</a>, CC BY 4.0.
             </figcaption>
           </figure>
+          <p>
+            The app shows this for every image: each crossing YOLO found, the four wires entering its box, the nodes
+            after the split and what was decided. I added a <em>Crossing wires</em> example so anyone can see it.
+          </p>
           <figure class="fig wide">
-            <a href="/assets/img/cv-phase2-1600.5cb1b05c.webp"
+            <a href="/assets/img/cv-app-crossing-1600.3554473b.webp"
               ><img
-                src="/assets/img/cv-phase2-1600.5cb1b05c.webp"
-                srcset="/assets/img/cv-phase2-900.59ea1b96.webp 900w, /assets/img/cv-phase2-1600.5cb1b05c.webp 1600w"
+                src="/assets/img/cv-app-crossing-1600.3554473b.webp"
+                srcset="/assets/img/cv-app-crossing-900.30922391.webp 900w, /assets/img/cv-app-crossing-1600.3554473b.webp 1600w"
                 sizes="min(1120px, 100vw)"
                 width="1600"
-                height="742"
-                alt="Phase 2: the SAM 2 wire mask, the mask with the parts cut out, the nodes in colour, and a source's + sign found by image processing"
+                height="581"
+                alt="The Crossing wires step in the app: the crossing in the drawing, the four wires entering its box in two colours, and the two separate nodes after the split, marked Kept apart"
                 loading="lazy"
                 decoding="async"
             /></a>
-            <figcaption>Phase 2: wires, nodes and source direction, from a real run of the hand-drawn example.</figcaption>
+            <figcaption>The Crossing wires step of the app's Pipeline tab, from the Crossing wires example.</figcaption>
+          </figure>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-phase2-1600.29f081af.webp"
+              ><img
+                src="/assets/img/cv-phase2-1600.29f081af.webp"
+                srcset="/assets/img/cv-phase2-900.30a5e2bb.webp 900w, /assets/img/cv-phase2-1600.29f081af.webp 1600w"
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="630"
+                alt="Phase 2 in five steps: the SAM 2 wire mask, the parts cut out, a crossing split into two nodes, the nodes in colour, and a source's + sign found by image processing"
+                loading="lazy"
+                decoding="async"
+            /></a>
+            <figcaption>Phase 2: wires, nodes, a crossing and a source direction, from real runs of two of the app's examples.</figcaption>
           </figure>
 
           <h3>3. Read the values and write the netlist</h3>
@@ -324,34 +365,36 @@
             I tested it on 127 hand-drawn sources, each as drawn and upside down. It got
             <strong>226 of 254 right</strong>, said "not sure" on 28 and got none wrong. I tuned its rules on those same
             drawings, so new ones may do a little worse. When it isn't sure, it falls back to Gemini's answer. Every
-            analysis shows this view, so a wrong sign can be traced to what the code actually saw.
+            analysis shows how each source was read, so a wrong sign can be traced to what the code actually saw. AC
+            sources drawn as a sine wave are recognised too: a sine wave has no + side, so it gets no warning.
           </p>
           <figure class="fig wide">
-            <a href="/assets/img/cv-direction-1194.1f698529.webp"
+            <a href="/assets/img/cv-app-sources-1600.5dad26fb.webp"
               ><img
-                src="/assets/img/cv-direction-1194.1f698529.webp"
-                srcset="/assets/img/cv-direction-760.276049d9.webp 760w, /assets/img/cv-direction-1194.1f698529.webp 1194w"
+                src="/assets/img/cv-app-sources-1600.5dad26fb.webp"
+                srcset="/assets/img/cv-app-sources-900.c98d41df.webp 900w, /assets/img/cv-app-sources-1600.5dad26fb.webp 1600w"
                 sizes="min(1120px, 100vw)"
-                width="1194"
-                height="1134"
-                alt="Debug view for five hand-drawn sources: the source in the drawing, turned upright, its pen strokes and circle, the plus sign, minus stroke or arrow found, and the vote counts"
+                width="1600"
+                height="838"
+                alt="The Source directions step in the app: for each source the drawing, the symbol turned upright, its strokes and circle and the marks found, with vote bars and the verdict Set from the pixels"
                 loading="lazy"
                 decoding="async"
             /></a>
             <figcaption>
-              The direction debug view from the live app. Green: the + crossing. Orange: the − stroke. Violet: the
-              arrow. Both readings are kept, because only the value step says whether a part is a voltage or a current
-              source.
+              The Source directions step of the app's Pipeline tab. Green: the + crossing. Orange: the − stroke.
+              Violet: the arrow. The bars show how the 24 clean-ups voted, with the 9 needed marked. Both readings are
+              kept, because only the value step says whether a part is a voltage or a current source; then the card
+              says whether the pixels or the vision model set the direction.
             </figcaption>
           </figure>
           <figure class="fig wide">
-            <a href="/assets/img/cv-phase3-1600.566622c5.webp"
+            <a href="/assets/img/cv-phase3-1600.218443cf.webp"
               ><img
-                src="/assets/img/cv-phase3-1600.566622c5.webp"
-                srcset="/assets/img/cv-phase3-900.3052b570.webp 900w, /assets/img/cv-phase3-1600.566622c5.webp 1600w"
+                src="/assets/img/cv-phase3-1600.218443cf.webp"
+                srcset="/assets/img/cv-phase3-900.b95aae75.webp 900w, /assets/img/cv-phase3-1600.218443cf.webp 1600w"
                 sizes="min(1120px, 100vw)"
                 width="1600"
-                height="742"
+                height="579"
                 alt="Phase 3: the numbered image, the netlist without values, the vision model's answer and the final SPICE netlist"
                 loading="lazy"
                 decoding="async"
@@ -366,13 +409,13 @@
             CircuitJS1, where you can edit it and watch it run.
           </p>
           <figure class="fig wide">
-            <a href="/assets/img/cv-phase4-1600.48da07f6.webp"
+            <a href="/assets/img/cv-phase4-1600.2bd311d0.webp"
               ><img
-                src="/assets/img/cv-phase4-1600.48da07f6.webp"
-                srcset="/assets/img/cv-phase4-900.b89ac7b1.webp 900w, /assets/img/cv-phase4-1600.48da07f6.webp 1600w"
+                src="/assets/img/cv-phase4-1600.2bd311d0.webp"
+                srcset="/assets/img/cv-phase4-900.7ac7af62.webp 900w, /assets/img/cv-phase4-1600.2bd311d0.webp 1600w"
                 sizes="min(1120px, 100vw)"
                 width="1600"
-                height="742"
+                height="579"
                 alt="Phase 4: the netlist, node voltages and currents from ngspice, and the circuit running in CircuitJS1"
                 loading="lazy"
                 decoding="async"
@@ -384,42 +427,42 @@
           <div class="wide">
             <ol class="panels">
               <li>
-                <a href="/assets/img/cv-app-home-980.7f5a4810.webp"
+                <a href="/assets/img/cv-app-home-980.7b4ff6a5.webp"
                   ><span class="fr"
                     ><img
-                      src="/assets/img/cv-app-home-980.7f5a4810.webp"
+                      src="/assets/img/cv-app-home-980.7b4ff6a5.webp"
                       srcset="
-                        /assets/img/cv-app-home-520.fa572b3e.webp 520w,
-                        /assets/img/cv-app-home-980.7f5a4810.webp 980w
+                        /assets/img/cv-app-home-520.ea6b1f54.webp 520w,
+                        /assets/img/cv-app-home-980.7b4ff6a5.webp 980w
                       "
                       sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
                       width="980"
                       height="737"
-                      alt="CircuitVision homepage in dark mode: upload box, eight example circuits and the four steps"
+                      alt="CircuitVision homepage in dark mode: upload box, nine example circuits and the four steps"
                       loading="lazy"
                       decoding="async" /></span
                   ><span class="cap"
-                    ><i>01</i><span><b>Upload</b> · A photo, the camera, or one of eight examples</span></span
+                    ><i>01</i><span><b>Upload</b> · A photo, the camera, or one of nine examples</span></span
                   ></a
                 >
               </li>
               <li>
-                <a href="/assets/img/cv-app-pipeline-980.b0bf8fe4.webp"
+                <a href="/assets/img/cv-app-pipeline-980.10be51bf.webp"
                   ><span class="fr"
                     ><img
-                      src="/assets/img/cv-app-pipeline-980.b0bf8fe4.webp"
+                      src="/assets/img/cv-app-pipeline-980.10be51bf.webp"
                       srcset="
-                        /assets/img/cv-app-pipeline-520.7ff1fa66.webp 520w,
-                        /assets/img/cv-app-pipeline-980.b0bf8fe4.webp 980w
+                        /assets/img/cv-app-pipeline-520.3d7b1822.webp 520w,
+                        /assets/img/cv-app-pipeline-980.10be51bf.webp 980w
                       "
                       sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
                       width="980"
                       height="737"
-                      alt="Pipeline tab: one card per stage, with the crop window, the SAM 2 mask, the node masks and the source direction view"
+                      alt="Pipeline tab: one card per stage; here the SAM 2 wire mask, the Crossing wires step with a crossing kept apart, and the node masks"
                       loading="lazy"
                       decoding="async" /></span
                   ><span class="cap"
-                    ><i>02</i><span><b>Debug</b> · One card per stage, down to each source</span></span
+                    ><i>02</i><span><b>Debug</b> · One card per stage, down to each crossing and source</span></span
                   ></a
                 >
               </li>
@@ -471,13 +514,20 @@
             </li>
             <li>
               A Pipeline tab shows every stage as a compact card: its time, a few facts and its images, from the EXIF
-              data and the crop window to the wire mask, the nodes, each source's direction and the numbered image
-              sent to Gemini. When a result is wrong, you can see which step went wrong.
+              data and the crop window to the wire mask, each crossing, the nodes, each source's direction with its
+              votes, and the numbered image sent to Gemini. When a result is wrong, you can see which step went wrong.
             </li>
             <li>
-              In December 2026 I rebuilt it. A FastAPI server and a SolidJS page replaced the Streamlit app, with a
-              queue, rate limits and a disk cache. It runs as a public demo on a server I manage, on desktop and phone,
-              in light or dark mode, and adds a camera button, a <code>.cir</code> download and the CircuitJS1 viewer.
+              In December 2026 I rebuilt it. A FastAPI server and a SolidJS 2.0 page replaced the Streamlit app, with
+              a queue, rate limits, share links and a disk cache. It runs as a public demo on a server I manage, on
+              desktop and phone, in light or dark mode, and adds a camera button, a <code>.cir</code> download and the
+              CircuitJS1 viewer.
+            </li>
+            <li>
+              The same month I fixed how it reads a circuit: crossing wires are kept apart, source directions come
+              from the pixels, sine-wave sources are recognised, a wire only joins a part it touches, and
+              <code>1M</code> is written as <code>1Meg</code> because SPICE reads <code>M</code> as milli. Nine
+              examples, each with checked values, show it without calling the paid model.
             </li>
           </ul>
 
@@ -490,6 +540,10 @@
             <div>
               <dt>Segmentation</dt>
               <dd>98.7% pixel accuracy on wire masks, fine-tuned on 267 CGHD maps</dd>
+            </div>
+            <div>
+              <dt>Crossing wires</dt>
+              <dd>7 of 7 test photos right, all 7 wrong before</dd>
             </div>
             <div>
               <dt>Source direction</dt>
