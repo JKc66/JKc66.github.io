@@ -1,12 +1,11 @@
 // GitHub activity for the "My year in code" section on the home page.
 //
-// src/data/github.json is the committed snapshot. The deploy workflow sets LIVE_STATS=1, and then
-// each part is refreshed from GitHub and falls back to the snapshot if GitHub can't be read:
+// src/data/github.json is the committed data; the build only reads it, so builds never call GitHub.
+// Update it by hand when you want fresh numbers:  GITHUB_TOKEN=$(gh auth token) bun tools/github-stats.js
+// Each part is refreshed from GitHub and keeps the current data if GitHub can't be read:
 //   - contribution calendars (public and private work), one page per year
 //   - pull requests, stars and repos (search API)
 //   - public commits for this year and last year (search API, needs GITHUB_TOKEN), for hours and languages
-//
-// Refresh the snapshot by hand:  GITHUB_TOKEN=$(gh auth token) LIVE_STATS=1 bun tools/github-stats.js
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -224,13 +223,12 @@ async function refreshPart(label, fn) {
     console.log(`GitHub stats ${label}: refreshed`);
     return out;
   } catch (err) {
-    console.log(`GitHub stats ${label}: kept snapshot (${err.message})`);
+    console.log(`GitHub stats ${label}: kept current data (${err.message})`);
     return null;
   }
 }
 
 export async function fetchGithubData(snapshot = loadSnapshot(), now = new Date()) {
-  if (process.env.LIVE_STATS !== "1") return snapshot;
   const data = structuredClone(snapshot);
   const user = data.user;
   const asOf = new Date(now.getTime() + RIYADH_OFFSET_MS).toISOString().slice(0, 10);

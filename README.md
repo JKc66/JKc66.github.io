@@ -10,8 +10,8 @@ Personal site of Jawad Khan. Plain HTML, CSS, and JS, built into `.build/` and d
 - `src/scripts/` — Modular JS (`theme-init.js`, `main.js`, `theme.js`, `nav.js`, `instagram.js`, `reveal.js`, `board.js`, `github.js`, `github-view.js`, `footer.js`, `not-found.js`, `cv.js`).
 - `src/static/` — Root static files (`CNAME`, `robots.txt`, `sitemap.xml`, `site.webmanifest`, favicons, `cv.pdf`, and `cv/pdfjs/`).
 - `assets/` — Self-hosted fonts, logos, OG images, and responsive WebP media (`assets/src/` keeps unshipped originals and is excluded from `.build/`).
-- `src/data/github.json` — Snapshot of GitHub activity for the "My year in code" section.
-- `tools/github-stats.js` — Refreshes that section from GitHub on each deploy (falls back to the snapshot). Refresh the snapshot by hand with `GITHUB_TOKEN=$(gh auth token) LIVE_STATS=1 bun tools/github-stats.js`.
+- `src/data/github.json` — GitHub activity for the "My year in code" section. The build only reads it.
+- `tools/github-stats.js` — Updates `src/data/github.json` from GitHub when you run it by hand (see Commands).
 - `tools/build.js` — Bundles and minifies CSS & JS with Bun, injects shared partials into each page, and emits the deployable site to `.build/`.
 
 ## Commands
@@ -20,6 +20,7 @@ Personal site of Jawad Khan. Plain HTML, CSS, and JS, built into `.build/` and d
 - **Format & lint (Biome):** `bun run check:write` (or `bun run check` in CI)
 - **Format only (Biome):** `bun run format`
 - **Verify integrity & build:** `bun test`
+- **Update GitHub numbers:** `GITHUB_TOKEN=$(gh auth token) bun tools/github-stats.js`, then commit `src/data/github.json`
 
 ## Design & Assets
 

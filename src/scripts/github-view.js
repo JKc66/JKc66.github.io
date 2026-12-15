@@ -30,6 +30,7 @@ const TEXT = {
     inAll: "in all",
     note: (n) => `Contributions include private work. Hours and languages come from ${n} public commits.`,
     fromCommits: "Daily numbers here come from public commits.",
+    updated: (d) => `Updated ${d}.`,
     months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     monthTicks: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
     weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -66,6 +67,7 @@ const TEXT = {
     inAll: "إجمالًا",
     note: (n) => `تشمل المساهمات العمل الخاص. الساعات واللغات مأخوذة من ${n} مساهمة عامة.`,
     fromCommits: "الأرقام اليومية هنا مأخوذة من المساهمات العامة.",
+    updated: (d) => `آخر تحديث: ${d}.`,
     months: [
       "يناير",
       "فبراير",
@@ -244,7 +246,8 @@ export function renderTiles(view, key, lang) {
 export function renderNote(view, key, lang) {
   const t = textFor(lang);
   const v = view.views[key];
-  return `${t.note(fmt(v.commits))}${v.fromCommits ? ` ${t.fromCommits}` : ""}`;
+  const updated = t.updated(`${niceDate(t, view.asOf)} ${view.asOf.slice(0, 4)}`);
+  return `${t.note(fmt(v.commits))}${v.fromCommits ? ` ${t.fromCommits}` : ""} ${updated}`;
 }
 
 export function renderGithub(view, key, lang) {
