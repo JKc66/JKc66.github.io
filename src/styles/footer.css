@@ -69,7 +69,7 @@
 }
 .sigbtn:hover,
 .sigbtn:focus-visible {
-  color: var(--bolt-ink);
+  color: var(--bolt);
 }
 .foot .sig {
   display: block;
