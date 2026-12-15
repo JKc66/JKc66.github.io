@@ -421,7 +421,7 @@
   gap: 0.6rem;
   margin: 0;
   padding: 0.85rem 1.2rem;
-  font: 600 0.98rem/1.2 var(--sans);
+  font: 600 0.98rem / 1.2 var(--sans);
   border-bottom: 1px solid var(--line);
   background: var(--gbg);
 }

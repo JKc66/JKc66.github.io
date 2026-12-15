@@ -470,7 +470,7 @@
   background: #111;
   color: #d6d4cf;
   border: 1px solid var(--line);
-  font: 500 0.8rem/1.75 var(--mono);
+  font: 500 0.8rem / 1.75 var(--mono);
   white-space: pre;
   text-align: left;
 }

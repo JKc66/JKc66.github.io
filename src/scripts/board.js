@@ -50,7 +50,9 @@ export function initBoard() {
     if (busy) return;
     busy = true;
     const pick = layers.map((count) => Math.floor(Math.random() * count));
-    board.querySelectorAll("#nn .on, #nn .hot").forEach((el) => el.classList.remove("on", "hot"));
+    for (const el of board.querySelectorAll("#nn .on, #nn .hot")) {
+      el.classList.remove("on", "hot");
+    }
 
     layers.forEach((_, i) => {
       setTimeout(() => {

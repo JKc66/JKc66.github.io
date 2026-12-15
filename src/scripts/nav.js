@@ -20,7 +20,9 @@ export function initNav() {
   };
 
   burger.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
-  nav.querySelectorAll(".menu a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  for (const link of nav.querySelectorAll(".menu a")) {
+    link.addEventListener("click", () => setOpen(false));
+  }
   addEventListener("keydown", (event) => {
     if (event.key === "Escape") setOpen(false);
   });

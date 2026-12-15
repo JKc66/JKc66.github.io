@@ -15,7 +15,8 @@ Personal site of Jawad Khan. Plain HTML, CSS, and JS, built into `.build/` and d
 ## Commands
 
 - **Build to `.build/`:** `bun run build`
-- **Format source files:** `bun run format`
+- **Format & lint (Biome):** `bun run check:write` (or `bun run check` in CI)
+- **Format only (Biome):** `bun run format`
 - **Verify integrity & build:** `bun test`
 
 ## Design & Assets

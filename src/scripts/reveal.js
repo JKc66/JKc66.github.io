@@ -4,7 +4,7 @@ export function initReveal() {
   if (!items.length) return;
 
   if (!("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("in"));
+    for (const el of items) el.classList.add("in");
     return;
   }
 
@@ -19,7 +19,7 @@ export function initReveal() {
     },
     { threshold: 0, rootMargin: "0px 0px -6% 0px" },
   );
-  items.forEach((el) => observer.observe(el));
+  for (const el of items) observer.observe(el);
 
   let tick = 0;
   addEventListener(

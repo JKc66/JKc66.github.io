@@ -24,6 +24,12 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
 
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check formatting & lint
+        run: bun run check
+
       - name: Build site
         run: bun run build
 

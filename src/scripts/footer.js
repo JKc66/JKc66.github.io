@@ -28,7 +28,7 @@ export function initFooter() {
       path.setAttribute("stroke-dashoffset", "1");
       const anim = document.createElementNS("http://www.w3.org/2000/svg", "animate");
       const key = (v) => (v / duration).toFixed(4);
-      Object.entries({
+      for (const [name, value] of Object.entries({
         attributeName: "stroke-dashoffset",
         values: "1;1;0;0",
         keyTimes: `0;${key(t0)};${key(t1)};1`,
@@ -37,7 +37,9 @@ export function initFooter() {
         dur: `${duration}s`,
         begin: "indefinite",
         fill: "freeze",
-      }).forEach(([name, value]) => anim.setAttribute(name, value));
+      })) {
+        anim.setAttribute(name, value);
+      }
       path.appendChild(anim);
       anims.push(anim);
     }
@@ -52,7 +54,9 @@ export function initFooter() {
   };
 
   if (anims.length && !anims[0].beginElement) {
-    sig.querySelectorAll("[pathLength]").forEach((el) => el.setAttribute("stroke-dashoffset", "0"));
+    for (const el of sig.querySelectorAll("[pathLength]")) {
+      el.setAttribute("stroke-dashoffset", "0");
+    }
   }
   foot.querySelector(".sigbtn")?.addEventListener("click", sign);
 

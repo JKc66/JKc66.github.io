@@ -4,7 +4,13 @@
   "scripts": {
     "build": "bun tools/build.js",
     "test": "bun test",
-    "format": "bunx prettier --write \"src/{pages,partials,scripts,styles}/**/*.{html,css,js}\" \"tools/**/*.js\" \"package.json\" \".prettierrc.json\" \".github/**/*.yml\"",
-    "format:check": "bunx prettier --check \"src/{pages,partials,scripts,styles}/**/*.{html,css,js}\" \"tools/**/*.js\" \"package.json\" \".prettierrc.json\" \".github/**/*.yml\""
+    "format": "biome format --write",
+    "format:check": "biome format",
+    "lint": "biome lint",
+    "check": "biome check",
+    "check:write": "biome check --write"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11"
   }
 }

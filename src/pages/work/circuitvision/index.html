@@ -1,44 +1,44 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>CircuitVision case study, Jawad Khan</title>
     <meta
       name="description"
       content="How CircuitVision turns a photo of a circuit, even a hand-drawn one, into a SPICE netlist: YOLOv11 detection, SAM 2 segmentation, Gemini value reading and simulation."
-    />
-    <meta name="author" content="Jawad Khan" />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://jawadk.me/work/circuitvision/" />
-    <meta property="og:site_name" content="Jawad Khan" />
-    <meta property="og:title" content="CircuitVision: from a photo of a circuit to a simulation" />
+    >
+    <meta name="author" content="Jawad Khan">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://jawadk.me/work/circuitvision/">
+    <meta property="og:site_name" content="Jawad Khan">
+    <meta property="og:title" content="CircuitVision: from a photo of a circuit to a simulation">
     <meta
       property="og:description"
       content="How CircuitVision turns a photo of a circuit, even a hand-drawn one, into a SPICE netlist: YOLOv11 detection, SAM 2 segmentation, Gemini value reading and simulation."
-    />
-    <meta property="og:image" content="https://jawadk.me/assets/og-circuitvision.jpg?v=14" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://jawadk.me/assets/og-circuitvision.jpg?v=14" />
-    <link rel="canonical" href="https://jawadk.me/work/circuitvision/" />
-    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preload" href="/assets/fonts/newsreader-500.5613e2fc.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/dmsans.9fea608a.woff2" as="font" type="font/woff2" crossorigin />
+    >
+    <meta property="og:image" content="https://jawadk.me/assets/og-circuitvision.jpg?v=14">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://jawadk.me/assets/og-circuitvision.jpg?v=14">
+    <link rel="canonical" href="https://jawadk.me/work/circuitvision/">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" href="/assets/fonts/newsreader-500.5613e2fc.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/dmsans.9fea608a.woff2" as="font" type="font/woff2" crossorigin>
     <script id="theme-init"></script>
     <style id="css"></style>
     <script defer data-site="qasz2g69" data-domain="jawadk.me" src="https://analytics.jawadk.me/piqo.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
       <defs>
         <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></symbol>
         <symbol id="i-doc" viewBox="0 0 24 24">
@@ -143,7 +143,8 @@
                       height="737"
                       alt="Photos of circuits CircuitVision takes in: a scribbled sketch, a circuit on yellow paper, a textbook problem and a green-tinted copy"
                       loading="lazy"
-                      decoding="async" /></span
+                      decoding="async"
+                    ></span
                   ><span class="cap"
                     ><i>01</i><span><b>Input</b> · Photos and scans, neat or hand-drawn</span></span
                   ></a
@@ -163,7 +164,8 @@
                       height="747"
                       alt="The same circuits with YOLOv11 boxes on each component, junction and text label"
                       loading="lazy"
-                      decoding="async" /></span
+                      decoding="async"
+                    ></span
                   ><span class="cap"
                     ><i>02</i><span><b>Detect</b> · YOLOv11 boxes every component, junction and label</span></span
                   ></a
@@ -183,7 +185,8 @@
                       height="745"
                       alt="Detected regions cropped out of the circuits for the next stage"
                       loading="lazy"
-                      decoding="async" /></span
+                      decoding="async"
+                    ></span
                   ><span class="cap"
                     ><i>03</i><span><b>Crop</b> · Each region cut out so the next model reads it</span></span
                   ></a
@@ -203,7 +206,8 @@
                       height="745"
                       alt="Two hand-drawn sources: in the drawing, turned upright, and the plus crossing and the arrow the image processing found"
                       loading="lazy"
-                      decoding="async" /></span
+                      decoding="async"
+                    ></span
                   ><span class="cap"
                     ><i>04</i><span><b>Direction</b> · The + sign or arrow, read from the pixels</span></span
                   ></a
@@ -223,7 +227,8 @@
                 alt="Phase 1 in four steps: the photo, YOLOv11 boxes on every part and label, the crop window around the circuit, and the cropped image with its boxes"
                 loading="lazy"
                 decoding="async"
-            /></a>
+              ></a
+            >
             <figcaption>
               Phase 1: photo, detection, crop window and the cropped image, from a real run of the hand-drawn example.
             </figcaption>
@@ -262,7 +267,8 @@
                 alt="Two hand-drawn bridge rectifiers. Before the fix, crossing wires share one colour, so they are one node; after it, each wire keeps its own colour"
                 loading="lazy"
                 decoding="async"
-            /></a>
+              ></a
+            >
             <figcaption>
               Each colour is one node. Before: crossing wires joined, parts lost. After: kept apart. Photos:
               <a href="https://zenodo.org/records/17469897">CGHD v16</a>, CC BY 4.0.
@@ -286,7 +292,8 @@
                 alt="The Crossing wires step in the app: the crossing in the drawing, the four wires entering its box in two colours, and the two separate nodes after the split, marked Kept apart"
                 loading="lazy"
                 decoding="async"
-            /></a>
+              ></a
+            >
             <figcaption>The Crossing wires step of the app's Pipeline tab, from the Crossing wires example.</figcaption>
           </figure>
           <figure class="fig wide">
@@ -300,7 +307,8 @@
                 alt="Phase 2 in five steps: the SAM 2 wire mask, the parts cut out, a crossing split into two nodes, the nodes in colour, and a source's + sign found by image processing"
                 loading="lazy"
                 decoding="async"
-            /></a>
+              ></a
+            >
             <figcaption>
               Phase 2: wires, nodes, a crossing and a source direction, from real runs of two of the app's examples.
             </figcaption>
@@ -342,7 +350,8 @@
                 alt="The Source directions step in the app: for each source the drawing, the symbol turned upright, its strokes and circle and the marks found, with vote bars and the verdict Set from the pixels"
                 loading="lazy"
                 decoding="async"
-            /></a>
+              ></a
+            >
             <figcaption>
               The Source directions step of the app's Pipeline tab. Green: the + crossing. Orange: the − stroke. Violet:
               the arrow. The bars show how the 24 clean-ups voted, with the 9 needed marked. Both readings are kept,
@@ -361,7 +370,8 @@
                 alt="Phase 3: the numbered image, the netlist without values, the vision model's answer and the final SPICE netlist"
                 loading="lazy"
                 decoding="async"
-            /></a>
+              ></a
+            >
             <figcaption>Phase 3: from the numbered image to a SPICE netlist.</figcaption>
           </figure>
 
@@ -382,7 +392,8 @@
                 alt="Phase 4: the netlist, node voltages and currents from ngspice, and the circuit running in CircuitJS1"
                 loading="lazy"
                 decoding="async"
-            /></a>
+              ></a
+            >
             <figcaption>Phase 4: ngspice and CircuitJS1 on the same netlist.</figcaption>
           </figure>
 
@@ -403,7 +414,8 @@
                       height="737"
                       alt="CircuitVision homepage in dark mode: upload box, nine example circuits and the four steps"
                       loading="lazy"
-                      decoding="async" /></span
+                      decoding="async"
+                    ></span
                   ><span class="cap"
                     ><i>01</i><span><b>Upload</b> · A photo, the camera, or one of nine examples</span></span
                   ></a
@@ -423,7 +435,8 @@
                       height="737"
                       alt="Pipeline tab: one card per stage; here the SAM 2 wire mask, the Crossing wires step with a crossing kept apart, and the node masks"
                       loading="lazy"
-                      decoding="async" /></span
+                      decoding="async"
+                    ></span
                   ><span class="cap"
                     ><i>02</i><span><b>Debug</b> · One card per stage, down to each crossing and source</span></span
                   ></a
@@ -443,7 +456,8 @@
                       height="737"
                       alt="Simulation tab: the netlist, node voltages and branch currents from ngspice"
                       loading="lazy"
-                      decoding="async" /></span
+                      decoding="async"
+                    ></span
                   ><span class="cap"
                     ><i>03</i><span><b>Simulate</b> · ngspice gives node voltages and currents</span></span
                   ></a
@@ -463,7 +477,8 @@
                       height="737"
                       alt="CircuitJS1 tab: the same circuit running in the interactive simulator"
                       loading="lazy"
-                      decoding="async" /></span
+                      decoding="async"
+                    ></span
                   ><span class="cap"
                     ><i>04</i><span><b>Edit</b> · The circuit opens live in CircuitJS1</span></span
                   ></a
@@ -520,12 +535,13 @@
 
           <nav class="next" aria-label="More work">
             <a class="tl" href="/work/agent-skills/"
-              >Next: Agent skills, Arabic and icons<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg
-            ></a>
+              >Next: Agent skills, Arabic and icons<svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></a
+            >
             <a class="tl" href="/work/alshhbaa/"
               >More work: Alshhbaa, a company's whole stack<svg class="ic" aria-hidden="true">
-                <use href="#i-arrow" /></svg
-            ></a>
+                <use href="#i-arrow" />
+              </svg></a
+            >
           </nav>
         </article>
       </section>

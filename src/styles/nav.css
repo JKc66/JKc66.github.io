@@ -40,7 +40,7 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
   min-height: 44px;
   margin-inline-end: auto;
   padding-top: 0.1rem;
-  font: 700 2rem/1 var(--hand);
+  font: 700 2rem / 1 var(--hand);
   letter-spacing: 0.02em;
   text-decoration: none;
   color: var(--ink);
@@ -97,7 +97,7 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
   gap: 0.3rem;
   min-width: 44px;
   min-height: 44px;
-  font: 600 0.95rem/1 var(--sans);
+  font: 600 0.95rem / 1 var(--sans);
   color: var(--ink-2);
   text-decoration: none;
 }
@@ -214,7 +214,7 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
     min-height: 3.4rem;
     border-bottom: 1px solid var(--line);
     color: var(--ink);
-    font: 500 1.45rem/1 var(--serif);
+    font: 500 1.45rem / 1 var(--serif);
   }
   .menu .cvb,
   .menu .lang {

@@ -382,7 +382,7 @@
   align-items: center;
   gap: 1.4rem;
   padding: 0.85rem 1.4rem 0.85rem 0;
-  font: 500 0.9rem/1 var(--mono);
+  font: 500 0.9rem / 1 var(--mono);
   white-space: nowrap;
 }
 .bus-track span::before {

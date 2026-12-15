@@ -1,7 +1,7 @@
 // PDF.js CV viewer with accessible link overlays and crisp HiDPI rendering.
 addEventListener("DOMContentLoaded", () => {
   // Fresh address on every visit so a new CV shows immediately after deploy
-  const fresh = "/cv.pdf?t=" + Date.now();
+  const fresh = `/cv.pdf?t=${Date.now()}`;
   document.querySelectorAll('a[href^="/cv.pdf"]').forEach((anchor) => {
     anchor.href = fresh;
   });
@@ -20,7 +20,7 @@ addEventListener("DOMContentLoaded", () => {
   const box = document.getElementById("pages");
   const load = document.getElementById("load");
   const fail = () => {
-    load.innerHTML = 'The CV could not be shown here. <a href="' + fresh + '">Open the PDF</a>';
+    load.innerHTML = `The CV could not be shown here. <a href="${fresh}">Open the PDF</a>`;
   };
   if (!window.pdfjsLib) return fail();
 

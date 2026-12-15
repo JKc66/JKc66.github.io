@@ -42,7 +42,9 @@ export function initInstagram() {
     document.body.append(script);
   };
 
-  triggers.forEach((button) => button.addEventListener("click", () => loadEmbed(button)));
+  for (const button of triggers) {
+    button.addEventListener("click", () => loadEmbed(button));
+  }
 
   const watch = () => {
     if (!("IntersectionObserver" in window)) {
@@ -60,7 +62,9 @@ export function initInstagram() {
       },
       { rootMargin: "150% 0px" },
     );
-    triggers.forEach((button) => observer.observe(button));
+    for (const button of triggers) {
+      observer.observe(button);
+    }
   };
 
   if (document.readyState === "complete") watch();
