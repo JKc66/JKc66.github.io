@@ -4,6 +4,9 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    # Weekly rebuild so live numbers (Chrome Web Store users and rating) stay current.
+    - cron: "0 6 * * 1"
 
 permissions:
   contents: read
@@ -17,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      LIVE_STATS: "1"
     steps:
       - name: Checkout
         uses: actions/checkout@v4

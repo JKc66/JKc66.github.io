@@ -3,6 +3,7 @@
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+import { applyStoreStats, fetchStoreStats } from "./store-stats.js";
 
 export const ROOT = process.cwd();
 export const SRC_DIR = join(ROOT, "src");
@@ -75,6 +76,8 @@ export async function buildSite() {
     bundleJs(join(SCRIPTS_DIR, "not-found.js")),
     bundleJs(join(SCRIPTS_DIR, "cv.js")),
   ]);
+
+  const storeStats = await fetchStoreStats();
 
   const nav = indentBlock(readFileSync(join(PARTIALS_DIR, "nav.html"), "utf8").trim());
   const footer = indentBlock(readFileSync(join(PARTIALS_DIR, "footer.html"), "utf8").trim());
@@ -151,6 +154,8 @@ export async function buildSite() {
         relPath,
       );
     }
+
+    html = applyStoreStats(html, storeStats);
 
     mkdirSync(dirname(outPath), { recursive: true });
     writeFileSync(outPath, html);
