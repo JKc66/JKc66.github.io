@@ -61,6 +61,7 @@ describe("site integrity", () => {
     expect(result.pages).toContain("404.html");
     expect(result.pages).toContain("ar/index.html");
     expect(result.pages).toContain("cv/index.html");
+    expect(result.pages).toContain("cv/ar/index.html");
     expect(result.pages).toContain("work/circuitvision/index.html");
     expect(result.pages).toContain("work/misbar/index.html");
     expect(result.pages).toContain("work/alshhbaa/index.html");
@@ -80,7 +81,7 @@ describe("site integrity", () => {
       expect(existsSync(outPath)).toBe(true);
       const html = readFileSync(outPath, "utf8");
 
-      if (rel === "cv/index.html") {
+      if (rel === "cv/index.html" || rel === "cv/ar/index.html") {
         expect(html.match(/<style id="css">([\s\S]*?)<\/style>/)?.[1]).toBe(expectedCvCss);
         expect(html.match(/<script id="js">([\s\S]*?)<\/script>/)?.[1]).toBe(expectedCvJs);
       } else {
@@ -105,6 +106,7 @@ describe("site integrity", () => {
       "favicon.svg",
       "apple-touch-icon.png",
       "cv.pdf",
+      "cv-ar.pdf",
       "cv/pdfjs/pdf.min.js",
       "cv/pdfjs/pdf.worker.min.js",
       "assets/og.jpg",

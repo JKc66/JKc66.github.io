@@ -1,8 +1,13 @@
 // PDF.js CV viewer with accessible link overlays and crisp HiDPI rendering.
 addEventListener("DOMContentLoaded", () => {
+  // Each CV page names its PDF (English /cv.pdf, Arabic /cv-ar.pdf) and its own wording
+  const box = document.getElementById("pages");
+  const pdf = box.dataset.pdf || "/cv.pdf";
+  const ar = document.documentElement.lang === "ar";
+
   // Fresh address on every visit so a new CV shows immediately after deploy
-  const fresh = `/cv.pdf?t=${Date.now()}`;
-  document.querySelectorAll('a[href^="/cv.pdf"]').forEach((anchor) => {
+  const fresh = `${pdf}?t=${Date.now()}`;
+  document.querySelectorAll(`a[href^="${pdf}"]`).forEach((anchor) => {
     anchor.href = fresh;
   });
 
@@ -17,10 +22,11 @@ addEventListener("DOMContentLoaded", () => {
     }
   } catch {}
 
-  const box = document.getElementById("pages");
   const load = document.getElementById("load");
   const fail = () => {
-    load.innerHTML = `The CV could not be shown here. <a href="${fresh}">Open the PDF</a>`;
+    load.innerHTML = ar
+      ? `تعذّر عرض السيرة الذاتية هنا. <a href="${fresh}">افتح ملف PDF</a>`
+      : `The CV could not be shown here. <a href="${fresh}">Open the PDF</a>`;
   };
   if (!window.pdfjsLib) return fail();
 
@@ -41,7 +47,10 @@ addEventListener("DOMContentLoaded", () => {
       const wrap = document.createElement("div");
       wrap.className = "page";
       wrap.setAttribute("role", "group");
-      wrap.setAttribute("aria-label", `CV page ${n} of ${doc.numPages}`);
+      wrap.setAttribute(
+        "aria-label",
+        ar ? `صفحة ${n} من ${doc.numPages} من السيرة الذاتية` : `CV page ${n} of ${doc.numPages}`,
+      );
 
       const canvas = document.createElement("canvas");
       canvas.width = Math.floor(vp.width);

@@ -96,7 +96,7 @@ export async function buildSite() {
   for (const srcPath of pageFiles) {
     const relPath = relative(PAGES_DIR, srcPath);
     const outPath = join(BUILD_DIR, relPath);
-    const isCv = relPath === "cv/index.html";
+    const isCv = relPath === "cv/index.html" || relPath === "cv/ar/index.html";
     const is404 = relPath === "404.html";
     const isAr = relPath.startsWith("ar/");
 
