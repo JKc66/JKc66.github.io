@@ -1,0 +1,84 @@
+/* Project thumbnails that swap between screenshots, and the CircuitVision slideshow */
+/* Swapping thumbnails and small slideshows on project cards */
+[data-swap]:not(.duo) > img.s {
+  position: absolute;
+  opacity: 0;
+}
+.thumb.dark[data-swap] > img.s {
+  inset: 0;
+}
+.thumb.fit[data-swap] > img.s {
+  inset: 0.85rem;
+  width: calc(100% - 1.7rem);
+  height: calc(100% - 1.7rem);
+}
+[data-swap]:not(.duo) > img {
+  transition:
+    opacity 0.9s ease,
+    transform 0.8s var(--ease);
+}
+[data-swap].go:not(.duo) > img:not(.on) {
+  opacity: 0;
+}
+[data-swap].go:not(.duo) > img.on {
+  opacity: 1;
+}
+.thumb.dark[data-swap] > img.s {
+  object-position: top center;
+}
+.thumb-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.6rem;
+  translate: -50% 0;
+  display: flex;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+.thumb-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition:
+    width 0.3s var(--ease),
+    background 0.3s;
+}
+.thumb-dots button[aria-current="true"] {
+  width: 18px;
+  border-radius: 4px;
+  background: #fff;
+}
+@media (max-width: 719px) {
+  .thumb.duo[data-swap] img:not(.phone) {
+    display: block;
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    top: 50%;
+    translate: 0 -50%;
+    width: calc(100% - 2rem);
+    height: auto;
+    flex: none;
+    border-radius: 10px;
+    border: 1px solid #2a2a2a;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+  .thumb.duo[data-swap] img.phone {
+    transition: opacity 0.9s ease;
+  }
+  .thumb.duo[data-swap].alt img:not(.phone) {
+    opacity: 1;
+  }
+  .thumb.duo[data-swap].alt img.phone {
+    opacity: 0;
+  }
+}

@@ -501,7 +501,7 @@
 
           <div class="grid">
             <article class="card wide reveal">
-              <div class="thumb duo">
+              <div class="thumb duo" data-swap>
                 <img
                   src="/assets/img/whatsrecall-1200.df7b8108.webp"
                   srcset="
@@ -616,7 +616,7 @@
             </article>
 
             <article class="card reveal">
-              <div class="thumb fit">
+              <div class="thumb fit" data-swap>
                 <img
                   src="/assets/img/nadhir-card-1150.bd26547c.webp"
                   srcset="
@@ -627,6 +627,20 @@
                   width="1150"
                   height="395"
                   alt="ناظر يصنّف نص دعوى إلى التصنيف الرئيسي والفرعي ونوع الدعوى"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="s"
+                  src="/assets/img/nadhir-history-1600.265d03ca.webp"
+                  srcset="
+                    /assets/img/nadhir-history-900.d24593ed.webp   900w,
+                    /assets/img/nadhir-history-1600.265d03ca.webp 1600w
+                  "
+                  sizes="(min-width: 960px) 340px, (min-width: 720px) 46vw, 92vw"
+                  width="1600"
+                  height="761"
+                  alt="سجل ناظر مع زرّي التصدير إلى Excel وJSON فوق تصنيف محفوظ"
                   loading="lazy"
                   decoding="async"
                 >
@@ -659,7 +673,7 @@
             </article>
 
             <article class="card reveal">
-              <div class="thumb dark center">
+              <div class="thumb dark center" data-swap data-dots>
                 <img
                   src="/assets/img/cv-card-1167.baf371ab.webp"
                   srcset="/assets/img/cv-card-760.49c0c05f.webp 760w, /assets/img/cv-card-1167.baf371ab.webp 1167w"
@@ -667,6 +681,40 @@
                   width="1167"
                   height="677"
                   alt="صورة دائرة مرسومة باليد مع مربعات كشف YOLOv11 للمكونات والوصلات"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="s"
+                  src="/assets/img/cv-app-home-980.7b4ff6a5.webp"
+                  srcset="
+                    /assets/img/cv-app-home-520.ea6b1f54.webp 520w,
+                    /assets/img/cv-app-home-980.7b4ff6a5.webp 980w
+                  "
+                  sizes="(min-width: 960px) 360px, (min-width: 720px) 50vw, 100vw"
+                  width="980"
+                  height="737"
+                  alt="الصفحة الرئيسية لـ CircuitVision في الوضع الداكن: مربع الرفع وتسع دوائر أمثلة والخطوات الأربع"
+                  loading="lazy"
+                  decoding="async"
+                ><img
+                  class="s"
+                  src="/assets/img/cv-app-cjs-980.d5ec4e58.webp"
+                  srcset="/assets/img/cv-app-cjs-520.71d199c4.webp 520w, /assets/img/cv-app-cjs-980.d5ec4e58.webp 980w"
+                  sizes="(min-width: 960px) 360px, (min-width: 720px) 50vw, 100vw"
+                  width="980"
+                  height="737"
+                  alt="تبويب CircuitJS1: الدائرة نفسها تعمل في المحاكي التفاعلي"
+                  loading="lazy"
+                  decoding="async"
+                ><img
+                  class="s"
+                  src="/assets/img/cv-app-sim-980.e8e4c72a.webp"
+                  srcset="/assets/img/cv-app-sim-520.af7e20ed.webp 520w, /assets/img/cv-app-sim-980.e8e4c72a.webp 980w"
+                  sizes="(min-width: 960px) 360px, (min-width: 720px) 50vw, 100vw"
+                  width="980"
+                  height="737"
+                  alt="تبويب المحاكاة: قائمة التوصيلات وجهود العقد وتيارات الفروع من ngspice"
                   loading="lazy"
                   decoding="async"
                 >
@@ -845,203 +893,209 @@
           </div>
 
           <h3 class="more-h reveal">مشاريع ومساهمات أخرى</h3>
-
-          <section class="gp reveal g-web">
-            <h4 class="gph">
-              <i
-                ><svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg></i
-              >ويب وبوتات وعتاد<em>9</em>
-            </h4>
-            <ul class="gl">
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg>
-                <div>
-                  <a href="https://app.jawadk.me/sapphire/"
-                    >سافاير، أبها<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
+          <div class="mb reveal" data-builds>
+            <div class="mb-heads">
+              <button type="button" class="mb-h g-web" data-g="g-web" aria-pressed="false">
+                <span class="mb-hl">ويب وبوتات وعتاد</span><b>9</b
+                ><svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg>
+              </button>
+              <button type="button" class="mb-h g-os" data-g="g-os" aria-pressed="false">
+                <span class="mb-hl">مساهمات مفتوحة المصدر</span><b>3</b
+                ><svg class="ic" aria-hidden="true"><use href="#i-gh" /></svg>
+              </button>
+              <button type="button" class="mb-h g-ai" data-g="g-ai" aria-pressed="false">
+                <span class="mb-hl">تطبيقات ذكاء اصطناعي</span><b>6</b
+                ><svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>
+              </button>
+            </div>
+            <ul class="mb-grid">
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg>ويب</span
+                ><a class="mb-n" href="https://app.jawadk.me/sapphire/"
+                  >سافاير، أبها<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >موقع عربي لمشروع سكني في أبها، فيه قصة تتكشّف مع التمرير ومخططات وخريطة ونموذج تسجيل اهتمام</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg>
-                <div>
-                  <a href="https://syria.jawadk.me/"
-                    >جناح سوريا<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg>ويب</span
+                ><a class="mb-n" href="https://syria.jawadk.me/"
+                  >جناح سوريا<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >موقع عربي لجناح سوريا في مهرجان الثقافات والشعوب 2025، مع خريطة للمحافظات وصفحة لكل محافظة من
                     الـ14</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>
-                <div>
-                  <a href="https://jawadk.me/KAUST_stage_2_2025/"
-                    >منصة مقرر كاوست<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span>كل المحاضرات والمعامل والدفاتر من المقرر الذي درّسته</span>
-                </div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>ويب</span
+                ><a class="mb-n" href="https://jawadk.me/KAUST_stage_2_2025/"
+                  >منصة مقرر كاوست<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>كل المحاضرات والمعامل والدفاتر من المقرر الذي درّسته</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>
-                <div><b>باحث الحروف</b><span>تطبيق ويب يبحث عن الآيات بعدد حروفها ومواضع الحروف فيها</span></div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>ويب</span
+                ><b class="mb-n">باحث الحروف</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>تطبيق ويب يبحث عن الآيات بعدد حروفها ومواضع الحروف فيها</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-net" /></svg>
-                <div>
-                  <b>صقر</b
-                  ><span>مساعد واتساب لعشيرة في Clash of Clans، يعرض إحصاءات اللعبة مباشرة ويرد بالذكاء الاصطناعي</span>
-                </div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-net" /></svg>ويب</span
+                ><b class="mb-n">صقر</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>مساعد واتساب لعشيرة في Clash of Clans، يعرض إحصاءات اللعبة مباشرة ويرد بالذكاء الاصطناعي</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>
-                <div>
-                  <a href="https://github.com/JKc66/IU_courses_optim"
-                    >محسّن جدول الجامعة<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span>سكربت يصدّر شعب المقررات من بوابة الجامعة، وموقع يبني منها جداول بلا تعارض</span>
-                </div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>ويب</span
+                ><a class="mb-n" href="https://github.com/JKc66/IU_courses_optim"
+                  >محسّن جدول الجامعة<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>سكربت يصدّر شعب المقررات من بوابة الجامعة، وموقع يبني منها جداول بلا تعارض</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>
-                <div>
-                  <a href="https://github.com/JKc66/HangMan"
-                    >بوت لعبة المشنقة<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span>لعبة المشنقة على تيليجرام بفئات كلمات وتحديات يومية ولوحة صدارة</span>
-                </div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>ويب</span
+                ><a class="mb-n" href="https://github.com/JKc66/HangMan"
+                  >بوت لعبة المشنقة<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>لعبة المشنقة على تيليجرام بفئات كلمات وتحديات يومية ولوحة صدارة</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-home" /></svg>
-                <div>
-                  <a href="https://github.com/JKc66/Voice_IoT_Home"
-                    >Voice IoT Home<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span>أتمتة منزلية بـ ESP32 مع تحكم صوتي وعبر تيليجرام</span>
-                </div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-home" /></svg>ويب</span
+                ><a class="mb-n" href="https://github.com/JKc66/Voice_IoT_Home"
+                  >Voice IoT Home<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>أتمتة منزلية بـ ESP32 مع تحكم صوتي وعبر تيليجرام</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-bolt" /></svg>
-                <div>
-                  <a href="https://github.com/JKc66/Project_3_AI_genetic_algo"
-                    >محسّن المنزل الذكي<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span>خوارزمية جينية في MATLAB توازن بين استهلاك المنزل للطاقة وراحة ساكنيه، صيفًا وشتاءً</span>
-                </div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-bolt" /></svg>ويب</span
+                ><a class="mb-n" href="https://github.com/JKc66/Project_3_AI_genetic_algo"
+                  >محسّن المنزل الذكي<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>خوارزمية جينية في MATLAB توازن بين استهلاك المنزل للطاقة وراحة ساكنيه، صيفًا وشتاءً</span>
+                </button>
               </li>
-            </ul>
-          </section>
-          <section class="gp reveal g-os">
-            <h4 class="gph">
-              <i
-                ><svg class="ic" aria-hidden="true"><use href="#i-gh" /></svg></i
-              >مساهمات مفتوحة المصدر<em>3</em>
-            </h4>
-            <ul class="gl">
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-shield" /></svg>
-                <div>
-                  <a href="https://github.com/0xMesh-X/hardin-pilot"
-                    >Hardin Pilot<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
+              <li class="mb-c g-os" data-g="g-os">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-shield" /></svg>مفتوح المصدر</span
+                ><a class="mb-n" href="https://github.com/0xMesh-X/hardin-pilot"
+                  >Hardin Pilot<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >مساهمة مفتوحة المصدر في أداة تدقيق أمني للينكس تعمل بالنماذج اللغوية وتكتب الإصلاحات وتقريرًا بصيغة
                     PDF</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>
-                <div>
-                  <a href="https://github.com/better-auth/better-icons/pull/16"
-                    >better-icons<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
+              <li class="mb-c g-os" data-g="g-os">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>مفتوح المصدر</span
+                ><a class="mb-n" href="https://github.com/better-auth/better-icons/pull/16"
+                  >better-icons<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >مساهمة مفتوحة المصدر في أداة بحث عن الأيقونات لوكلاء الذكاء الاصطناعي: خطوات تثبيت للوكلاء وتصحيح
                     البدء السريع في توثيقها</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>
-                <div>
-                  <a href="https://github.com/adelpro/open-tarteel/pull/65"
-                    >Open Tarteel<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
+              <li class="mb-c g-os" data-g="g-os">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>مفتوح المصدر</span
+                ><a class="mb-n" href="https://github.com/adelpro/open-tarteel/pull/65"
+                  >Open Tarteel<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >إصلاح مفتوح المصدر في تطبيق للاستماع إلى القرآن: محاذاة الإعدادات من اليمين إلى اليسار، وأزرار
                     تبديل لا تغيّر مكانها عند تغيير اللغة</span
                   >
-                </div>
+                </button>
               </li>
-            </ul>
-          </section>
-          <details class="gp reveal g-ai">
-            <summary class="gph">
-              <i
-                ><svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg></i
-              >تطبيقات ذكاء اصطناعي<em>6<span class="gp-show">· عرض</span><span class="gp-hide">· إخفاء</span></em>
-            </summary>
-            <ul class="gl">
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>
-                <div>
-                  <b>رؤية</b
-                  ><span
-                    >يقيّم السيرة الذاتية للمتقدّم، ومقطع المقابلة إن وُجد، مقارنةً بالوصف الوظيفي باستخدام Gemini</span
-                  >
-                </div>
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>ذكاء اصطناعي</span
+                ><b class="mb-n">رؤية</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>يقيّم السيرة الذاتية للمتقدّم، ومقطع المقابلة إن وُجد، مقارنةً بالوصف الوظيفي باستخدام Gemini</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-video" /></svg>
-                <div>
-                  <b>بصير</b
-                  ><span
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-video" /></svg>ذكاء اصطناعي</span
+                ><b class="mb-n">بصير</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >مشروع في هاكاثون أبشرثون يفحص فيه Gemini مقطعًا أو صورة مرفوعة، أو رابطًا من يوتيوب أو إكس، بحثًا عن
                     مخالفات محتملة للأنظمة</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>
-                <div>
-                  <b>مساعد RAG للصور</b
-                  ><span>يجيب عن الأسئلة حول الصور وملفات PDF المرفوعة، بالبحث في الصور عبر FAISS مع Gemini</span>
-                </div>
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>ذكاء اصطناعي</span
+                ><b class="mb-n">مساعد RAG للصور</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>يجيب عن الأسئلة حول الصور وملفات PDF المرفوعة، بالبحث في الصور عبر FAISS مع Gemini</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>
-                <div>
-                  <b>مصنّف النصوص العربية</b
-                  ><span
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>ذكاء اصطناعي</span
+                ><b class="mb-n">مصنّف النصوص العربية</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >يصنّف النصوص العربية من ملف CSV أو نصي في فئات تحددها، باستخدام Gemini، ويمكنه إخفاء أرقام الهوية
                     أولًا</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>
-                <div><b>محلل تجربة الطلاب</b><span>تطبيق عربي يصنّف آراء الطلاب في فئات باستخدام Gemini</span></div>
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>ذكاء اصطناعي</span
+                ><b class="mb-n">محلل تجربة الطلاب</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>تطبيق عربي يصنّف آراء الطلاب في فئات باستخدام Gemini</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-video" /></svg>
-                <div><b>تحليل الفيديو</b><span>مشروع تدريبي في أكاديمية كاوست بدقة تصنيف تتجاوز 92%</span></div>
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-video" /></svg>ذكاء اصطناعي</span
+                ><b class="mb-n">تحليل الفيديو</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>مشروع تدريبي في أكاديمية كاوست بدقة تصنيف تتجاوز 92%</span>
+                </button>
               </li>
             </ul>
-          </details>
+            <button type="button" class="mb-more" data-more="عرض الكل · 18" data-less="عرض أقل">عرض الكل · 18</button>
+          </div>
         </div>
       </section>
 

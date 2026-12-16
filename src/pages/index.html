@@ -497,7 +497,7 @@
 
           <div class="grid">
             <article class="card wide reveal">
-              <div class="thumb duo">
+              <div class="thumb duo" data-swap>
                 <img
                   src="/assets/img/whatsrecall-1200.df7b8108.webp"
                   srcset="
@@ -612,7 +612,7 @@
             </article>
 
             <article class="card reveal">
-              <div class="thumb fit">
+              <div class="thumb fit" data-swap>
                 <img
                   src="/assets/img/nadhir-card-1150.bd26547c.webp"
                   srcset="
@@ -623,6 +623,20 @@
                   width="1150"
                   height="395"
                   alt="Nadhir app classifying an Arabic case text into main class, sub-class and case type"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="s"
+                  src="/assets/img/nadhir-history-1600.265d03ca.webp"
+                  srcset="
+                    /assets/img/nadhir-history-900.d24593ed.webp   900w,
+                    /assets/img/nadhir-history-1600.265d03ca.webp 1600w
+                  "
+                  sizes="(min-width: 960px) 340px, (min-width: 720px) 46vw, 92vw"
+                  width="1600"
+                  height="761"
+                  alt="Nadhir&#x27;s history view, with Excel and JSON export buttons above a saved classification"
                   loading="lazy"
                   decoding="async"
                 >
@@ -657,7 +671,7 @@
             </article>
 
             <article class="card reveal">
-              <div class="thumb dark center">
+              <div class="thumb dark center" data-swap data-dots>
                 <img
                   src="/assets/img/cv-card-1167.baf371ab.webp"
                   srcset="/assets/img/cv-card-760.49c0c05f.webp 760w, /assets/img/cv-card-1167.baf371ab.webp 1167w"
@@ -665,6 +679,40 @@
                   width="1167"
                   height="677"
                   alt="Hand-drawn circuit photo with YOLOv11 bounding boxes around resistors, sources and junctions"
+                  loading="lazy"
+                  decoding="async"
+                >
+                <img
+                  class="s"
+                  src="/assets/img/cv-app-home-980.7b4ff6a5.webp"
+                  srcset="
+                    /assets/img/cv-app-home-520.ea6b1f54.webp 520w,
+                    /assets/img/cv-app-home-980.7b4ff6a5.webp 980w
+                  "
+                  sizes="(min-width: 960px) 360px, (min-width: 720px) 50vw, 100vw"
+                  width="980"
+                  height="737"
+                  alt="CircuitVision homepage in dark mode: upload box, nine example circuits and the four steps"
+                  loading="lazy"
+                  decoding="async"
+                ><img
+                  class="s"
+                  src="/assets/img/cv-app-cjs-980.d5ec4e58.webp"
+                  srcset="/assets/img/cv-app-cjs-520.71d199c4.webp 520w, /assets/img/cv-app-cjs-980.d5ec4e58.webp 980w"
+                  sizes="(min-width: 960px) 360px, (min-width: 720px) 50vw, 100vw"
+                  width="980"
+                  height="737"
+                  alt="CircuitJS1 tab: the same circuit running in the interactive simulator"
+                  loading="lazy"
+                  decoding="async"
+                ><img
+                  class="s"
+                  src="/assets/img/cv-app-sim-980.e8e4c72a.webp"
+                  srcset="/assets/img/cv-app-sim-520.af7e20ed.webp 520w, /assets/img/cv-app-sim-980.e8e4c72a.webp 980w"
+                  sizes="(min-width: 960px) 360px, (min-width: 720px) 50vw, 100vw"
+                  width="980"
+                  height="737"
+                  alt="Simulation tab: the netlist, node voltages and branch currents from ngspice"
                   loading="lazy"
                   decoding="async"
                 >
@@ -847,220 +895,221 @@
           </div>
 
           <h3 class="more-h reveal">More builds and contributions</h3>
-
-          <section class="gp reveal g-web">
-            <h4 class="gph">
-              <i
-                ><svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg></i
-              >Web, bots and hardware<em>9</em>
-            </h4>
-            <ul class="gl">
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg>
-                <div>
-                  <a href="https://app.jawadk.me/sapphire/"
-                    >Sapphire Residences<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
+          <div class="mb reveal" data-builds>
+            <div class="mb-heads">
+              <button type="button" class="mb-h g-web" data-g="g-web" aria-pressed="false">
+                <span class="mb-hl">Web, bots and hardware</span><b>9</b
+                ><svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg>
+              </button>
+              <button type="button" class="mb-h g-os" data-g="g-os" aria-pressed="false">
+                <span class="mb-hl">Open-source contributions</span><b>3</b
+                ><svg class="ic" aria-hidden="true"><use href="#i-gh" /></svg>
+              </button>
+              <button type="button" class="mb-h g-ai" data-g="g-ai" aria-pressed="false">
+                <span class="mb-hl">AI apps</span><b>6</b
+                ><svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>
+              </button>
+            </div>
+            <ul class="mb-grid">
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg>Web</span
+                ><a class="mb-n" href="https://app.jawadk.me/sapphire/"
+                  >Sapphire Residences<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >Arabic site for a housing project in Abha, with a scroll story, floor plans, a map and a sign-up
                     form</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg>
-                <div>
-                  <a href="https://syria.jawadk.me/"
-                    >Syria pavilion<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-globe" /></svg>Web</span
+                ><a class="mb-n" href="https://syria.jawadk.me/"
+                  >Syria pavilion<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >Arabic site for the Syria pavilion at the Festival of Cultures and Peoples 2025, with a map of the
                     governorates and a page for each of the 14</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>
-                <div>
-                  <a href="https://jawadk.me/KAUST_stage_2_2025/"
-                    >KAUST course hub<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span>Every lecture, lab and notebook from the course I taught</span>
-                </div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>Web</span
+                ><a class="mb-n" href="https://jawadk.me/KAUST_stage_2_2025/"
+                  >KAUST course hub<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>Every lecture, lab and notebook from the course I taught</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>
-                <div>
-                  <b>Quran Researcher</b
-                  ><span>Arabic web app that finds verses by their letter count and where letters fall</span>
-                </div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>Web</span
+                ><b class="mb-n">Quran Researcher</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>Arabic web app that finds verses by their letter count and where letters fall</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-net" /></svg>
-                <div>
-                  <b>Saqr</b
-                  ><span>WhatsApp assistant for a Clash of Clans clan, with live game stats and AI replies</span>
-                </div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-net" /></svg>Web</span
+                ><b class="mb-n">Saqr</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>WhatsApp assistant for a Clash of Clans clan, with live game stats and AI replies</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>
-                <div>
-                  <a href="https://github.com/JKc66/IU_courses_optim"
-                    >IU schedule optimizer<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>Web</span
+                ><a class="mb-n" href="https://github.com/JKc66/IU_courses_optim"
+                  >IU schedule optimizer<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >A userscript that exports course sections from the university portal, and a site that builds
                     clash-free timetables from them</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>
-                <div>
-                  <a href="https://github.com/JKc66/HangMan"
-                    >Hangman bot<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span>Telegram Hangman game with word categories, daily challenges and a leaderboard</span>
-                </div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>Web</span
+                ><a class="mb-n" href="https://github.com/JKc66/HangMan"
+                  >Hangman bot<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>Telegram Hangman game with word categories, daily challenges and a leaderboard</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-home" /></svg>
-                <div>
-                  <a href="https://github.com/JKc66/Voice_IoT_Home"
-                    >Voice IoT Home<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span>ESP32 home automation with voice and Telegram control</span>
-                </div>
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-home" /></svg>Web</span
+                ><a class="mb-n" href="https://github.com/JKc66/Voice_IoT_Home"
+                  >Voice IoT Home<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>ESP32 home automation with voice and Telegram control</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-bolt" /></svg>
-                <div>
-                  <a href="https://github.com/JKc66/Project_3_AI_genetic_algo"
-                    >Smart home optimizer<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
-                    >Genetic algorithm in MATLAB that balances a home's energy use and comfort, summer and winter</span
+              <li class="mb-c g-web" data-g="g-web">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-bolt" /></svg>Web</span
+                ><a class="mb-n" href="https://github.com/JKc66/Project_3_AI_genetic_algo"
+                  >Smart home optimizer<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
+                    >Genetic algorithm in MATLAB that balances a home&#x27;s energy use and comfort, summer and
+                    winter</span
                   >
-                </div>
+                </button>
               </li>
-            </ul>
-          </section>
-          <section class="gp reveal g-os">
-            <h4 class="gph">
-              <i
-                ><svg class="ic" aria-hidden="true"><use href="#i-gh" /></svg></i
-              >Open-source contributions<em>3</em>
-            </h4>
-            <ul class="gl">
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-shield" /></svg>
-                <div>
-                  <a href="https://github.com/0xMesh-X/hardin-pilot"
-                    >Hardin Pilot<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
+              <li class="mb-c g-os" data-g="g-os">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-shield" /></svg>Open source</span
+                ><a class="mb-n" href="https://github.com/0xMesh-X/hardin-pilot"
+                  >Hardin Pilot<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >Open-source contribution to an LLM-assisted Linux security auditor that writes fixes and a PDF
                     report</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>
-                <div>
-                  <a href="https://github.com/better-auth/better-icons/pull/16"
-                    >better-icons<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
+              <li class="mb-c g-os" data-g="g-os">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>Open source</span
+                ><a class="mb-n" href="https://github.com/better-auth/better-icons/pull/16"
+                  >better-icons<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >Open-source contribution to an icon search tool for AI agents: install steps for agents and a fixed
                     quick start in its docs</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>
-                <div>
-                  <a href="https://github.com/adelpro/open-tarteel/pull/65"
-                    >Open Tarteel<span class="ar"
-                      ><svg class="ic" aria-hidden="true"><use href="#i-arrow" /></svg></span
-                    ></a
-                  ><span
+              <li class="mb-c g-os" data-g="g-os">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-book" /></svg>Open source</span
+                ><a class="mb-n" href="https://github.com/adelpro/open-tarteel/pull/65"
+                  >Open Tarteel<svg class="ic ext" aria-hidden="true"><use href="#i-arrow" /></svg></a
+                >
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >Open-source fix to a Quran audio app: right-to-left alignment in its settings, and switches that no
                     longer move when the language changes</span
                   >
-                </div>
+                </button>
               </li>
-            </ul>
-          </section>
-          <details class="gp reveal g-ai">
-            <summary class="gph">
-              <i
-                ><svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg></i
-              >AI apps<em>6<span class="gp-show">· Show</span><span class="gp-hide">· Hide</span></em>
-            </summary>
-            <ul class="gl">
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>
-                <div>
-                  <b>InsightHR</b
-                  ><span
-                    >Scores an applicant's CV, and optionally an interview video, against the job description with
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>AI</span
+                ><b class="mb-n">InsightHR</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
+                    >Scores an applicant&#x27;s CV, and optionally an interview video, against the job description with
                     Gemini</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-video" /></svg>
-                <div>
-                  <b>BASEER</b
-                  ><span
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-video" /></svg>AI</span
+                ><b class="mb-n">BASEER</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >Absherthon project where Gemini checks an uploaded video or image, or a YouTube or X link, for
                     possible law violations</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>
-                <div>
-                  <b>Vision RAG chatbot</b
-                  ><span
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-spark" /></svg>AI</span
+                ><b class="mb-n">Vision RAG chatbot</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >Answers questions about uploaded images and PDFs, using image search with FAISS and Gemini</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>
-                <div>
-                  <b>Arabic text classifier</b
-                  ><span
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>AI</span
+                ><b class="mb-n">Arabic text classifier</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span
                     >Sorts Arabic texts from a CSV or text file into categories you set, with Gemini, and can hide ID
                     numbers first</span
                   >
-                </div>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>
-                <div>
-                  <b>Student experiences analyzer</b
-                  ><span>Arabic app that sorts student feedback into categories with Gemini</span>
-                </div>
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-code" /></svg>AI</span
+                ><b class="mb-n">Student experiences analyzer</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>Arabic app that sorts student feedback into categories with Gemini</span>
+                </button>
               </li>
-              <li>
-                <svg class="ic" aria-hidden="true"><use href="#i-video" /></svg>
-                <div>
-                  <b>Video analytics</b><span>KAUST Academy internship project, over 92% classification accuracy</span>
-                </div>
+              <li class="mb-c g-ai" data-g="g-ai">
+                <span class="mb-k"
+                  ><svg class="ic" aria-hidden="true"><use href="#i-video" /></svg>AI</span
+                ><b class="mb-n">Video analytics</b>
+                <button type="button" class="mb-d" aria-expanded="false">
+                  <span>KAUST Academy internship project, over 92% classification accuracy</span>
+                </button>
               </li>
             </ul>
-          </details>
+            <button type="button" class="mb-more" data-more="Show all · 18" data-less="Show less">Show all · 18</button>
+          </div>
         </div>
       </section>
 
