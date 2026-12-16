@@ -83,12 +83,14 @@ addEventListener("DOMContentLoaded", () => {
       });
 
       groups.forEach((rects, url) => {
-        const words = rects
+        let words = rects
           .map(textUnder)
           .filter(Boolean)
           .join(" ")
           .replace(/\s+/g, " ")
           .replace(/^[\s,.;:()]+|[\s,.;:()]+$/g, "");
+        // PDF.js returns Arabic words in visual order; read them right to left for screen readers
+        if (ar && /[\u0600-\u06ff]/.test(words)) words = words.split(" ").reverse().join(" ");
         let host = "";
         try {
           host = new URL(url).hostname.replace(/^www\./, "");
