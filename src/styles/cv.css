@@ -138,6 +138,20 @@ body {
   border-color: transparent;
   padding-left: 0.4rem;
 }
+.acts {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn.lang {
+  padding: 0 0.85rem;
+}
+.btn.lang[lang="ar"] {
+  font-family: "Readex Pro", "DM Sans", Arial, system-ui, sans-serif;
+}
+.btn.lang[lang="en"] {
+  font-family: "DM Sans", Arial, system-ui, sans-serif;
+}
 .btn.solid {
   background: var(--ink);
   color: var(--canvas);

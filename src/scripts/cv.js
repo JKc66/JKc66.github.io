@@ -14,7 +14,9 @@ addEventListener("DOMContentLoaded", () => {
   // Return in history when arriving from this site so the previous page keeps its scroll position
   const back = document.getElementById("back");
   try {
-    if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+    // Not when the visitor came from the other-language CV, or Back would only swap languages
+    const from = document.referrer ? new URL(document.referrer) : null;
+    if (from && from.origin === location.origin && !from.pathname.startsWith("/cv/") && history.length > 1) {
       back.addEventListener("click", (event) => {
         event.preventDefault();
         history.back();
