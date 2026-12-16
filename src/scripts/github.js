@@ -12,7 +12,8 @@ function countUp(el) {
   const to = Number(el.dataset.count);
   const start = performance.now();
   const step = (now) => {
-    const p = Math.min(1, (now - start) / 1100);
+    // The first frame can be stamped a little before start; never count below zero.
+    const p = Math.min(1, Math.max(0, (now - start) / 1100));
     el.textContent = Math.round(to * (1 - (1 - p) ** 3)).toLocaleString("en-US");
     if (p < 1) requestAnimationFrame(step);
   };
