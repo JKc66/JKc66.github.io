@@ -97,6 +97,14 @@ function languageShare(languages) {
     .map(([name, n]) => [name, Math.round((n / total) * 100)]);
 }
 
+function dailyCounts(days, year, asOf) {
+  const start = Date.UTC(year, 0, 1);
+  const end = Math.min(Date.UTC(year, 11, 31), Date.parse(asOf));
+  const out = [];
+  for (let t = start; t <= end; t += DAY_MS) out.push(days[new Date(t).toISOString().slice(0, 10)] || 0);
+  return out;
+}
+
 function mergeCounts(list) {
   const out = {};
   for (const obj of list) for (const [k, v] of Object.entries(obj)) out[k] = (out[k] || 0) + v;
@@ -138,6 +146,8 @@ export function summarize(data) {
       languages: languageShare(y.commits.languages),
       prs: y.prs,
       fromCommits: y.daysSource === "commits",
+      active: dayList(y.days).filter(([, n]) => n > 0).length,
+      span: Math.round(weeksIn(year) * 7),
     };
   }
 
@@ -166,6 +176,8 @@ export function summarize(data) {
       merged: sumOf(all.map((y) => y.prs.merged)),
     },
     fromCommits: all.some((y) => y.daysSource === "commits"),
+    active: sumOf(keys.map((k) => views[k].active)),
+    span: sumOf(keys.map((k) => views[k].span)),
   };
 
   return {
@@ -176,6 +188,8 @@ export function summarize(data) {
     profile: data.profile,
     asOf,
     views,
+    // Daily counts for the calendar view: one number per day from 1 January, kept short for the page.
+    daily: Object.fromEntries(keys.map((k) => [k, dailyCounts(data.years[k].days, Number(k), asOf)])),
   };
 }
 

@@ -5,6 +5,8 @@ const TEXT = {
   en: {
     years: "Year",
     all: "All time",
+    view: "View",
+    modes: { tiles: "Tiles", calendar: "Calendar", terminal: "Terminal" },
     totalIn: (y, partial) => `Contributions in ${y}${partial ? " so far" : ""}`,
     totalAll: (since) => `Contributions since ${since}`,
     bestMonth: (m, n) => `Best month: ${m}, ${n}`,
@@ -42,6 +44,8 @@ const TEXT = {
   ar: {
     years: "السنة",
     all: "كل السنوات",
+    view: "طريقة العرض",
+    modes: { tiles: "البطاقات", calendar: "التقويم", terminal: "الطرفية" },
     totalIn: (y, partial) => `مساهماتي في ${y}${partial ? " حتى الآن" : ""}`,
     totalAll: (since) => `مساهماتي منذ ${since}`,
     bestMonth: (m, n) => `أفضل شهر: ${m}، ${n}`,
@@ -103,17 +107,31 @@ const LANG_COLORS = {
   Shell: "#89e051",
 };
 
-const fmt = (n) => n.toLocaleString("en-US");
+export const fmt = (n) => n.toLocaleString("en-US");
 const pct = (n, max) => (max ? ((n / max) * 100).toFixed(1) : "0");
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-function niceDate(t, iso) {
+export function niceDate(t, iso) {
   const [, m, d] = iso.split("-");
   return t.date(Number(d), t.months[Number(m) - 1]);
 }
 
 export function textFor(lang) {
   return TEXT[lang] || TEXT.en;
+}
+
+// The three ways to see the same numbers. Tiles is the main one; the others are in github-calendar.js
+// and github-terminal.js.
+export const MODES = ["tiles", "calendar", "terminal"];
+const MODE_ICONS = { tiles: "i-tiles", calendar: "i-calendar", terminal: "i-terminal" };
+
+export function renderModes(mode, lang) {
+  const t = textFor(lang);
+  const buttons = MODES.map(
+    (m) =>
+      `<button type="button" data-mode="${m}" aria-pressed="${m === mode}" aria-label="${t.modes[m]}" title="${t.modes[m]}"><svg class="ic" aria-hidden="true"><use href="#${MODE_ICONS[m]}" /></svg></button>`,
+  ).join("");
+  return `<div class="gh-modes" role="group" aria-label="${t.view}">${buttons}</div>`;
 }
 
 // The year buttons above the tiles.
@@ -250,6 +268,8 @@ export function renderNote(view, key, lang) {
   return `${t.note(fmt(v.commits))}${v.fromCommits ? ` ${t.fromCommits}` : ""} ${updated}`;
 }
 
+// First paint, done by the build: the tiles for the newest year. github.js swaps in the other views.
 export function renderGithub(view, key, lang) {
-  return `${renderSwitch(view, key, lang)}<div class="bento">${renderTiles(view, key, lang)}</div><p class="gh-note">${renderNote(view, key, lang)}</p>`;
+  const bar = `<div class="gh-bar">${renderSwitch(view, key, lang)}${renderModes("tiles", lang)}</div>`;
+  return `${bar}<div class="gh-body" data-mode="tiles"><div class="bento">${renderTiles(view, key, lang)}</div></div><p class="gh-note">${renderNote(view, key, lang)}</p>`;
 }

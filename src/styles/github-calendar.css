@@ -1,0 +1,168 @@
+/* "My year in code", calendar view (markup in scripts/github-calendar.js). */
+
+.gh-cal .cal-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 1.5rem 0 1.25rem;
+}
+.gh-cal .cal-big {
+  display: block;
+  color: var(--bolt);
+  font: 600 clamp(56px, 8vw, 96px) / 0.9 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.gh-cal .k {
+  color: var(--muted);
+  font: 500 12px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.gh-cal .cal-top p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.gh-cal .cal-top p b {
+  color: var(--ink);
+}
+
+.gh-cal .cal-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+.gh-cal .grid {
+  display: grid;
+  grid-template-rows: 16px repeat(7, 13px);
+  grid-auto-flow: column;
+  grid-auto-columns: 13px;
+  gap: 3px;
+  width: max-content;
+}
+.gh-cal .grid .m {
+  grid-row: 1;
+  color: var(--muted);
+  font: 10px var(--mono);
+  white-space: nowrap;
+}
+.gh-cal .grid i,
+.gh-cal .cal-legend i {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.gh-cal .grid i {
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 0.5s var(--ease) var(--d, 0ms),
+    opacity 0.5s var(--d, 0ms);
+}
+.gh-cal .cal-scroll.on .grid i {
+  opacity: 1;
+  transform: none;
+}
+.gh-cal i.l1 {
+  background: color-mix(in srgb, var(--bolt) 30%, var(--line));
+}
+.gh-cal i.l2 {
+  background: color-mix(in srgb, var(--bolt) 55%, var(--line));
+}
+.gh-cal i.l3 {
+  background: color-mix(in srgb, var(--bolt) 80%, var(--line));
+}
+.gh-cal i.l4 {
+  background: var(--bolt);
+}
+.gh-cal .grid i.x {
+  visibility: hidden;
+}
+
+/* All time: one row of weeks per year, newest on top */
+.gh-cal .cal-yr {
+  display: grid;
+  grid-template-columns: 44px auto;
+  align-items: start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.gh-cal .cal-yr > span {
+  padding-top: 18px;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+
+.gh-cal .cal-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 8px;
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.gh-cal .cal-legend span {
+  margin: 0 4px;
+}
+
+/* Spaced-out letters break up Arabic words. */
+[dir="rtl"] .gh-cal :is(.k, dt) {
+  letter-spacing: 0;
+}
+
+/* Six facts under the grid */
+.gh-cal .cal-facts {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 2rem 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.gh-cal .cal-facts div {
+  padding: 18px 16px;
+  border-inline-start: 1px solid var(--line);
+}
+.gh-cal .cal-facts div:first-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+.gh-cal .cal-facts dt {
+  color: var(--muted);
+  font: 500 11px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gh-cal .cal-facts dd {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font: 30px / 1.1 var(--serif);
+}
+.gh-cal .cal-facts small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font: 13px / 1.35 var(--sans);
+}
+
+@media (max-width: 899px) {
+  .gh-cal .cal-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gh-cal .cal-facts div {
+    border-top: 1px solid var(--line);
+  }
+  .gh-cal .cal-facts div:nth-child(odd) {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+  .gh-cal .cal-facts div:nth-child(-n + 2) {
+    border-top: 0;
+  }
+}

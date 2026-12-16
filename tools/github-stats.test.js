@@ -1,4 +1,6 @@
 import { expect, test } from "bun:test";
+import { renderCalendar } from "../src/scripts/github-calendar.js";
+import { renderTerminal, terminalLines } from "../src/scripts/github-terminal.js";
 import { renderGithub } from "../src/scripts/github-view.js";
 import { applyGithubStats, commitFacts, loadSnapshot, parseCalendar, summarize } from "./github-stats.js";
 
@@ -87,5 +89,37 @@ test("the committed snapshot renders in English and Arabic for every year", () =
   for (const key of [...Object.keys(data.years), "all"]) {
     expect(renderGithub(view, key, "en")).toContain('class="bento"');
     expect(renderGithub(view, key, "ar")).toContain("كل السنوات");
+    expect(renderCalendar(view, key, "en")).toContain('class="cal-facts"');
+    expect(renderCalendar(view, key, "ar")).toContain("أطول سلسلة");
+    expect(renderTerminal(view, key)).toContain("git wrapped --user JKc66");
   }
+});
+
+test("keeps active days and a day-by-day list for the calendar", () => {
+  const view = summarize(fixture);
+  expect(view.views["2025"].active).toBe(4);
+  expect(view.views["2025"].span).toBe(365);
+  expect(view.views["2026"].span).toBe(14); // 1 to 14 January
+  expect(view.views.all.active).toBe(5);
+  expect(view.daily["2025"]).toHaveLength(365);
+  expect(view.daily["2025"][59]).toBe(1); // 1 March
+  expect(view.daily["2026"]).toHaveLength(14);
+  expect(view.daily["2026"][4]).toBe(20);
+});
+
+test("draws the calendar and the terminal from the same numbers", () => {
+  const view = summarize(fixture);
+  const cal = renderCalendar(view, "2025", "en");
+  // 1 January 2025 was a Wednesday: three blank cells first, then 365 days.
+  expect(cal.match(/<i class="x"/g)).toHaveLength(3);
+  expect(cal.match(/<i class="l\d" style/g)).toHaveLength(365);
+  expect(cal).toContain("I pushed code on <b>4 of 365 days</b> (1%)");
+  expect(cal).toContain('title="10 Jun: 100"');
+  expect(renderCalendar(view, "all", "en").match(/class="cal-yr"/g)).toHaveLength(2);
+  expect(renderCalendar(view, "2025", "ar")).toContain("دفعت كودًا في");
+
+  const lines = terminalLines(view, "2025");
+  expect(lines[0]).toContain("--year 2025");
+  expect(lines.some((l) => l.includes("Jun") && l.includes("← best"))).toBe(true);
+  expect(lines.at(-1)).toContain('class="cur"');
 });

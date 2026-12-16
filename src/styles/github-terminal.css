@@ -1,0 +1,92 @@
+/* "My year in code", terminal view (markup in scripts/github-terminal.js). Always dark, like a real terminal. */
+
+.gh-term {
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  background: #0d0d0d;
+  box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.8);
+}
+.gh-term .term-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #262626;
+}
+.gh-term .term-dots {
+  display: flex;
+  gap: 7px;
+}
+.gh-term .term-dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.gh-term .term-dots i:nth-child(2) {
+  background: #febc2e;
+}
+.gh-term .term-dots i:nth-child(3) {
+  background: #28c840;
+}
+.gh-term .term-title {
+  color: #8a8a8a;
+  font: 12px var(--mono);
+}
+.gh-term .term-out {
+  margin: 0;
+  padding: 22px 24px 26px;
+  overflow-x: auto;
+  color: #d6d6d6;
+  font: 14px / 1.75 var(--mono);
+  white-space: pre;
+  text-align: left;
+}
+.gh-term .ln {
+  display: block;
+}
+/* While typing, lines not reached yet keep their space so the page doesn't jump. */
+.gh-term .typing .ln:not(.show) {
+  visibility: hidden;
+}
+.gh-term .p {
+  color: #3ecf8e;
+}
+.gh-term .b {
+  color: #7aa2ff;
+}
+.gh-term .c,
+.gh-term .y {
+  color: #facc15;
+}
+.gh-term .d {
+  color: #777;
+}
+.gh-term .h {
+  color: #fff;
+  font-weight: 600;
+}
+.gh-term .pk {
+  color: #ff5fa2;
+}
+.gh-term .cur {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  vertical-align: -3px;
+  background: #facc15;
+  animation: gh-blink 1s steps(1) infinite;
+}
+@keyframes gh-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .gh-term .term-out {
+    padding: 16px;
+    font-size: 11px;
+  }
+}
