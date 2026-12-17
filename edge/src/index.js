@@ -43,6 +43,14 @@ export default {
     }
 
     const res = await fetch(req);
+    // Agents that did not ask for HTML get a markdown 404 that points them somewhere useful.
+    if (res.status === 404 && !/text\/html/i.test(req.headers.get("accept") || "")) {
+      const body = `# Page not found\n\nThere is no page at ${url.pathname} on jawadk.me.\n\n- Index of every page: ${url.origin}/llms.txt\n- Sitemap: ${url.origin}/sitemap.xml\n- Home: ${url.origin}/index.md\n`;
+      return new Response(req.method === "HEAD" ? null : body, {
+        status: 404,
+        headers: { "content-type": "text/markdown; charset=utf-8", link: LINKS.join(", ") },
+      });
+    }
     if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
     const out = new Response(res.body, res);
     out.headers.set("vary", "Accept, User-Agent");

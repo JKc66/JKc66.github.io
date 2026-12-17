@@ -88,7 +88,10 @@ export function toMarkdown(html) {
 export const mdPathFor = (urlPath) => `${urlPath.endsWith("/") ? urlPath : `${urlPath}/`}index.md`;
 
 export function injectHead(html, urlPath, { article } = {}) {
-  const tags = [`<link rel="alternate" type="text/markdown" href="${mdPathFor(urlPath)}">`];
+  const tags = [
+    `<link rel="alternate" type="text/markdown" href="${mdPathFor(urlPath)}">`,
+    `<link rel="ai-catalog" href="/.well-known/ai-catalog.json">`,
+  ];
   if (article) {
     const info = pageInfo(html);
     const ld = {
@@ -193,19 +196,36 @@ Contact: contact@jawadk.me · https://github.com/JKc66 · https://www.linkedin.c
   };
   const aiCatalog = {
     specVersion: "1.0",
-    host: { name: "Jawad Khan", url: `${SITE}/`, description: home.info.description },
+    host: {
+      displayName: "Jawad Khan",
+      identifier: "did:web:jawadk.me",
+      url: `${SITE}/`,
+      description: home.info.description,
+    },
     entries: [
       {
-        type: "llms-txt",
-        name: "Portfolio index for LLMs",
+        identifier: "urn:air:jawadk.me:docs:llms-txt",
+        displayName: "Jawad Khan portfolio index for LLMs",
+        type: "text/plain",
         url: `${SITE}/llms.txt`,
-        description: "Index of every page on jawadk.me with markdown versions.",
+        description: "Index of every page on jawadk.me, each with a markdown version.",
+        representativeQueries: [
+          "who is Jawad Khan the AI engineer",
+          "what projects has Jawad Khan built",
+          "how do I contact Jawad Khan",
+        ],
       },
       {
-        type: "agent-skill",
-        name: "jawad-khan-portfolio",
+        identifier: "urn:air:jawadk.me:skill:jawad-khan-portfolio",
+        displayName: "Jawad Khan portfolio skill",
+        type: "text/markdown",
         url: `${SITE}/.well-known/agent-skills/jawad-khan-portfolio/SKILL.md`,
         description: "How an agent should look up Jawad Khan's work and contact details.",
+        representativeQueries: [
+          "tell me about Jawad Khan's CircuitVision project",
+          "what did Jawad Khan win at Industrial Hackathon 2025",
+          "is Jawad Khan available for hire",
+        ],
       },
     ],
   };

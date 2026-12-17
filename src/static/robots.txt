@@ -4,3 +4,4 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://jawadk.me/sitemap.xml
+Agentmap: https://jawadk.me/.well-known/ai-catalog.json
