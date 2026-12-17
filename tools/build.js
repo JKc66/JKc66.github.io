@@ -3,7 +3,17 @@
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { injectHead, mdPathFor, pageInfo, toMarkdown, writeAgentFiles } from "./agents.js";
+import {
+  injectHead,
+  loadLastmod,
+  mdPathFor,
+  pageInfo,
+  profileFrom,
+  projectFacts,
+  toMarkdown,
+  writeAgentFiles,
+} from "./agents.js";
+import { renderCv } from "./cv.js";
 import { applyGithubStats, loadSnapshot, summarize } from "./github-stats.js";
 import { applyStoreStats, fetchStoreStats } from "./store-stats.js";
 
@@ -95,6 +105,18 @@ export async function buildSite() {
     .sort();
 
   const agentPages = [];
+  // lastmod: the last git commit that touched each page's source; the sitemap's hand-kept date otherwise
+  // (other repos' paths, or a checkout without history).
+  const sitemapSrc = readFileSync(join(STATIC_DIR, "sitemap.xml"), "utf8");
+  const lastmod = loadLastmod(sitemapSrc);
+  for (const file of pageFiles) {
+    const rel = relative(PAGES_DIR, file);
+    const date = Bun.spawnSync(["git", "log", "-1", "--format=%cs", "--", relative(ROOT, file)], { cwd: ROOT })
+      .stdout.toString()
+      .trim();
+    if (date) lastmod[`/${rel.replace(/index\.html$/, "")}`] = date;
+  }
+  const cvText = renderCv(readFileSync(join(SRC_DIR, "content", "cv.yaml"), "utf8"));
 
   for (const srcPath of pageFiles) {
     const relPath = relative(PAGES_DIR, srcPath);
@@ -163,25 +185,68 @@ export async function buildSite() {
     html = applyStoreStats(html, storeStats);
     html = applyGithubStats(html, github, isAr ? "ar" : "en");
 
-    // Public pages get a markdown twin (index.md) that agents can read.
-    if (!isCv && !is404) {
-      const urlPath = `/${relPath.replace(/index\.html$/, "")}`;
-      const markdown = toMarkdown(html);
-      html = injectHead(html, urlPath, { article: urlPath.startsWith("/work/") });
-      const mdOut = join(BUILD_DIR, mdPathFor(urlPath));
-      mkdirSync(dirname(mdOut), { recursive: true });
-      writeFileSync(mdOut, markdown);
-      agentPages.push({ urlPath, info: pageInfo(html), markdown });
+    if (relPath === "cv/index.html") {
+      html = replaceRequired(
+        html,
+        /<div class="vh" id="cv-text"><\/div>/,
+        `<div class="vh" id="cv-text">\n${cvText.html}\n</div>`,
+        "cv-text",
+        relPath,
+      );
+    }
+
+    // Public pages get a markdown version; collected now, written after every page is known.
+    if (!is404 && relPath !== "cv/ar/index.html") {
+      agentPages.push({ urlPath: `/${relPath.replace(/index\.html$/, "")}`, html, outPath });
+      continue;
     }
 
     mkdirSync(dirname(outPath), { recursive: true });
     writeFileSync(outPath, html);
   }
 
-  writeAgentFiles(BUILD_DIR, agentPages);
+  const workLinks = agentPages
+    .filter((p) => p.urlPath.startsWith("/work/"))
+    .map((p) => ({
+      title: pageInfo(p.html).title.replace(/ case study, Jawad Khan$/, ""),
+      url: `https://jawadk.me${p.urlPath}`,
+    }));
+  for (const page of agentPages) {
+    const { urlPath } = page;
+    const isWork = urlPath.startsWith("/work/");
+    const related = isWork ? workLinks : urlPath === "/cv/" ? [] : workLinks;
+    const markdown = toMarkdown(page.html, { urlPath, lastmod, related });
+    const html = injectHead(page.html, urlPath, { article: isWork, home: urlPath === "/" || urlPath === "/ar/" });
+    mkdirSync(dirname(page.outPath), { recursive: true });
+    writeFileSync(page.outPath, html);
+    const mdOut = join(BUILD_DIR, mdPathFor(urlPath));
+    mkdirSync(dirname(mdOut), { recursive: true });
+    writeFileSync(mdOut, markdown);
+    Object.assign(page, {
+      info: pageInfo(html),
+      markdown,
+      lastUpdated: lastmod[urlPath],
+      text: markdown
+        .replace(/[#*_>`[\]()-]+/g, " ")
+        .replace(/https?:\/\/\S+/g, "")
+        .replace(/\s+/g, " ")
+        .trim(),
+      facts: isWork ? projectFacts(page.html) : undefined,
+    });
+  }
+
+  const homeHtml = agentPages.find((p) => p.urlPath === "/").html;
+  writeAgentFiles(BUILD_DIR, agentPages, {
+    profile: profileFrom(homeHtml),
+    today: new Date().toISOString().slice(0, 10),
+  });
 
   if (existsSync(STATIC_DIR)) {
     cpSync(STATIC_DIR, BUILD_DIR, { recursive: true });
+    const sitemap = sitemapSrc.replace(/<loc>([^<]+)<\/loc>(\s*)<lastmod>[^<]+<\/lastmod>/g, (m, loc, ws) =>
+      lastmod[new URL(loc).pathname] ? `<loc>${loc}</loc>${ws}<lastmod>${lastmod[new URL(loc).pathname]}</lastmod>` : m,
+    );
+    writeFileSync(join(BUILD_DIR, "sitemap.xml"), sitemap);
   }
 
   if (existsSync(ASSETS_DIR)) {

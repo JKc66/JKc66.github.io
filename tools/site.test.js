@@ -132,7 +132,7 @@ describe("site integrity", () => {
       expect(existsSync(join(BUILD_DIR, url.replace("https://jawadk.me/", "")))).toBe(true);
     }
     const home = readFileSync(join(BUILD_DIR, "index.html"), "utf8");
-    expect(home).toContain('<link rel="alternate" type="text/markdown" href="/index.md">');
+    expect(home).toContain('<link rel="alternate" type="text/markdown" href="https://jawadk.me/index.md">');
     expect(readFileSync(join(BUILD_DIR, "work/misbar/index.html"), "utf8")).toContain('"@type":"Article"');
 
     expect(existsSync(join(BUILD_DIR, "assets/src"))).toBe(false);
