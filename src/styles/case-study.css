@@ -803,13 +803,6 @@
     transform: scale(1.18);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .try .copy,
-  .try .copy .ic {
-    transition: none;
-    animation: none;
-  }
-}
 .try .go {
   display: inline-flex;
   align-items: center;
