@@ -77,8 +77,7 @@
   background:
     radial-gradient(circle at 15% 20%, color-mix(in srgb, #facc15 16%, transparent), transparent 40%),
     radial-gradient(circle at 85% 30%, color-mix(in srgb, #ff5fa2 14%, transparent), transparent 40%),
-    radial-gradient(circle at 50% 100%, color-mix(in srgb, #2f63e6 16%, transparent), transparent 50%),
-    var(--paper);
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, #2f63e6 16%, transparent), transparent 50%), var(--paper);
 }
 .mb-p {
   transition:
