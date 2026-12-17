@@ -1,0 +1,39 @@
+/* Page transitions for the theme and language switches (see transitions.js). */
+@view-transition {
+  navigation: auto;
+}
+
+/* Language: the new page slides in from the side its text starts on */
+::view-transition-old(root) {
+  animation: 0.25s cubic-bezier(0.4, 0, 1, 1) both vt-out;
+}
+::view-transition-new(root) {
+  animation: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both vt-slide;
+}
+[dir="rtl"]::view-transition-new(root) {
+  animation-name: vt-slide-rtl;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-slide {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+@keyframes vt-slide-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+
+/* Theme: the circle is drawn by transitions.js, so the default fade is off */
+.vt-theme::view-transition-old(root),
+.vt-theme::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

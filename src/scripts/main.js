@@ -12,6 +12,7 @@ import { initNav } from "./nav.js";
 import { initReveal } from "./reveal.js";
 import { initTheme } from "./theme.js";
 import { initThumbs } from "./thumbs.js";
+import { initLangTransition } from "./transitions.js";
 import { initWebMcp } from "./webmcp.js";
 
 initTheme();
@@ -23,6 +24,7 @@ initBuilds();
 initDevices();
 initThumbs();
 initLightbox();
+initLangTransition();
 initGithub();
 initFooter();
 initWebMcp();

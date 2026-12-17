@@ -1,0 +1,172 @@
+/* Glass buttons: one neutral frosted-glass look for every button; main actions and picked options are ink glass. */
+
+:root {
+  --g-hi: rgb(255 255 255 / 0.6);
+  --g-lo: rgb(0 0 0 / 0.05);
+  --g-shade: 0 8px 22px -14px rgb(0 0 0 / 0.4);
+  --g-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 55%);
+}
+:root[data-theme="dark"] {
+  --g-hi: rgb(255 255 255 / 0.12);
+  --g-lo: rgb(0 0 0 / 0.4);
+  --g-shade: 0 10px 24px -14px rgb(0 0 0 / 0.85);
+  --g-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 55%);
+}
+
+/* Frosted surface */
+.btn.ghost,
+.cvb,
+.theme,
+.burger,
+.all-b a,
+.gh-years button,
+.mb-key button,
+.dv-sw,
+.dv-src,
+.gh-modes,
+.menu .cvb,
+.menu .lang {
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 12px;
+  background:
+    var(--g-sheen),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--paper) 80%, transparent),
+      color-mix(in srgb, var(--paper) 45%, transparent)
+    );
+  box-shadow:
+    inset 0 1px 0 var(--g-hi),
+    inset 0 -1px 0 var(--g-lo),
+    var(--g-shade);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+}
+@media (min-width: 720px) {
+  .lang {
+    border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    border-radius: 12px;
+    background:
+      var(--g-sheen),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--paper) 80%, transparent),
+        color-mix(in srgb, var(--paper) 45%, transparent)
+      );
+    box-shadow:
+      inset 0 1px 0 var(--g-hi),
+      inset 0 -1px 0 var(--g-lo),
+      var(--g-shade);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    backdrop-filter: blur(14px) saturate(1.6);
+  }
+}
+
+/* Ink glass: main actions and the picked option in a switch */
+.btn:not(.ghost),
+.mb-go,
+.gh-years button[aria-pressed="true"],
+.mb-key button[aria-pressed="true"],
+.dv-sw button[aria-pressed="true"],
+.dv-src button[aria-pressed="true"]:not(.dv-th),
+.gh-modes button[aria-pressed="true"] {
+  border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0) 55%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--ink) 94%, transparent),
+      color-mix(in srgb, var(--ink) 76%, transparent)
+    );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    var(--g-shade);
+  color: var(--canvas);
+}
+.btn:not(.ghost),
+.mb-go,
+.gh-years button[aria-pressed="true"],
+.mb-key button[aria-pressed="true"] {
+  border-radius: 12px;
+}
+.dv-sw button[aria-pressed="true"],
+.dv-src button[aria-pressed="true"]:not(.dv-th),
+.gh-modes button[aria-pressed="true"] {
+  border-radius: 9px;
+}
+.dv-sw button,
+.dv-src button,
+.gh-modes button {
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+.gh-modes button {
+  height: 34px;
+}
+.mb-key b {
+  color: inherit;
+  opacity: 0.7;
+}
+
+/* Hover and press */
+.btn,
+.cvb,
+.lang,
+.theme,
+.burger,
+.all-b a,
+.gh-years button,
+.mb-key button,
+.mb-go {
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.25s,
+    border-color 0.25s,
+    color 0.2s;
+}
+.btn:hover,
+.cvb:hover,
+.lang:hover,
+.theme:hover,
+.burger:hover,
+.all-b a:hover,
+.gh-years button:hover,
+.mb-key button:hover,
+.mb-go:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--ink) 34%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--g-hi),
+    0 12px 26px -14px rgb(0 0 0 / 0.55);
+}
+.cvb:hover,
+.lang:hover {
+  color: var(--ink);
+}
+.btn:active,
+.cvb:active,
+.lang:active,
+.theme:active,
+.burger:active,
+.all-b a:active,
+.gh-years button:active,
+.mb-key button:active,
+.mb-go:active {
+  transform: scale(0.97);
+}
+
+/* Image viewer buttons sit on a dark backdrop in both themes: white glass */
+.lb button {
+  border: 1px solid rgb(255 255 255 / 0.22);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.05));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 10px 24px -12px rgb(0 0 0 / 0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+}
+.lb button:hover {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.1));
+  border-color: rgb(255 255 255 / 0.4);
+}

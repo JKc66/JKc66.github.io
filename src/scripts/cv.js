@@ -1,3 +1,7 @@
+import { initLangTransition } from "./transitions.js";
+
+initLangTransition();
+
 // PDF.js CV viewer with accessible link overlays and crisp HiDPI rendering.
 addEventListener("DOMContentLoaded", () => {
   // Each CV page names its PDF (English /cv.pdf, Arabic /cv-ar.pdf) and its own wording
@@ -10,6 +14,7 @@ addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(`a[href^="${pdf}"]`).forEach((anchor) => {
     anchor.href = fresh;
   });
+  initDownload();
 
   // Return in history when arriving from this site so the previous page keeps its scroll position
   const back = document.getElementById("back");
@@ -163,3 +168,96 @@ addEventListener("DOMContentLoaded", () => {
     resizeTimer = setTimeout(render, 250);
   });
 });
+
+// Download button: fetches the PDF and shows the progress inside the button, then a done state
+function initDownload() {
+  const a = document.querySelector(".bar a.btn.solid[download]");
+  if (!a || !window.fetch || !window.ReadableStream) return;
+  const ar = document.documentElement.lang === "ar";
+  const t = ar
+    ? { go: "تنزيل PDF", ing: "جارٍ التنزيل", done: "تم التنزيل" }
+    : { go: "Download PDF", ing: "Downloading", done: "Downloaded" };
+  const ic = a.querySelector("svg");
+  a.textContent = "";
+  a.innerHTML = `<span class="b-fill" aria-hidden="true"></span><span class="b-ic" aria-hidden="true"><svg class="ic i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><svg class="ic i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="b-tx">${t.go}</span><span class="b-short" aria-hidden="true">PDF</span><span class="b-pc" aria-hidden="true"></span><span class="vh" aria-live="polite"></span>`;
+  ic?.remove();
+  a.setAttribute("aria-label", t.go);
+  const tx = a.querySelector(".b-tx");
+  const pc = a.querySelector(".b-pc");
+  const live = a.querySelector("[aria-live]");
+  let busy = false;
+  const set = (p) => {
+    a.style.setProperty("--p", p.toFixed(3));
+    pc.textContent = `${Math.round(p * 100)}%`;
+  };
+  a.addEventListener("click", async (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    a.classList.remove("ok");
+    a.classList.add("ing");
+    a.setAttribute("aria-busy", "true");
+    tx.textContent = t.ing;
+    live.textContent = t.ing;
+    set(0);
+    let real = 0;
+    let shown = 0;
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = () => {
+      // Ease the shown value toward the real one, and take at least 0.9 s so the motion reads
+      const cap = Math.min(1, (performance.now() - t0) / 900);
+      shown += (Math.min(real, cap) - shown) * 0.18;
+      set(shown);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    try {
+      const res = await fetch(a.href);
+      if (!res.ok) throw new Error(res.status);
+      const total = +res.headers.get("content-length") || 0;
+      const reader = res.body.getReader();
+      const parts = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        parts.push(value);
+        got += value.length;
+        real = total ? got / total : Math.min(0.9, real + 0.05);
+      }
+      real = 1;
+      await new Promise((r) => {
+        const wait = () => (shown > 0.995 ? r() : requestAnimationFrame(wait));
+        wait();
+      });
+      cancelAnimationFrame(raf);
+      set(1);
+      const url = URL.createObjectURL(new Blob(parts, { type: "application/pdf" }));
+      const tmp = document.createElement("a");
+      tmp.href = url;
+      tmp.download = a.getAttribute("download");
+      document.body.append(tmp);
+      tmp.click();
+      tmp.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      a.classList.replace("ing", "ok");
+      tx.textContent = t.done;
+      live.textContent = t.done;
+      setTimeout(() => {
+        a.classList.remove("ok");
+        tx.textContent = t.go;
+        set(0);
+        busy = false;
+      }, 2600);
+    } catch {
+      cancelAnimationFrame(raf);
+      a.classList.remove("ing");
+      tx.textContent = t.go;
+      busy = false;
+      location.href = a.href;
+    }
+    a.removeAttribute("aria-busy");
+  });
+}

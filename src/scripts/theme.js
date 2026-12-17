@@ -1,3 +1,5 @@
+import { swapTheme } from "./transitions.js";
+
 // Theme toggle: dark for new visitors (set in head), remembers user's choice.
 export function initTheme() {
   const root = document.documentElement;
@@ -28,10 +30,12 @@ export function initTheme() {
   if (!btn) return;
 
   btn.addEventListener("click", () => {
-    root.dataset.theme = isDark() ? "light" : "dark";
-    try {
-      localStorage.setItem("theme", root.dataset.theme);
-    } catch {}
-    paint();
+    swapTheme(() => {
+      root.dataset.theme = isDark() ? "light" : "dark";
+      try {
+        localStorage.setItem("theme", root.dataset.theme);
+      } catch {}
+      paint();
+    }, btn);
   });
 }
