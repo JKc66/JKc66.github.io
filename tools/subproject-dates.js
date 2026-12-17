@@ -26,11 +26,15 @@ export async function fetchSubprojectDates(lastmod, ownPaths) {
   const out = {};
   for (const { path, repo } of subprojectRepos(lastmod, ownPaths)) {
     try {
-      const pages = await get(`${API}/repos/${OWNER}/${repo}/pages`);
+      // The Pages source (branch and folder) needs a token to read; without it, the default branch.
+      const pages = await get(`${API}/repos/${OWNER}/${repo}/pages`).catch(() => ({}));
       const branch = pages.source?.branch;
       const dir = (pages.source?.path ?? "/").replace(/^\/+/, "");
-      if (!branch) throw new Error("no Pages branch");
-      const query = new URLSearchParams({ sha: branch, per_page: "1", ...(dir ? { path: dir } : {}) });
+      const query = new URLSearchParams({
+        per_page: "1",
+        ...(branch ? { sha: branch } : {}),
+        ...(dir ? { path: dir } : {}),
+      });
       const [commit] = await get(`${API}/repos/${OWNER}/${repo}/commits?${query}`);
       const date = commit?.commit?.committer?.date?.slice(0, 10);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? "")) throw new Error("no commit date");
