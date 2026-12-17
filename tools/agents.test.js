@@ -20,6 +20,7 @@ describe("agent read catalog", () => {
       "/cv/",
       "/mcp/",
       "/privacy/",
+      "/work/",
       ...catalog.projects.map((p) => new URL(p.url).pathname),
     ]) {
       expect(existsSync(join(BUILD_DIR, page, "index.md"))).toBe(true);

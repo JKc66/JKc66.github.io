@@ -203,7 +203,7 @@ export function writeAgentFiles(buildDir, pages, { profile, today }) {
   // pages: [{ urlPath, info, markdown, text, facts }]
   const byPath = Object.fromEntries(pages.map((p) => [p.urlPath, p]));
   const home = byPath["/"];
-  const work = pages.filter((p) => p.urlPath.startsWith("/work/"));
+  const work = pages.filter((p) => /^\/work\/[^/]+\/$/.test(p.urlPath));
   const cv = byPath["/cv/"];
   const md = (p) => `${SITE}${mdUrlFor(p.urlPath)}`;
 
@@ -251,7 +251,7 @@ Jawad Khan (full name Jawad Khan Nawab Ali; Arabic جواد خان; handle JKc66
 
 - [Home](${md(home)}): ${home.info.description}
 - [Home in Arabic](${md(byPath["/ar/"])}): the same portfolio in Arabic.
-${cv ? `- [CV](${md(cv)}): ${cv.info.description}\n` : ""}
+${cv ? `- [CV](${md(cv)}): ${cv.info.description}\n` : ""}${byPath["/work/"] ? `- [All work](${md(byPath["/work/"])}): ${byPath["/work/"].info.description}\n` : ""}
 ## Case studies
 
 ${work.map((p) => `- [${shortTitle(p.info.title)}](${md(p)}): ${p.info.description}`).join("\n")}

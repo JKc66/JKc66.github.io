@@ -660,3 +660,27 @@
     font-size: 0.86rem;
   }
 }
+
+/* "All work" link beside the section heading, to /work/ */
+#work .head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.2rem;
+}
+#work .head .all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+#work .head .all:hover {
+  text-decoration: underline;
+}
+[dir="rtl"] #work .head .all .ic {
+  transform: scaleX(-1);
+}

@@ -614,3 +614,65 @@
 .cs .term .c .ic.lg {
   margin-inline: 0 0.55em;
 }
+
+/* /work/: grid of case study cards */
+.wgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1.2rem;
+  max-width: 1160px;
+  margin: 0 auto 3rem;
+  padding: 0 var(--pad);
+  list-style: none;
+}
+.wcard a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+.wcard a:hover,
+.wcard a:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+.wcard img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 40 / 21;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+.wcard .wtag {
+  margin: 1rem 1.2rem 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.wcard h2 {
+  margin: 0.3rem 1.2rem 0;
+  font-size: 1.35rem;
+}
+.wcard p {
+  margin: 0.5rem 1.2rem 0;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+}
+.wcard .wgo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: auto 1.2rem 1.1rem;
+  padding-top: 0.9rem;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
