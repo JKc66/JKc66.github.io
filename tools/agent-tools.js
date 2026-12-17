@@ -39,6 +39,57 @@ const projectSummary = ({ slug, title, summary, url, markdownUrl, lastUpdated })
   lastUpdated,
 });
 
+const str = { type: "string" };
+const projectItem = {
+  type: "object",
+  properties: { slug: str, title: str, summary: str, url: str, markdownUrl: str, lastUpdated: str },
+  required: ["slug", "title", "url"],
+};
+const OUTPUT = {
+  search_portfolio: {
+    type: "object",
+    properties: {
+      query: str,
+      count: { type: "integer" },
+      results: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: { title: str, url: str, markdownUrl: str, snippet: str },
+          required: ["title", "url"],
+        },
+      },
+    },
+    required: ["query", "count", "results"],
+  },
+  list_projects: {
+    type: "object",
+    properties: { count: { type: "integer" }, projects: { type: "array", items: projectItem } },
+    required: ["count", "projects"],
+  },
+  get_project: {
+    type: "object",
+    properties: { ...projectItem.properties, facts: { type: "object" }, markdown: str },
+    required: ["slug", "title", "url"],
+  },
+  get_profile: {
+    type: "object",
+    properties: {
+      name: str,
+      alternateNames: { type: "array", items: str },
+      headline: str,
+      summary: str,
+      location: str,
+      website: str,
+      worksFor: str,
+      education: { type: "array", items: str },
+      links: { type: "object" },
+      contact: { type: "object" },
+    },
+    required: ["name"],
+  },
+};
+
 export class ToolError extends Error {
   constructor(code, message, status = 400) {
     super(message);
@@ -51,13 +102,19 @@ export const TOOLS = [
   {
     name: "search_portfolio",
     title: "Search Jawad Khan's portfolio",
-    description: `Full-text search over every public page of jawadk.me (portfolio home, case studies, CV). Returns up to ${LIMITS.search} matches with a snippet and URL. Public data, same as the website.`,
+    description: `Full-text search over every public page of jawadk.me (portfolio home, case studies, CV). Use it when you need to find which page mentions a topic, tool or skill. Returns up to ${LIMITS.search} matches, each with title, URL, markdown URL and a snippet. Public data, same as the website.`,
     rest: { method: "GET", path: "/api/v1/search", query: ["q", "limit"] },
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", minLength: 2, description: "Words to search for, e.g. 'YOLO solar panels'." },
-        limit: { type: "integer", minimum: 1, maximum: LIMITS.search, default: 5 },
+        limit: {
+          type: "integer",
+          minimum: 1,
+          maximum: LIMITS.search,
+          default: 5,
+          description: `How many matches to return, 1 to ${LIMITS.search}.`,
+        },
       },
       required: ["query"],
       additionalProperties: false,
@@ -96,13 +153,19 @@ export const TOOLS = [
   {
     name: "list_projects",
     title: "List Jawad Khan's projects",
-    description: `List the project case studies on jawadk.me with a one-line summary each, optionally filtered by a word. Returns up to ${LIMITS.projects}. Public data, same as the website.`,
+    description: `List the project case studies on jawadk.me with a one-line summary each, optionally filtered by words. Use it first to see what he has built and to get slugs for get_project. Returns up to ${LIMITS.projects} projects with slug, title, summary and URLs. Public data, same as the website.`,
     rest: { method: "GET", path: "/api/v1/projects", query: ["query", "limit"] },
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Optional filter, e.g. 'computer vision'." },
-        limit: { type: "integer", minimum: 1, maximum: LIMITS.projects, default: LIMITS.projects },
+        limit: {
+          type: "integer",
+          minimum: 1,
+          maximum: LIMITS.projects,
+          default: LIMITS.projects,
+          description: `How many projects to return, 1 to ${LIMITS.projects}.`,
+        },
       },
       additionalProperties: false,
     },
@@ -123,7 +186,7 @@ export const TOOLS = [
     name: "get_project",
     title: "Get one project case study",
     description:
-      "Get one project case study by slug: summary, key facts (context, role, team, stack, result, links) and the full write-up as markdown. Public data, same as the website.",
+      "Get one project case study by slug: summary, key facts (context, role, team, stack, result, links) and the full write-up as markdown. Use it after list_projects when you need the details of one project. Public data, same as the website.",
     rest: { method: "GET", path: "/api/v1/projects/{slug}" },
     inputSchema: {
       type: "object",
@@ -149,7 +212,7 @@ export const TOOLS = [
     name: "get_profile",
     title: "Get Jawad Khan's profile",
     description:
-      "Get Jawad Khan's profile: who he is, headline, location, summary, public links (GitHub, LinkedIn, Kaggle, CV) and how to contact him. Public data, same as the website.",
+      "Get Jawad Khan's profile: who he is, headline, location, summary, public links (GitHub, LinkedIn, Kaggle, CV) and how to contact him. Use it first when asked who Jawad Khan is or how to reach him. Public data, same as the website.",
     rest: { method: "GET", path: "/api/v1/profile" },
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     run(catalog) {
@@ -158,14 +221,17 @@ export const TOOLS = [
   },
 ];
 
+for (const t of TOOLS) t.outputSchema = OUTPUT[t.name];
+
 export const toolByName = Object.fromEntries(TOOLS.map((t) => [t.name, t]));
 
 // MCP tools/list entries (no handlers, no REST metadata).
 export const mcpToolList = () =>
-  TOOLS.map(({ name, title, description, inputSchema }) => ({
+  TOOLS.map(({ name, title, description, inputSchema, outputSchema }) => ({
     name,
     title,
     description,
     inputSchema,
+    outputSchema,
     annotations: { title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   }));

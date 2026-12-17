@@ -68,9 +68,13 @@ function qOf(accept, type) {
   }
   return best;
 }
-// Markdown only when text/markdown is preferred over text/html (so */* and browsers get HTML).
+// AI agents fetching a page for a person. They get markdown unless they name text/html in Accept.
+const AGENT_UA = /\b(Claude-User|Perplexity-User|ChatGPT-User|OAI-SearchBot|Claude-SearchBot|PerplexityBot)\b/i;
+// Markdown when text/markdown is preferred over text/html (so */* and browsers get HTML), or for an AI
+// agent that accepts any format.
 const wantsMarkdown = (req) => {
   const accept = req.headers.get("accept") || "";
+  if (AGENT_UA.test(req.headers.get("user-agent") || "") && !/text\/html/i.test(accept)) return true;
   return /text\/markdown/i.test(accept) && qOf(accept, "text/markdown") > qOf(accept, "text/html");
 };
 
@@ -93,8 +97,9 @@ async function rateLimited(req, env) {
 
 async function markdownResponse(req, pagePath, { negotiated } = {}) {
   const dir = pagePath.endsWith("/") ? pagePath : `${pagePath}/`;
-  const res = MD_PAGES.test(dir) ? await fetch(`${ORIGIN}${dir}index.md`, { cf: { cacheTtl: 3600 } }) : null;
-  if (!res?.ok) return markdown404(req, pagePath);
+  if (!MD_PAGES.test(dir)) return htmlAsMarkdown(req, dir);
+  const res = await fetch(`${ORIGIN}${dir}index.md`, { cf: { cacheTtl: 3600 } });
+  if (!res.ok) return markdown404(req, pagePath);
   const body = await res.text();
   const headers = {
     "content-type": "text/markdown; charset=utf-8",
@@ -108,6 +113,62 @@ async function markdownResponse(req, pagePath, { negotiated } = {}) {
   if (res.headers.get("last-modified")) headers["last-modified"] = res.headers.get("last-modified");
   if (negotiated) headers.vary = "Accept";
   return new Response(req.method === "HEAD" ? null : body, { headers });
+}
+
+// Pages from other repos (/CircuitVision/, /IBex_intro/ ...) have no built markdown: make a plain one
+// from the HTML (title, description, headings, paragraphs, list items, code).
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const decode = (t) =>
+  t.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) =>
+    e[0] === "#" ? String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : +e.slice(1)) : (ENTITIES[e.toLowerCase()] ?? m),
+  );
+async function htmlAsMarkdown(req, dir) {
+  const res = await fetch(`${ORIGIN}${dir}`, { cf: { cacheTtl: 3600 } });
+  if (!res.ok || !(res.headers.get("content-type") || "").includes("text/html")) return markdown404(req, dir);
+  let title = "";
+  let description = "";
+  const blocks = [];
+  let cur = null;
+  let skip = 0;
+  const open = (e) => {
+    cur = { tag: e.tagName, text: "" };
+    blocks.push(cur);
+    e.onEndTag(() => (cur = null));
+  };
+  await new HTMLRewriter()
+    .on("title", { text: (t) => void (title += t.text) })
+    .on('meta[name="description"]', { element: (e) => void (description = e.getAttribute("content") || "") })
+    .on("script, style, noscript, svg, template", { element: (e) => (skip++, e.onEndTag(() => skip--)) })
+    .on("h1, h2, h3, h4, p, li, pre, blockquote, figcaption", { element: open })
+    .onDocument({ text: (t) => void (cur && !skip && (cur.text += t.text)) })
+    .transform(res)
+    .text();
+  const md = blocks
+    .map(({ tag, text }) => {
+      const t = tag === "pre" ? decode(text).trim() : decode(text).replace(/\s+/g, " ").trim();
+      if (!t) return "";
+      if (/^h[1-4]$/.test(tag)) return `${"#".repeat(Math.max(2, +tag[1]))} ${t}`;
+      if (tag === "li") return `- ${t}`;
+      if (tag === "pre") return `\`\`\`\n${t}\n\`\`\``;
+      if (tag === "blockquote") return `> ${t}`;
+      return t;
+    })
+    .filter(Boolean)
+    .filter((b, i, all) => all.indexOf(b) === i)
+    .join("\n\n");
+  const body = `# ${decode(title).trim() || dir}\n\n${description ? `> ${decode(description).trim()}\n\n` : ""}Canonical: ${ORIGIN}${dir}\n\n${md}\n`;
+  return new Response(req.method === "HEAD" ? null : body, {
+    headers: {
+      "content-type": "text/markdown; charset=utf-8",
+      "x-markdown-tokens": String(Math.ceil(body.length / 4)),
+      "x-robots-tag": "noindex, follow",
+      "content-location": `${ORIGIN}${dir}`,
+      link: [`<${ORIGIN}${dir}>; rel="canonical"`, ...DESCRIBED_BY].join(", "),
+      "cache-control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      vary: "Accept",
+      ...CORS,
+    },
+  });
 }
 
 function markdown404(req, path) {
@@ -254,7 +315,7 @@ export default {
         for (const [k, v] of Object.entries(CORS)) out.headers.set(k, v);
         return out;
       }
-      return markdown404(req, path);
+      return htmlAsMarkdown(req, page);
     }
 
     if (isPage(path) && wantsMarkdown(req)) return markdownResponse(req, path, { negotiated: true });

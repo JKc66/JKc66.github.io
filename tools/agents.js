@@ -371,7 +371,8 @@ Call it when ${
     {
       name: "jawad-khan-portfolio",
       text: portfolioSkill,
-      description: "How to look up Jawad Khan's work and contact details.",
+      description:
+        "How to look up Jawad Khan's work and contact details. Use when someone asks who Jawad Khan is, what he has built, or how to reach or hire him.",
     },
     ...TOOLS.map((t) => ({ name: t.name.replace(/_/g, "-"), text: toolSkill(t), description: t.description })),
   ];
@@ -391,6 +392,9 @@ Call it when ${
   const serverCard = {
     $schema: "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
     version: "1.0",
+    name: SERVER.name,
+    title: SERVER.title,
+    icons: [{ src: `${SITE}/apple-touch-icon.png`, mimeType: "image/png", sizes: ["180x180"] }],
     protocolVersion: "2025-06-18",
     serverInfo: { name: SERVER.name, title: SERVER.title, version: SERVER.version },
     description:
@@ -407,6 +411,8 @@ Call it when ${
     title: SERVER.title,
     version: SERVER.version,
     description: serverCard.description,
+    icon: `${SITE}/apple-touch-icon.png`,
+    icons: serverCard.icons,
     endpoint,
     transport: "streamable-http",
     authentication: "none",
@@ -542,11 +548,13 @@ Call it when ${
     linkset: [
       {
         anchor: `${SITE}/api/v1/`,
+        item: TOOLS.map((t) => ({ href: `${SITE}${t.rest.path}`, title: t.title })),
         "service-desc": [{ href: `${SITE}/openapi.json`, type: "application/openapi+json" }],
         "service-doc": [{ href: `${SITE}${SERVER.docsPath}`, type: "text/html" }],
       },
       {
         anchor: endpoint,
+        item: [{ href: endpoint, title: "MCP endpoint (Streamable HTTP, JSON-RPC)" }],
         "service-desc": [{ href: `${SITE}/.well-known/mcp/server-card.json`, type: "application/json" }],
         "service-doc": [{ href: `${SITE}${SERVER.docsPath}`, type: "text/html" }],
       },
@@ -615,6 +623,31 @@ Send requests without an Authorization header. The only limit is 60 requests per
   };
 
   write(buildDir, "llms.txt", llms);
+  write(
+    buildDir,
+    "mcp/llms.txt",
+    `# Jawad Khan portfolio API and MCP server
+
+> Public, read-only tools for Jawad Khan's portfolio. No key; 60 requests per minute per IP.
+
+Docs page: ${SITE}${SERVER.docsPath} (markdown: ${SITE}/mcp.md). Site-wide index: ${SITE}/llms.txt.
+
+## Endpoints
+
+- MCP (Streamable HTTP, JSON-RPC): ${endpoint}
+- REST base: ${SITE}/api/v1/ (OpenAPI: ${SITE}/openapi.json)
+- CLI: \`npx jawadk\` (npm package jawadk)
+- Data snapshot: ${SITE}${SERVER.catalogPath}
+
+## Tools
+
+${TOOLS.map((t) => `- \`${t.name}\` (${t.rest.method} ${SITE}${t.rest.path}): ${t.description}`).join("\n")}
+
+## Versioning
+
+The REST API is versioned in the path (/api/v1/). Breaking changes go to a new version; an old version keeps working for at least 6 months after the new one ships, and its responses then carry Deprecation and Sunset headers.
+`,
+  );
   write(buildDir, "llms-full.txt", full);
   write(buildDir, "ai.txt", aiTxt);
   write(buildDir, "auth.md", authMd);
