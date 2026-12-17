@@ -100,7 +100,7 @@ export const mdUrlFor = (urlPath) => (urlPath === "/" ? "/index.md" : `${urlPath
 // The static file the build writes for each page; the edge Worker maps the .md suffix onto it.
 export const mdPathFor = (urlPath) => `${urlPath.endsWith("/") ? urlPath : `${urlPath}/`}index.md`;
 
-const shortTitle = (title) => title.replace(/ case study, Jawad Khan$/, "");
+const shortTitle = (title) => title.replace(/(?: case study)?, Jawad Khan$/, "");
 
 export function injectHead(html, urlPath, { article, home } = {}) {
   const info = pageInfo(html);

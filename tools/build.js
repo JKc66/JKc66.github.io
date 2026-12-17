@@ -208,7 +208,7 @@ export async function buildSite() {
   const workLinks = agentPages
     .filter((p) => p.urlPath.startsWith("/work/"))
     .map((p) => ({
-      title: pageInfo(p.html).title.replace(/ case study, Jawad Khan$/, ""),
+      title: pageInfo(p.html).title.replace(/(?: case study)?, Jawad Khan$/, ""),
       url: `https://jawadk.me${p.urlPath}`,
     }));
   for (const page of agentPages) {
