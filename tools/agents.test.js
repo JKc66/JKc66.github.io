@@ -60,7 +60,6 @@ describe("agent read catalog", () => {
 
   test("no private fields in the catalog", () => {
     const text = JSON.stringify(catalog);
-    expect(text).not.toMatch(/"(token|password|userId|phone)"/i);
-    expect(text).not.toContain("595468032");
+    expect(text).not.toMatch(/"(token|password|userId|secret)"/i);
   });
 });

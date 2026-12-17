@@ -175,6 +175,7 @@ export function profileFrom(html) {
     .map(([, j]) => JSON.parse(j))
     .find((d) => d["@type"] === "Person");
   const email = html.match(/mailto:([^"?]+)/)?.[1];
+  const whatsapp = html.match(/https:\/\/wa\.me\/(\d+)/)?.[0];
   return {
     name: person.name,
     alternateNames: person.alternateName ?? [],
@@ -185,7 +186,7 @@ export function profileFrom(html) {
     education: (person.alumniOf ?? []).map((o) => o.name),
     website: `${SITE}/`,
     links: { profiles: person.sameAs ?? [], cv: `${SITE}/cv.pdf` },
-    contact: { email, page: `${SITE}/#contact` },
+    contact: { email, whatsapp, page: `${SITE}/#contact` },
   };
 }
 

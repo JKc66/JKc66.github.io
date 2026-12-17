@@ -20,7 +20,11 @@ const inlineHtml = (s) =>
 export function renderCv(yamlText) {
   const { cv } = Bun.YAML.parse(yamlText);
   const s = cv.sections;
-  const md = [`**${cv.name}** · ${cv.headline} · ${cv.location}`, "", `Email: ${cv.email} · Website: ${cv.website}`];
+  const md = [
+    `**${cv.name}** · ${cv.headline} · ${cv.location}`,
+    "",
+    `Email: ${cv.email} · Phone/WhatsApp: ${cv.phone} · Website: ${cv.website}`,
+  ];
   const html = [
     `<p><strong>${esc(cv.name)}</strong>, ${esc(cv.headline)}, ${esc(cv.location)}. Email ${esc(cv.email)}.</p>`,
   ];
