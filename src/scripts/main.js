@@ -9,6 +9,7 @@ import { initNav } from "./nav.js";
 import { initReveal } from "./reveal.js";
 import { initTheme } from "./theme.js";
 import { initThumbs } from "./thumbs.js";
+import { initWebMcp } from "./webmcp.js";
 
 initTheme();
 initNav();
@@ -19,3 +20,4 @@ initBuilds();
 initThumbs();
 initGithub();
 initFooter();
+initWebMcp();

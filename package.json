@@ -11,6 +11,7 @@
     "check:write": "biome check --write"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11"
+    "@biomejs/biome": "2.6.11",
+    "turndown": "^7.2.5"
   }
 }

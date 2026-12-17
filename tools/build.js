@@ -3,6 +3,7 @@
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
+import { injectHead, mdPathFor, pageInfo, toMarkdown, writeAgentFiles } from "./agents.js";
 import { applyGithubStats, loadSnapshot, summarize } from "./github-stats.js";
 import { applyStoreStats, fetchStoreStats } from "./store-stats.js";
 
@@ -93,6 +94,8 @@ export async function buildSite() {
     .filter((file) => file.endsWith(".html"))
     .sort();
 
+  const agentPages = [];
+
   for (const srcPath of pageFiles) {
     const relPath = relative(PAGES_DIR, srcPath);
     const outPath = join(BUILD_DIR, relPath);
@@ -160,9 +163,22 @@ export async function buildSite() {
     html = applyStoreStats(html, storeStats);
     html = applyGithubStats(html, github, isAr ? "ar" : "en");
 
+    // Public pages get a markdown twin (index.md) that agents can read.
+    if (!isCv && !is404) {
+      const urlPath = `/${relPath.replace(/index\.html$/, "")}`;
+      const markdown = toMarkdown(html);
+      html = injectHead(html, urlPath, { article: urlPath.startsWith("/work/") });
+      const mdOut = join(BUILD_DIR, mdPathFor(urlPath));
+      mkdirSync(dirname(mdOut), { recursive: true });
+      writeFileSync(mdOut, markdown);
+      agentPages.push({ urlPath, info: pageInfo(html), markdown });
+    }
+
     mkdirSync(dirname(outPath), { recursive: true });
     writeFileSync(outPath, html);
   }
+
+  writeAgentFiles(BUILD_DIR, agentPages);
 
   if (existsSync(STATIC_DIR)) {
     cpSync(STATIC_DIR, BUILD_DIR, { recursive: true });

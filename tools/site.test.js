@@ -115,6 +115,26 @@ describe("site integrity", () => {
       expect(existsSync(join(BUILD_DIR, required))).toBe(true);
     }
 
+    // Agent-readable output: llms.txt, discovery files and a markdown twin per public page.
+    for (const required of [
+      "llms.txt",
+      "llms-full.txt",
+      "index.md",
+      "ar/index.md",
+      ".well-known/agent-skills/index.json",
+      ".well-known/ai-catalog.json",
+    ]) {
+      expect(existsSync(join(BUILD_DIR, required))).toBe(true);
+    }
+    const llms = readFileSync(join(BUILD_DIR, "llms.txt"), "utf8");
+    expect(llms.startsWith("# Jawad Khan")).toBe(true);
+    for (const [, url] of llms.matchAll(/\]\((https:\/\/jawadk\.me\/[^)]*\.md)\)/g)) {
+      expect(existsSync(join(BUILD_DIR, url.replace("https://jawadk.me/", "")))).toBe(true);
+    }
+    const home = readFileSync(join(BUILD_DIR, "index.html"), "utf8");
+    expect(home).toContain('<link rel="alternate" type="text/markdown" href="/index.md">');
+    expect(readFileSync(join(BUILD_DIR, "work/misbar/index.html"), "utf8")).toContain('"@type":"Article"');
+
     expect(existsSync(join(BUILD_DIR, "assets/src"))).toBe(false);
     expect(walk(PAGES_DIR).length).toBe(result.pages.length);
   });
