@@ -460,7 +460,12 @@ Call it when ${
     info: {
       title: "Jawad Khan portfolio API",
       version: SERVER.version,
-      description: `Read-only, public JSON for jawadk.me. No key needed; 60 requests per minute per IP. The same tools are on the MCP server at ${endpoint}.`,
+      description: `Read-only, public JSON for jawadk.me. No key needed; 60 requests per minute per IP. The same tools are on the MCP server at ${endpoint}. Versioning: the version is in the path (/api/v1/); breaking changes go to a new version, and an old version keeps working for at least 6 months after its successor ships, with Deprecation and Sunset headers on its responses.`,
+      "x-api-lifecycle": {
+        versioning: "path",
+        deprecationPolicy: `${SITE}${SERVER.docsPath}#versioning`,
+        minimumSunsetNoticeDays: 180,
+      },
       contact: { name: "Jawad Khan", url: `${SITE}/`, email: profile.contact.email },
     },
     servers: [{ url: SITE }],
