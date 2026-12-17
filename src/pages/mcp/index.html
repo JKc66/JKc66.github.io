@@ -80,11 +80,26 @@
           <a class="crumb" href="/"
             ><svg class="ic" aria-hidden="true"><use href="#i-back" /></svg>Home</a
           >
-          <h1>MCP server, API and CLI</h1>
-          <p class="dek">
-            AI agents and people can read this portfolio through a public MCP server, plain JSON or a command-line tool
-            (<code>npx jawadk</code>). All three are read-only, use the same facts as these pages, and need no key.
-          </p>
+          <p class="label eyebrow">MCP server · REST API · CLI</p>
+          <h1 class="pitch">Even your AI assistant can interview my portfolio.</h1>
+          <p class="dek">Explore my experience, projects and technical skills through MCP, REST API or CLI.</p>
+          <div class="try">
+            <div class="cmd">
+              <code><span aria-hidden="true">$ </span>npx jawadk</code>
+              <button class="copy" type="button" data-copy="npx jawadk" aria-label="Copy npx jawadk" title="Copy">
+                <svg class="ic i-copy" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="2" />
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+                </svg>
+                <svg class="ic i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                <span class="sr" aria-live="polite"></span>
+              </button>
+            </div>
+            <a class="go" href="#tools"
+              >Explore the developer interface<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M6 13l6 6 6-6" /></svg
+            ></a>
+          </div>
           <dl class="facts">
             <div>
               <dt>MCP endpoint</dt>
@@ -116,7 +131,7 @@
       </section>
       <section class="band">
         <article class="cs">
-          <h2>Tools</h2>
+          <h2 id="tools">Tools</h2>
           <ul>
             <li>
               <strong>search_portfolio</strong>: full-text search over every page, up to 10 results with snippets.

@@ -703,3 +703,234 @@
   color: var(--accent);
   font-size: 0.9rem;
 }
+
+/* Recruiter-facing hero on the MCP page: eyebrow, short headline, the npx command with a copy button */
+.cs .eyebrow {
+  margin-top: 0.6rem;
+  font: 500 0.75rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cs h1.pitch {
+  font-size: clamp(2.3rem, 9vw, 4.2rem);
+  line-height: 1.02;
+}
+.try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+  margin-top: 1.6rem;
+}
+.try .cmd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.3rem 0.35rem 0.3rem 1rem;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--canvas);
+}
+.cs .try code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.05rem;
+}
+.cs .try code span {
+  opacity: 0.55;
+}
+.try .copy {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--canvas) 12%, transparent);
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+.try .copy:hover {
+  background: color-mix(in srgb, var(--canvas) 22%, transparent);
+}
+.try .copy:active {
+  transform: scale(0.88);
+}
+.try .copy .ic {
+  grid-area: 1 / 1;
+  width: 1.05rem;
+  height: 1.05rem;
+  stroke-width: 2;
+  transition:
+    opacity 0.2s,
+    transform 0.25s;
+}
+.try .copy .i-ok {
+  opacity: 0;
+  transform: scale(0.4) rotate(-20deg);
+  stroke-width: 2.6;
+}
+.try .copy.done {
+  background: #22c55e;
+  color: #fff;
+  animation: copy-pop 0.35s ease-out;
+}
+.try .copy.done .i-copy {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.try .copy.done .i-ok {
+  opacity: 1;
+  transform: none;
+}
+.try .copy .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@keyframes copy-pop {
+  40% {
+    transform: scale(1.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .try .copy,
+  .try .copy .ic {
+    transition: none;
+    animation: none;
+  }
+}
+.try .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 2px solid var(--bolt);
+}
+.try .go .ic {
+  stroke-width: 2;
+}
+
+/* Quote preparation time on the Alshhbaa page: two 30-minute clock rings and four numbers */
+.qt {
+  --go: #15803d;
+  --go-soft: rgba(21, 128, 61, 0.18);
+  --was: #94a3b8;
+  margin: 1.5rem 0 0;
+  padding: 1.3rem 1.3rem 1.4rem;
+  border-radius: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow);
+}
+:root[data-theme="dark"] .qt {
+  --go: #22c55e;
+  --go-soft: rgba(34, 197, 94, 0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .qt {
+    --go: #22c55e;
+    --go-soft: rgba(34, 197, 94, 0.22);
+  }
+}
+.cs .qt .qh {
+  margin: 0;
+  font: 500 0.72rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.qt .clocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.1rem;
+  text-align: center;
+}
+.qt .clocks div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+.qt .clocks svg {
+  width: min(9.5rem, 100%);
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+.qt .clocks circle,
+.qt .clocks path {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+.qt .clocks .bg {
+  stroke: var(--line);
+}
+.qt .clocks .was {
+  stroke: var(--was);
+}
+.qt .clocks .soft {
+  stroke: var(--go-soft);
+}
+.qt .clocks .now {
+  stroke: var(--go);
+}
+.qt .clocks b {
+  font: 600 1.5rem var(--sans);
+  color: var(--ink);
+}
+.qt .clocks b.g {
+  color: var(--go);
+}
+.qt .clocks span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.qt dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1rem;
+  margin: 1.4rem 0 0;
+}
+.qt dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.15rem;
+}
+.qt dd {
+  margin: 0;
+  font: 600 clamp(1.6rem, 7vw, 2.1rem) / 1.05 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.qt dd.g {
+  color: var(--go);
+}
+.qt dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.cs .qt .cap {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+@media (min-width: 720px) {
+  .qt dl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

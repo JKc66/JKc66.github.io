@@ -2,6 +2,7 @@
 
 import { initBoard } from "./board.js";
 import { initBuilds } from "./builds.js";
+import { initCopy } from "./copy.js";
 import { initFooter } from "./footer.js";
 import { initGithub } from "./github.js";
 import { initInstagram } from "./instagram.js";
@@ -21,3 +22,4 @@ initThumbs();
 initGithub();
 initFooter();
 initWebMcp();
+initCopy();
