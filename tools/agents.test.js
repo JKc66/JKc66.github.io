@@ -14,7 +14,14 @@ beforeAll(async () => {
 
 describe("agent read catalog", () => {
   test("every public page has a markdown version, in both URL forms", () => {
-    for (const page of ["/", "/ar/", "/cv/", "/mcp/", ...catalog.projects.map((p) => new URL(p.url).pathname)]) {
+    for (const page of [
+      "/",
+      "/ar/",
+      "/cv/",
+      "/mcp/",
+      "/privacy/",
+      ...catalog.projects.map((p) => new URL(p.url).pathname),
+    ]) {
       expect(existsSync(join(BUILD_DIR, page, "index.md"))).toBe(true);
       if (page !== "/") expect(existsSync(join(BUILD_DIR, `${page.slice(0, -1)}.md`))).toBe(true);
     }

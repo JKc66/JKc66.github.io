@@ -276,6 +276,7 @@ ${work.map((p) => `- [${shortTitle(p.info.title)}](${md(p)}): ${p.info.descripti
 ## Optional
 
 - [CV as PDF](${SITE}/cv.pdf)
+- [Privacy](${SITE}/privacy.md): what the site collects (self-hosted analytics, one first-party cookie)
 `;
 
   const full = [
