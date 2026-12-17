@@ -26,7 +26,7 @@ export function renderCv(yamlText) {
     `Email: ${cv.email} · Phone/WhatsApp: ${cv.phone} · Website: ${cv.website}`,
   ];
   const html = [
-    `<p><strong>${esc(cv.name)}</strong>, ${esc(cv.headline)}, ${esc(cv.location)}. Email ${esc(cv.email)}.</p>`,
+    `<p><strong>${esc(cv.name)}</strong>, ${esc(cv.headline)}, ${esc(cv.location)}. Email ${esc(cv.email)}, phone and WhatsApp ${esc(cv.phone)}.</p>`,
   ];
 
   const section = (title, items, line) => {
