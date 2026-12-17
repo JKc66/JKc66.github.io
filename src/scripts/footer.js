@@ -11,13 +11,15 @@ export function initFooter() {
   if (!foot) return;
 
   const sig = foot.querySelector(".sig");
-  // SMIL inside the mask repaints reliably in every browser
-  const duration = 3.4;
+  // SMIL inside the mask repaints reliably in every browser.
+  // Timed like a pen: one steady speed (each stroke's time matches its length), short lifts between
+  // strokes, and a quick flick on the last one, about 1.3s in all.
+  const duration = 1.6;
   const steps = [
-    ["s1", 0.3, 1.45, ".45 0 .35 1"],
-    ["s2", 1.6, 2.1, ".42 0 .58 1"],
-    ["s3", 2.2, 2.65, ".42 0 .58 1"],
-    ["s4", 2.75, 3.3, "0 0 .58 1"],
+    ["s1", 0.12, 0.7, ".3 0 .6 1"],
+    ["s2", 0.78, 1.07, ".25 0 .55 1"],
+    ["s3", 1.13, 1.33, ".25 0 .55 1"],
+    ["s4", 1.37, 1.52, ".35 0 .9 .7"],
   ];
   const anims = [];
 

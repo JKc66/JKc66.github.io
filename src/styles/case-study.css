@@ -601,3 +601,16 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Brand logos inline with text (MCP clients). Filled, unlike the stroked UI icons. */
+.ic.lg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  stroke: none;
+  vertical-align: -0.14em;
+  margin-inline: 0.1em 0.3em;
+}
+.cs .term .c .ic.lg {
+  margin-inline: 0 0.55em;
+}
