@@ -22,7 +22,7 @@
   padding: 0;
   list-style: none;
 }
-.dv {
+.dv-grid > .dv {
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -201,4 +201,50 @@
 .dv-sw .ic {
   width: 1.15rem;
   height: 1.15rem;
+}
+
+/* Home page cards: the same laptop and phone view inside the card's picture, with the switch in its corner */
+.dv {
+  position: relative;
+}
+.shot .dvh .dv-stage {
+  border: 0;
+  border-radius: 14px;
+}
+.thumb.dvh {
+  display: block;
+  padding: 0;
+  background: none;
+}
+.thumb.dvh .dv-stage {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+}
+.thumb.dvh img {
+  height: 100%;
+}
+.card:hover .thumb.dvh img {
+  transform: none;
+}
+.dv-sw.over {
+  position: absolute;
+  z-index: 3;
+  top: 0.6rem;
+  inset-inline-end: 0.6rem;
+  border-color: var(--line);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+/* In a card picture the frames are sized by its height too, so they fit wide, short pictures */
+.thumb.dvh {
+  container-type: size;
+}
+.thumb.dvh .dv-lap {
+  width: min(82%, 125cqh);
+  left: calc((100% - min(82%, 125cqh)) / 2);
+}
+.thumb.dvh .dv-ph {
+  width: min(26%, 40cqh);
 }

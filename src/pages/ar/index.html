@@ -256,6 +256,14 @@
           <path d="M3 3h8l10 10-8 8L3 11z" />
           <path d="M7.5 7.5v.01" />
         </symbol>
+        <symbol id="i-laptop" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="16" height="11" rx="1.5" />
+          <path d="M2 19h20" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+          <rect x="7" y="2.5" width="10" height="19" rx="2.2" />
+          <path d="M11 18.5h2" />
+        </symbol>
       </defs>
     </svg>
     <div class="grain" aria-hidden="true"></div>
@@ -450,69 +458,48 @@
 
           <article class="feature reveal">
             <figure class="shot">
-              <a class="pic" href="https://shop.alshhbaa.com"
-                ><img
-                  src="/assets/img/alshhbaa-shop-1200.11679297.webp"
-                  srcset="
-                    /assets/img/alshhbaa-shop-800.0b7b02b1.webp   800w,
-                    /assets/img/alshhbaa-shop-1200.11679297.webp 1200w
-                  "
-                  sizes="(min-width: 960px) 580px, 92vw"
-                  width="1200"
-                  height="750"
-                  alt="متجر نحاسيات الشهباء ليلًا بمظهره الداكن والثريات مضاءة"
-                  loading="lazy"
-                  decoding="async"
-                ></a
-              >
-              <div class="trio">
-                <a href="/assets/img/alshhbaa-site-1200.a1498576.webp"
-                  ><img
-                    src="/assets/img/alshhbaa-site-1200.a1498576.webp"
-                    srcset="
-                      /assets/img/alshhbaa-site-800.0141f8d7.webp   800w,
-                      /assets/img/alshhbaa-site-1200.a1498576.webp 1200w
-                    "
-                    sizes="(min-width: 960px) 340px, 55vw"
-                    width="1200"
-                    height="750"
-                    alt="الصفحة الرئيسية لموقع شركة نحاسيات الشهباء"
-                    loading="lazy"
-                    decoding="async"
-                  ></a
-                >
-                <a href="/assets/img/alshhbaa-site-m-420.0c56d16d.webp"
-                  ><img
-                    src="/assets/img/alshhbaa-site-m-420.0c56d16d.webp"
-                    srcset="
-                      /assets/img/alshhbaa-site-m-320.da626ea9.webp 320w,
-                      /assets/img/alshhbaa-site-m-420.0c56d16d.webp 420w
-                    "
-                    sizes="(min-width: 960px) 105px, 18vw"
-                    width="420"
-                    height="909"
-                    alt="موقع نحاسيات الشهباء على الجوال"
-                    loading="lazy"
-                    decoding="async"
-                  ></a
-                >
-                <a href="/assets/img/alshhbaa-shop-m-420.361f8f55.webp"
-                  ><img
-                    src="/assets/img/alshhbaa-shop-m-420.361f8f55.webp"
-                    srcset="
-                      /assets/img/alshhbaa-shop-m-320.8f88af85.webp 320w,
-                      /assets/img/alshhbaa-shop-m-420.361f8f55.webp 420w
-                    "
-                    sizes="(min-width: 960px) 105px, 18vw"
-                    width="420"
-                    height="909"
-                    alt="متجر نحاسيات الشهباء على الجوال بالمظهر الداكن والأضواء مضاءة"
-                    loading="lazy"
-                    decoding="async"
-                  ></a
-                >
+              <div class="dv m-desk dvh" data-dv>
+                <div class="dv-stage">
+                  <div class="dv-lap">
+                    <div class="dv-scr">
+                      <img
+                        src="/assets/img/alshhbaa-shop-1200.11679297.webp"
+                        srcset="
+                          /assets/img/alshhbaa-shop-800.0b7b02b1.webp   800w,
+                          /assets/img/alshhbaa-shop-1200.11679297.webp 1200w
+                        "
+                        sizes="(min-width: 960px) 580px, 92vw"
+                        alt="متجر نحاسيات الشهباء ليلًا بمظهره الداكن والثريات مضاءة"
+                        loading="lazy"
+                        decoding="async"
+                      >
+                    </div>
+                    <i class="dv-base"></i>
+                  </div>
+                  <div class="dv-ph">
+                    <img
+                      src="/assets/img/alshhbaa-shop-m-420.361f8f55.webp"
+                      alt="متجر نحاسيات الشهباء على الجوال بالمظهر الداكن والأضواء مضاءة"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </div>
+                </div>
+                <div class="dv-sw over">
+                  <button type="button" aria-pressed="true" data-m="desk" aria-label="عرض الحاسوب" title="عرض الحاسوب">
+                    <svg class="ic" aria-hidden="true"><use href="#i-laptop" /></svg>
+                  </button><button
+                    type="button"
+                    aria-pressed="false"
+                    data-m="phone"
+                    aria-label="عرض الجوال"
+                    title="عرض الجوال"
+                  >
+                    <svg class="ic" aria-hidden="true"><use href="#i-phone" /></svg>
+                  </button>
+                </div>
               </div>
-              <figcaption>المتجر الإلكتروني بمظهره الليلي، وموقع الشركة، وكلاهما على الجوال</figcaption>
+              <figcaption>المتجر الإلكتروني بمظهره الليلي، على الحاسوب والجوال</figcaption>
             </figure>
             <div class="body">
               <p class="tag">
@@ -562,33 +549,46 @@
 
           <div class="grid">
             <article class="card wide reveal">
-              <div class="thumb duo" data-swap>
-                <img
-                  src="/assets/img/whatsrecall-1200.df7b8108.webp"
-                  srcset="
-                    /assets/img/whatsrecall-900.07182af6.webp   900w,
-                    /assets/img/whatsrecall-1200.df7b8108.webp 1200w
-                  "
-                  sizes="(min-width: 960px) 560px, 50vw"
-                  width="1200"
-                  height="571"
-                  alt="لوحة WhatsRecall على الحاسوب تعرض محادثة احتفظت برسالة محذوفة"
-                  loading="lazy"
-                  decoding="async"
-                ><img
-                  class="phone"
-                  src="/assets/img/whatsrecall-mobile-458.bdf9bb92.webp"
-                  srcset="
-                    /assets/img/whatsrecall-mobile-360.59383603.webp 360w,
-                    /assets/img/whatsrecall-mobile-458.bdf9bb92.webp 458w
-                  "
-                  sizes="(min-width: 720px) 180px, 44vw"
-                  width="458"
-                  height="802"
-                  alt="WhatsRecall على الجوال يعرض محادثة جماعية مع سجل رسالة معدّلة"
-                  loading="lazy"
-                  decoding="async"
-                >
+              <div class="thumb dv m-desk fit dvh" data-dv>
+                <div class="dv-stage">
+                  <div class="dv-lap">
+                    <div class="dv-scr">
+                      <img
+                        src="/assets/img/whatsrecall-1200.df7b8108.webp"
+                        srcset="
+                          /assets/img/whatsrecall-900.07182af6.webp   900w,
+                          /assets/img/whatsrecall-1200.df7b8108.webp 1200w
+                        "
+                        sizes="(min-width: 960px) 560px, 92vw"
+                        alt="لوحة WhatsRecall على الحاسوب تعرض محادثة احتفظت برسالة محذوفة"
+                        loading="lazy"
+                        decoding="async"
+                      >
+                    </div>
+                    <i class="dv-base"></i>
+                  </div>
+                  <div class="dv-ph">
+                    <img
+                      src="/assets/img/whatsrecall-mobile-458.bdf9bb92.webp"
+                      alt="WhatsRecall على الجوال يعرض محادثة جماعية مع سجل رسالة معدّلة"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </div>
+                </div>
+                <div class="dv-sw over">
+                  <button type="button" aria-pressed="true" data-m="desk" aria-label="عرض الحاسوب" title="عرض الحاسوب">
+                    <svg class="ic" aria-hidden="true"><use href="#i-laptop" /></svg>
+                  </button><button
+                    type="button"
+                    aria-pressed="false"
+                    data-m="phone"
+                    aria-label="عرض الجوال"
+                    title="عرض الجوال"
+                  >
+                    <svg class="ic" aria-hidden="true"><use href="#i-phone" /></svg>
+                  </button>
+                </div>
               </div>
               <div class="in">
                 <p class="tag">تطوير متكامل · Bun، Hono، SolidJS</p>

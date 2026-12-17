@@ -244,19 +244,6 @@
   height: auto;
   display: block;
 }
-.map-v {
-  display: none;
-  max-width: 340px;
-  margin-inline: auto;
-}
-@media (max-width: 599px) {
-  .map:not(.map-v) {
-    display: none;
-  }
-  .map.map-v {
-    display: block;
-  }
-}
 .map .bx {
   fill: var(--paper);
   stroke: var(--line-2);
