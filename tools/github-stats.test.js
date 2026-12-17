@@ -116,10 +116,21 @@ test("draws the calendar and the terminal from the same numbers", () => {
   expect(cal).toContain("I pushed code on <b>4 of 365 days</b> (1%)");
   expect(cal).toContain('title="10 Jun: 100"');
   expect(renderCalendar(view, "all", "en").match(/class="cal-yr"/g)).toHaveLength(2);
-  expect(renderCalendar(view, "2025", "ar")).toContain("دفعت كودًا في");
+  expect(renderCalendar(view, "2025", "ar")).toContain("رفعتُ شيفرة في");
 
   const lines = terminalLines(view, "2025");
   expect(lines[0]).toContain("--year 2025");
   expect(lines.some((l) => l.includes("Jun") && l.includes("← best"))).toBe(true);
   expect(lines.at(-1)).toContain('class="cur"');
+});
+
+test("counts Arabic nouns with the right plural form", async () => {
+  const { arCount, AR_COUNT } = await import("../src/scripts/github-view.js");
+  expect(arCount(1, AR_COUNT.day)).toBe("يوم واحد");
+  expect(arCount(2, AR_COUNT.day)).toBe("يومين");
+  expect(arCount(5, AR_COUNT.day)).toBe("5 أيام");
+  expect(arCount(28, AR_COUNT.day)).toBe("28 يومًا");
+  expect(arCount(100, AR_COUNT.day)).toBe("100 يوم");
+  expect(arCount(1608, AR_COUNT.day)).toBe("1,608 أيام");
+  expect(arCount("1,215", AR_COUNT.day)).toBe("1,215 يومًا");
 });

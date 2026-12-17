@@ -1,7 +1,7 @@
 // "My year in code", calendar view: a GitHub-style day grid plus a strip of six facts.
 // Pure function over the summary from tools/github-stats.js; github.js puts it on the page.
 
-import { esc, fmt, niceDate, textFor } from "./github-view.js";
+import { AR_COUNT, arCount, esc, fmt, niceDate, textFor } from "./github-view.js";
 
 const TEXT = {
   en: {
@@ -21,19 +21,19 @@ const TEXT = {
     none: "None",
   },
   ar: {
-    days: (n, of, p) => `دفعت كودًا في <b>${fmt(n)} من ${fmt(of)} يومًا</b> (${p}%)`,
+    days: (n, of, p) => `رفعتُ شيفرة في <b>${arCount(n, AR_COUNT.day)} من ${fmt(of)}</b> (${p}%)`,
     pace: (x, y) => `، أي <b>${x}×</b> وتيرتي الأسبوعية في ${y}`,
-    allDays: (n, since) => `نشِط في <b>${fmt(n)} يومًا</b> منذ ${since}.`,
-    allBig: (y) => ` سنة ${y} وحدها أكثر من كل السنوات التي قبلها مجتمعة.`,
+    allDays: (n, since) => `نشطتُ في <b>${arCount(n, AR_COUNT.day)}</b> منذ ${since}.`,
+    allBig: (y) => ` وسنة ${y} وحدها تفوق ما قبلها من السنوات مجتمعة.`,
     less: "أقل",
     more: "أكثر",
     cell: (date, n) => `${date}: ${n}`,
-    busiest: "اليوم الأكثر نشاطًا",
+    busiest: "أنشط يوم",
     topLang: "اللغة الأولى",
-    dayNote: (n) => `${fmt(n)} مساهمة`,
+    dayNote: (n) => arCount(n, AR_COUNT.contribution),
     langNote: (p) => `${p}% من المساهمات العامة`,
     streakNote: (from, to) => `من ${from} إلى ${to}`,
-    daysWord: (n) => `${n} يومًا`,
+    daysWord: (n) => arCount(n, AR_COUNT.day),
     none: "لا يوجد",
   },
 };

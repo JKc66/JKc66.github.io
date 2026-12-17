@@ -50,27 +50,27 @@ const TEXT = {
     totalAll: (since) => `مساهماتي منذ ${since}`,
     bestMonth: (m, n) => `أفضل شهر: ${m}، ${n}`,
     bestYear: (y, n) => `أفضل سنة: ${y}، ${n}`,
-    barTip: (label, n) => `${label}: ${n} مساهمة`,
+    barTip: (label, n) => `${label}: ${arCount(n, AR_COUNT.contribution)}`,
     streak: "أطول سلسلة",
-    streakNote: (from, to) => `يومًا متتاليًا، من ${from} إلى ${to}`,
+    streakNote: (from, to, n) => `${arNoun(n, AR_COUNT.day)} على التوالي، من ${from} إلى ${to}`,
     pace: "الوتيرة الأسبوعية",
     paceUp: (now, prev, y) => `${now} في الأسبوع، مقابل ${prev} في ${y}`,
     paceDown: (now, prev, y) => `${now} في الأسبوع، مقابل ${prev} في ${y}`,
-    paceAvg: "في الأسبوع في المتوسط",
-    day: "اليوم الأنشط",
+    paceAvg: "كل أسبوع في المتوسط",
+    day: "أنشط يوم",
     hour: "ساعة الذروة",
     hourNote: "بتوقيت الرياض",
     langs: "اللغات",
     noLangs: "لا توجد بيانات للغات",
     prs: "طلبات الدمج المقبولة",
-    prsNote: (pct, opened) => `${pct}% من ${opened} طلبًا`,
+    prsNote: (pct, opened) => `${pct}% من ${arCount(opened, AR_COUNT.request)}`,
     noPrs: "لا توجد طلبات",
     stars: "النجوم",
-    starsNote: (n) => `على ${n} مستودعًا عامًا`,
+    starsNote: (n) => `على ${arCount(n, AR_COUNT.publicRepo)}`,
     everyYear: (since) => `كل سنة منذ ${since}`,
     inAll: "إجمالًا",
-    note: (n) => `تشمل المساهمات العمل الخاص. الساعات واللغات مأخوذة من ${n} مساهمة عامة.`,
-    fromCommits: "الأرقام اليومية هنا مأخوذة من المساهمات العامة.",
+    note: (n) => `تشمل المساهمات العمل الخاص، وأُخذت الساعات واللغات من ${arCount(n, AR_COUNT.publicContribution)}.`,
+    fromCommits: "وأُخذت الأرقام اليومية هنا من المساهمات العامة.",
     updated: (d) => `آخر تحديث: ${d}.`,
     months: [
       "يناير",
@@ -108,6 +108,48 @@ const LANG_COLORS = {
 };
 
 export const fmt = (n) => n.toLocaleString("en-US");
+
+// Arabic counted nouns follow six plural categories (CLDR): 0, 1, 2, 3–10, 11–99 and 100+.
+// Each entry is [zero, one, two, few, many, other]; {n} marks where the number goes.
+export const AR_COUNT = {
+  day: ["{n} يوم", "يوم واحد", "يومين", "{n} أيام", "{n} يومًا", "{n} يوم"],
+  contribution: ["{n} مساهمة", "مساهمة واحدة", "مساهمتين", "{n} مساهمات", "{n} مساهمةً", "{n} مساهمة"],
+  publicContribution: [
+    "{n} مساهمة عامة",
+    "مساهمة عامة واحدة",
+    "مساهمتين عامتين",
+    "{n} مساهمات عامة",
+    "{n} مساهمةً عامةً",
+    "{n} مساهمة عامة",
+  ],
+  request: ["{n} طلب", "طلب واحد", "طلبين", "{n} طلبات", "{n} طلبًا", "{n} طلب"],
+  publicRepo: [
+    "{n} مستودع عام",
+    "مستودع عام واحد",
+    "مستودعين عامّين",
+    "{n} مستودعات عامة",
+    "{n} مستودعًا عامًّا",
+    "{n} مستودع عام",
+  ],
+};
+const toNum = (n) => Number(String(n).replace(/,/g, ""));
+export function arForm(n) {
+  const v = toNum(n);
+  const r = v % 100;
+  if (v === 0) return 0;
+  if (v === 1) return 1;
+  if (v === 2) return 2;
+  if (r >= 3 && r <= 10) return 3;
+  if (r >= 11) return 4;
+  return 5;
+}
+// "15 يومًا", "3 أيام", "يومين". The number keeps its own formatting (1,608).
+export const arCount = (n, forms) => forms[arForm(n)].replace("{n}", typeof n === "number" ? fmt(n) : n);
+// The noun alone, for when the number is shown on its own just before it.
+export const arNoun = (n, forms) => {
+  const f = arForm(n);
+  return [forms[5], forms[5], forms[5], forms[3], forms[4], forms[5]][f].replace("{n}", "").trim();
+};
 const pct = (n, max) => (max ? ((n / max) * 100).toFixed(1) : "0");
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
@@ -168,7 +210,7 @@ function bigTile(view, v, t) {
 function streakTile(v, t) {
   const s = v.streak;
   const dots = Array.from({ length: Math.min(s.days, 60) }, () => "<i></i>").join("");
-  const note = s.days ? t.streakNote(niceDate(t, s.from), niceDate(t, s.to)) : "";
+  const note = s.days ? t.streakNote(niceDate(t, s.from), niceDate(t, s.to), s.days) : "";
   return `<div class="t t-streak"><span class="k">${t.streak}</span><b>${s.days}</b><em>${note}</em><div class="dots">${dots}</div></div>`;
 }
 
