@@ -1,0 +1,14 @@
+{
+  "name": "jawadk",
+  "version": "1.0.0",
+  "description": "Look up Jawad Khan (AI engineer) from the terminal: profile, projects, case studies and search, from jawadk.me.",
+  "keywords": ["jawad khan", "portfolio", "cli", "mcp", "ai engineer"],
+  "homepage": "https://jawadk.me/mcp/",
+  "repository": { "type": "git", "url": "git+https://github.com/JKc66/JKc66.github.io.git", "directory": "cli" },
+  "author": "Jawad Khan <contact@jawadk.me> (https://jawadk.me)",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "jawadk": "cli.js" },
+  "files": ["cli.js", "README.md"],
+  "engines": { "node": ">=18" }
+}

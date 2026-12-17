@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "me.jawadk/portfolio",
+  "title": "Jawad Khan portfolio",
+  "description": "Read-only tools for Jawad Khan's portfolio (AI engineer): profile, projects, case studies, search.",
+  "version": "1.0.0",
+  "websiteUrl": "https://jawadk.me/mcp/",
+  "repository": { "url": "https://github.com/JKc66/JKc66.github.io", "source": "github", "subfolder": "edge" },
+  "remotes": [{ "type": "streamable-http", "url": "https://jawadk.me/api/mcp" }]
+}
