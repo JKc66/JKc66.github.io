@@ -118,3 +118,16 @@
 .roles p a:hover {
   color: var(--accent);
 }
+
+/* Desktop: room for the wide Alshhbaa wordmark */
+@media (min-width: 720px) {
+  .jobs > li {
+    grid-template-columns: 5rem 1fr;
+  }
+  .jobs .org {
+    width: 5rem;
+  }
+  .jobs .org.wide {
+    height: 3.6rem;
+  }
+}

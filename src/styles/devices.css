@@ -248,3 +248,119 @@
 .thumb.dvh .dv-ph {
   width: min(26%, 40cqh);
 }
+
+/* Cards with several sets of shots (Alshhbaa: website, shop dark, shop light) */
+.dv-sets .dv-scr,
+.dv-sets .dv-ph {
+  display: grid;
+}
+.dv-sets .dv-scr > img,
+.dv-sets .dv-ph > img {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+.dv-sets .dv-scr > img.on,
+.dv-sets .dv-ph > img.on {
+  opacity: 1;
+}
+.dv-src {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.dv-src.over {
+  position: absolute;
+  z-index: 3;
+  top: 0.6rem;
+  inset-inline-start: 0.6rem;
+}
+.dv-src button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 36px;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font: 600 0.8rem / 1 var(--sans);
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.dv-src button .ic {
+  width: 16px;
+  height: 16px;
+}
+.dv-src button[aria-pressed="true"]:not(.dv-th) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.dv-src button:hover {
+  color: var(--ink);
+}
+.dv-src button[aria-pressed="true"]:not(.dv-th):hover {
+  color: var(--paper);
+}
+.dv-src .dv-th {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+  margin-inline-start: 3px;
+  border-inline-start: 1px solid var(--line);
+  border-radius: 0 9px 9px 0;
+}
+[dir="rtl"] .dv-src .dv-th {
+  border-radius: 9px 0 0 9px;
+}
+.dv-src .dv-th[hidden] {
+  display: none;
+}
+.dv-th i {
+  display: grid;
+  transition:
+    transform 0.4s var(--ease),
+    opacity 0.3s;
+}
+.dv-th i,
+.dv-th .ic {
+  grid-area: 1 / 1;
+}
+.dv-src .dv-th:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+}
+.dv-th .ic {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dv-th .moon,
+.dv-th[aria-pressed="true"] .sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+.dv-th[aria-pressed="true"] .moon {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 479px) {
+  .dv-src button span {
+    display: none;
+  }
+  .dv-src button {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+}
