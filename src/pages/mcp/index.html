@@ -126,7 +126,13 @@
             <li><strong>get_profile</strong>: who Jawad Khan is, his public links and how to contact him.</li>
           </ul>
 
-          <h2>Add it to your AI client</h2>
+          <h2>Ways to use it</h2>
+          <p>
+            Pick whichever fits how you work. Each one stands on its own and returns the same data, so you only need
+            one.
+          </p>
+
+          <h3>In an AI client (MCP)</h3>
           <p class="clients">
             Works in <svg class="ic lg" aria-hidden="true"><use href="#i-claude" /></svg>Claude Code,
             <svg class="ic lg" aria-hidden="true"><use href="#i-cursor" /></svg>Cursor,
@@ -151,7 +157,7 @@
 { "mcpServers": { "jawadk": { "serverUrl": "https://jawadk.me/api/mcp" } } }</pre>
           </figure>
 
-          <h2>Call the REST API</h2>
+          <h3>Over HTTP (REST API)</h3>
           <figure class="fig">
             <pre class="term" dir="ltr"><b>curl</b> https://jawadk.me/api/v1/profile
 <b>curl</b> "https://jawadk.me/api/v1/projects?query=vision&amp;limit=3"
@@ -159,7 +165,7 @@
 <b>curl</b> "https://jawadk.me/api/v1/search?q=yolo&amp;limit=5"</pre>
           </figure>
 
-          <h2>Use the CLI</h2>
+          <h3>In a terminal (CLI)</h3>
           <figure class="fig">
             <pre class="term" dir="ltr"><b>npx</b> jawadk                 <span class="c"># profile and contact</span>
 <b>npx</b> jawadk projects        <span class="c"># all projects</span>
@@ -167,7 +173,7 @@
 <b>npx</b> jawadk search yolo     <span class="c"># search the site</span></pre>
           </figure>
 
-          <h2>Read the pages as markdown</h2>
+          <h3>As markdown</h3>
           <p>
             Add <code>.md</code> to any page URL, such as <a href="/work/misbar.md">/work/misbar.md</a>, or request the
             page with <code>Accept: text/markdown</code>. <a href="/llms.txt">llms.txt</a> lists every page, and
