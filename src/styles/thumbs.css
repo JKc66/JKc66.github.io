@@ -29,32 +29,46 @@
 .thumb-dots {
   position: absolute;
   left: 50%;
-  bottom: 0.6rem;
+  bottom: 0.45rem;
   translate: -50% 0;
   display: flex;
-  gap: 6px;
-  padding: 5px 7px;
+  padding: 0 4px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(6px);
   z-index: 2;
 }
+/* Each dot is a 32px-tall tap target; the visible dot is drawn inside it */
 .thumb-dots button {
-  width: 7px;
-  height: 7px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.45);
+  background: none;
   cursor: pointer;
+}
+.thumb-dots button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
   transition:
     width 0.3s var(--ease),
     background 0.3s;
 }
 .thumb-dots button[aria-current="true"] {
+  width: 34px;
+}
+.thumb-dots button[aria-current="true"]::before {
   width: 18px;
   border-radius: 4px;
   background: #fff;
+}
+[data-swap] {
+  touch-action: pan-y;
 }
 @media (max-width: 719px) {
   .thumb.duo[data-swap] img:not(.phone) {

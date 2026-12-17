@@ -681,6 +681,39 @@
 #work .head .all:hover {
   text-decoration: underline;
 }
+/* On phones the link moves under the featured projects, as a full-width outlined link */
+.all-b {
+  display: none;
+}
+@media (max-width: 719px) {
+  #work .head .all {
+    display: none;
+  }
+  .all-b {
+    display: block;
+    margin-top: 1.2rem;
+  }
+  .all-b a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 50px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.98rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .all-b .ic {
+    color: var(--accent);
+  }
+  [dir="rtl"] .all-b .ic {
+    transform: scaleX(-1);
+  }
+}
 [dir="rtl"] #work .head .all .ic {
   transform: scaleX(-1);
 }

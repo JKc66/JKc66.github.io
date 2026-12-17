@@ -1,0 +1,204 @@
+/* /work/: apps that run on both, each in its own card with a laptop and phone switch */
+.dvs {
+  max-width: 1160px;
+  margin: 0 auto 3.5rem;
+  padding: 0 var(--pad);
+}
+.dvs > h2 {
+  margin: 1rem 0 0;
+  font: 500 clamp(1.7rem, 5vw, 2.3rem) / 1.1 var(--serif);
+  letter-spacing: -0.02em;
+}
+.dvs > p {
+  margin: 0.4rem 0 1.4rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.dv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dv {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+/* Stage, over the site's sky */
+.dv-stage {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--sky-top) var(--sky) var(--sky-x) top / cover no-repeat;
+  cursor: pointer;
+}
+.dv-lap,
+.dv-ph {
+  position: absolute;
+  transition:
+    transform 0.7s var(--ease),
+    opacity 0.5s,
+    filter 0.5s;
+}
+.dv-lap {
+  left: 9%;
+  top: 12%;
+  width: 82%;
+}
+.dv-scr {
+  aspect-ratio: 16 / 10;
+  padding: 2.2% 2.2% 2.6%;
+  border-radius: 10px 10px 3px 3px;
+  background: #0d0d0d;
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.55);
+}
+.dv-scr img,
+.dv-ph img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.dv-scr img {
+  border-radius: 3px;
+}
+.dv-base {
+  position: relative;
+  display: block;
+  height: 7px;
+  margin: 0 -7%;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(#d4d4d4, #9a9a9a);
+}
+.dv-base::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 42%;
+  right: 42%;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  background: #8a8a8a;
+}
+.dv-ph {
+  left: 50%;
+  bottom: 5%;
+  width: 26%;
+  aspect-ratio: 420 / 909;
+  padding: 2.6%;
+  border-radius: 18% / 8.5%;
+  background: #0d0d0d;
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.6);
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+}
+.dv-ph::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 3%;
+  left: 38%;
+  right: 38%;
+  height: 2.2%;
+  border-radius: 99px;
+  background: #000;
+}
+.dv-ph img {
+  border-radius: 15% / 7%;
+}
+.dv.fit img {
+  object-fit: contain;
+  background: #0f0f0f;
+}
+.dv.m-desk .dv-ph {
+  opacity: 0;
+  transform: translateX(-50%) translateY(12%) scale(0.9);
+}
+.dv.m-phone .dv-lap {
+  opacity: 0.3;
+  filter: blur(1.5px) saturate(0.6);
+  transform: scale(0.92);
+}
+.dv.m-phone .dv-ph {
+  z-index: 2;
+  transform: translateX(-50%);
+}
+
+/* Text */
+.dv-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 1.2rem 0.4rem;
+}
+.dv-body .tag {
+  margin: 0;
+}
+.dv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+.dv-head h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+.dv-body > p:not(.tag):not(.go) {
+  margin: 0.5rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.dv-body .go {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* Laptop and phone switch */
+.dv-sw {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+}
+.dv-sw button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.dv-sw button:hover {
+  color: var(--ink);
+}
+.dv-sw button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--canvas);
+}
+.dv-sw .ic {
+  width: 1.15rem;
+  height: 1.15rem;
+}

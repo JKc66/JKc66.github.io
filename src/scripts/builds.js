@@ -1,38 +1,26 @@
-// More builds: the colour tiles filter the list, a tap opens a tile, and on phones a button shows the rest.
+// More builds: the group links dim the other chips, and a tap opens a chip into a short card.
 export function initBuilds() {
   const root = document.querySelector("[data-builds]");
   if (!root) return;
-  const heads = [...root.querySelectorAll(".mb-h")];
-  const cards = [...root.querySelectorAll(".mb-c")];
+  const keys = [...root.querySelectorAll(".mb-key button")];
+  const chips = [...root.querySelectorAll(".mb-p")];
 
-  for (const head of heads) {
-    head.addEventListener("click", () => {
-      const wasOn = head.getAttribute("aria-pressed") === "true";
-      for (const h of heads) h.setAttribute("aria-pressed", "false");
-      if (!wasOn) head.setAttribute("aria-pressed", "true");
-      root.classList.toggle("f", !wasOn);
-      for (const card of cards) card.hidden = !wasOn && card.dataset.g !== head.dataset.g;
+  for (const key of keys) {
+    key.addEventListener("click", () => {
+      for (const k of keys) k.setAttribute("aria-pressed", String(k === key));
+      for (const chip of chips) chip.classList.toggle("dim", !!key.dataset.g && chip.dataset.g !== key.dataset.g);
     });
   }
 
-  const setOpen = (card, open) => {
-    card.classList.toggle("open", open);
-    card.querySelector(".mb-d")?.setAttribute("aria-expanded", String(open));
+  const setOpen = (chip, open) => {
+    chip.classList.toggle("open", open);
+    chip.querySelector(".mb-b").setAttribute("aria-expanded", String(open));
   };
-  for (const card of cards) {
-    card.addEventListener("click", (event) => {
-      if (event.target.closest("a")) return;
-      const wasOpen = card.classList.contains("open");
-      for (const c of cards) setOpen(c, false);
-      if (!wasOpen) setOpen(card, true);
-    });
-  }
-
-  const more = root.querySelector(".mb-more");
-  if (more) {
-    more.addEventListener("click", () => {
-      const all = root.classList.toggle("all");
-      more.textContent = all ? more.dataset.less : more.dataset.more;
+  for (const chip of chips) {
+    chip.querySelector(".mb-b").addEventListener("click", () => {
+      const wasOpen = chip.classList.contains("open");
+      for (const c of chips) setOpen(c, false);
+      if (!wasOpen) setOpen(chip, true);
     });
   }
 }

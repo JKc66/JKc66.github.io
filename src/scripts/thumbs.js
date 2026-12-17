@@ -1,4 +1,5 @@
 // Project thumbnails: WhatsRecall swaps phone and desktop on phones, others fade through their shots every 3 s.
+// On touch screens a sideways swipe moves to the next or previous shot.
 export function initThumbs() {
   const els = [...document.querySelectorAll("[data-swap]")];
   if (!els.length || !("IntersectionObserver" in window)) return;
@@ -71,6 +72,55 @@ export function initThumbs() {
       },
       { threshold: 0.35 },
     ).observe(el);
+
+    // Swipe left or right on touch screens to change the shot.
+    let x0 = null;
+    let y0 = 0;
+    let side = false;
+    let swallow = false;
+    el.addEventListener(
+      "touchstart",
+      (event) => {
+        const t = event.touches[0];
+        x0 = t.clientX;
+        y0 = t.clientY;
+        side = false;
+      },
+      { passive: true },
+    );
+    el.addEventListener(
+      "touchmove",
+      (event) => {
+        if (x0 === null || side) return;
+        const t = event.touches[0];
+        const dx = t.clientX - x0;
+        if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(t.clientY - y0) * 1.2) side = true;
+      },
+      { passive: true },
+    );
+    el.addEventListener("touchend", (event) => {
+      if (x0 === null) return;
+      const dx = event.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (!side || Math.abs(dx) < 35 || (duo && !narrow.matches)) return;
+      const step = (dx < 0 ? 1 : -1) * (ar ? -1 : 1);
+      show(i + step);
+      restart();
+      swallow = true;
+      setTimeout(() => {
+        swallow = false;
+      }, 400);
+    });
+    el.addEventListener(
+      "click",
+      (event) => {
+        if (!swallow) return;
+        event.preventDefault();
+        event.stopPropagation();
+        swallow = false;
+      },
+      true,
+    );
 
     const card = el.closest(".card") || el;
     card.addEventListener("mouseenter", () => {

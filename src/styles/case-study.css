@@ -927,3 +927,48 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* On phones each comparison row stacks: the English line, then the two Arabic versions side by side */
+@media (max-width: 599px) {
+  .cs .tbl thead {
+    display: none;
+  }
+  .cs .tbl tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .cs .tbl tr:last-child {
+    border-bottom: 0;
+  }
+  .cs .tbl td {
+    border-bottom: 0;
+  }
+  .cs .tbl td:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 0.2rem;
+    font: 500 0.72rem var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cs .tbl td[data-l]::before {
+    content: attr(data-l);
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 0.25rem;
+    font: 500 0.66rem var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    direction: ltr;
+  }
+}
+
+/* Links in the facts card get a taller tap area on phones, without changing the line spacing */
+@media (max-width: 719px) {
+  .facts a {
+    padding-block: 0.6rem;
+  }
+}

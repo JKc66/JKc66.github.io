@@ -38,6 +38,7 @@ body:has(.hero) .nav:not(.scrolled) .links a:hover {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  min-width: 44px;
   margin-inline-end: auto;
   padding-top: 0.1rem;
   font: 700 2rem / 1 var(--hand);
