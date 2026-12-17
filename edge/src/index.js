@@ -42,7 +42,15 @@ const MCP_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const json = (data, status = 200, extra = {}) =>
   new Response(JSON.stringify(data, null, 2), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300", ...CORS, ...extra },
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "public, max-age=300",
+      // IETF RateLimit headers: 60 requests per 60-second window, per IP.
+      "ratelimit-policy": '"per-ip";q=60;w=60',
+      "x-ratelimit-limit": "60",
+      ...CORS,
+      ...extra,
+    },
   });
 const apiError = (code, message, status, extra) => json({ error: { code, message } }, status, extra);
 

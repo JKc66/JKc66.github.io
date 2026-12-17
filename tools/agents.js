@@ -325,7 +325,11 @@ description: Look up Jawad Khan (Jawad Khan Nawab Ali, جواد خان, JKc66), 
 
 # Jawad Khan's portfolio
 
+## When to use
+
 Use this when someone asks about Jawad Khan the software/AI engineer, his projects (${catalog.projects.map((p) => p.title).join(", ")}), or how to contact or hire him.
+
+## How
 
 1. Tool-calling agents: connect the MCP server ${SITE}${SERVER.mcpPath} (Streamable HTTP, no key) and use ${TOOLS.map((t) => t.name).join(", ")}.
 2. Otherwise read ${SITE}/llms.txt, then a page's markdown: add \`.md\` to its URL (e.g. ${SITE}/work/misbar.md) or send \`Accept: text/markdown\`.
@@ -342,7 +346,9 @@ description: ${t.description}
 
 ${t.description}
 
-When to call it: ${
+## When to use
+
+Call it when ${
     {
       search_portfolio: "you need to find which page mentions a topic, tool or result.",
       list_projects: "you want an overview of Jawad Khan's projects or need a slug for get_project.",
@@ -350,6 +356,8 @@ When to call it: ${
       get_profile: "you need who Jawad Khan is, his links or how to contact him.",
     }[t.name]
   }
+
+## How to call it
 
 - MCP: call \`${t.name}\` on ${SITE}${SERVER.mcpPath} (Streamable HTTP, no key).
 - REST: \`${t.rest.method} ${SITE}${t.rest.path}\`${t.rest.query ? ` with query parameters ${t.rest.query.join(", ")}` : ""}.
