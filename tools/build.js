@@ -16,6 +16,14 @@ import {
 import { renderCv } from "./cv.js";
 import { applyGithubStats, loadSnapshot, summarize } from "./github-stats.js";
 import { applyStoreStats, fetchStoreStats } from "./store-stats.js";
+import { fetchSubprojectDates } from "./subproject-dates.js";
+
+// Content files a page's text is built from, beyond its own HTML: a commit to one of these
+// also moves the page's sitemap date. (Styles, scripts and the shared nav and footer don't.)
+const PAGE_SOURCES = {
+  "cv/index.html": ["src/content/cv.yaml"],
+  "cv/ar/index.html": ["src/content/cv.yaml"],
+};
 
 export const ROOT = process.cwd();
 export const SRC_DIR = join(ROOT, "src");
@@ -105,17 +113,23 @@ export async function buildSite() {
     .sort();
 
   const agentPages = [];
-  // lastmod: the last git commit that touched each page's source; the sitemap's hand-kept date otherwise
-  // (other repos' paths, or a checkout without history).
+  // lastmod: the last git commit that touched each page's source (or the content it is built from);
+  // for subprojects, the last commit to the folder their repo publishes (see subproject-dates.js);
+  // the sitemap's hand-kept date otherwise (a checkout without history, or GitHub unreachable).
   const sitemapSrc = readFileSync(join(STATIC_DIR, "sitemap.xml"), "utf8");
   const lastmod = loadLastmod(sitemapSrc);
+  const ownPaths = new Set();
   for (const file of pageFiles) {
     const rel = relative(PAGES_DIR, file);
-    const date = Bun.spawnSync(["git", "log", "-1", "--format=%cs", "--", relative(ROOT, file)], { cwd: ROOT })
+    const urlPath = `/${rel.replace(/index\.html$/, "")}`;
+    ownPaths.add(urlPath);
+    const sources = [relative(ROOT, file), ...(PAGE_SOURCES[rel] ?? [])];
+    const date = Bun.spawnSync(["git", "log", "-1", "--format=%cs", "--", ...sources], { cwd: ROOT })
       .stdout.toString()
       .trim();
-    if (date) lastmod[`/${rel.replace(/index\.html$/, "")}`] = date;
+    if (date) lastmod[urlPath] = date;
   }
+  Object.assign(lastmod, await fetchSubprojectDates(lastmod, ownPaths));
   const cvText = renderCv(readFileSync(join(SRC_DIR, "content", "cv.yaml"), "utf8"));
 
   for (const srcPath of pageFiles) {

@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: ["main"]
+  # Daily rebuild: picks up subproject sitemap dates and store stats when only other repos changed.
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,6 +40,9 @@ jobs:
 
       - name: Build site
         run: bun run build
+        env:
+          # Read-only API access for the subproject sitemap dates.
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Run tests
         run: bun test
