@@ -71,9 +71,12 @@
 }
 .facts dd {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--ink);
 }
 .facts a {
+  white-space: nowrap;
   text-decoration-color: var(--line-2);
   text-underline-offset: 3px;
 }
@@ -128,6 +131,10 @@
   border-radius: 6px;
   background: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--ink);
+  white-space: nowrap;
+}
+.facts dd code {
+  white-space: normal;
 }
 
 .cs .fig {
@@ -236,6 +243,19 @@
   width: 100%;
   height: auto;
   display: block;
+}
+.map-v {
+  display: none;
+  max-width: 340px;
+  margin-inline: auto;
+}
+@media (max-width: 599px) {
+  .map:not(.map-v) {
+    display: none;
+  }
+  .map.map-v {
+    display: block;
+  }
 }
 .map .bx {
   fill: var(--paper);
@@ -564,6 +584,13 @@
 }
 
 @media (max-width: 599px) {
+  .facts div {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+  .facts dt {
+    padding-top: 0;
+  }
   .cs .term {
     font-size: 0.62rem;
     padding: 1rem 0.9rem;

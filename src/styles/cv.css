@@ -219,6 +219,23 @@ main {
   }
 }
 
+@media (max-width: 400px) {
+  .bar {
+    padding-inline: 0.6rem;
+    gap: 0.3rem;
+  }
+  .acts {
+    gap: 0.35rem;
+  }
+  .btn {
+    padding: 0 0.75rem;
+    font-size: 0.85rem;
+  }
+  .btn.back {
+    padding-left: 0.2rem;
+  }
+}
+
 /* Arabic CV page */
 :root[lang="ar"] body {
   font-family: "Readex Pro", "DM Sans", Arial, system-ui, sans-serif;
