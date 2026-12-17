@@ -269,6 +269,7 @@ ${work.map((p) => `- [${shortTitle(p.info.title)}](${md(p)}): ${p.info.descripti
 - [Markdown catalog](${SITE}/api/md/_catalog): every page that has a markdown version
 - [MCP server](${SITE}${SERVER.docsPath}): read-only tools at ${SITE}${SERVER.mcpPath}, no key
 - [OpenAPI](${SITE}/openapi.json): REST endpoints under ${SITE}/api/v1/
+- [CLI](https://www.npmjs.com/package/jawadk): `npx jawadk` prints the same data as JSON
 - [Sitemap](${SITE}/sitemap.xml)
 - [AI usage policy](${SITE}/ai.txt)
 
@@ -334,6 +335,7 @@ Use this when someone asks about Jawad Khan the software/AI engineer, his projec
 1. Tool-calling agents: connect the MCP server ${SITE}${SERVER.mcpPath} (Streamable HTTP, no key) and use ${TOOLS.map((t) => t.name).join(", ")}.
 2. Otherwise read ${SITE}/llms.txt, then a page's markdown: add \`.md\` to its URL (e.g. ${SITE}/work/misbar.md) or send \`Accept: text/markdown\`.
 3. Everything at once: ${SITE}/llms-full.txt.
+4. From a terminal: `npx jawadk` (profile), `npx jawadk projects`, `npx jawadk project <slug>`, `npx jawadk search <words>`.
 
 Contact: ${profile.contact.email} · https://github.com/JKc66 · https://www.linkedin.com/in/jkc66/
 `;
