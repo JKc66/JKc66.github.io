@@ -37,3 +37,13 @@
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* While the theme circle grows, freeze every other animation and colour fade.
+   The new page is drawn live under the circle, so anything still moving repaints the whole
+   page (glass blur included) each frame, which is what made the end stutter on phones. */
+.vt-theme :not(.theme, .theme *),
+.vt-theme :not(.theme, .theme *)::before,
+.vt-theme :not(.theme, .theme *)::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}

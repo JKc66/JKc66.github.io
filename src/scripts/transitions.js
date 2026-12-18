@@ -15,7 +15,7 @@ export function swapTheme(apply, from) {
       const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
       root.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+        { duration: 560, easing: "cubic-bezier(0.45, 0, 0.25, 1)", pseudoElement: "::view-transition-new(root)" },
       );
     });
   }

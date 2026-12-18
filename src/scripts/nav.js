@@ -5,11 +5,14 @@ export function initNav() {
 
   const onScroll = () => nav.classList.toggle("scrolled", scrollY > 8);
   addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  // First check after the first paint, when reading the scroll position costs nothing
+  requestAnimationFrame(() => requestAnimationFrame(onScroll));
 
-  const updateHeight = () => document.documentElement.style.setProperty("--navh", `${nav.offsetHeight}px`);
-  updateHeight();
-  addEventListener("resize", updateHeight);
+  // Measure the header only when the browser reports its size, so loading never forces a layout
+  new ResizeObserver(([e]) => {
+    const h = e.borderBoxSize?.[0]?.blockSize ?? nav.offsetHeight;
+    document.documentElement.style.setProperty("--navh", `${h}px`);
+  }).observe(nav);
 
   const burger = nav.querySelector(".burger");
   if (!burger) return;
