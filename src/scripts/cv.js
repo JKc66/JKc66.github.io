@@ -89,6 +89,7 @@ addEventListener("DOMContentLoaded", () => {
         groups.get(annot.url).push(annot.rect);
       });
 
+      const boxes = [];
       groups.forEach((rects, url) => {
         let words = rects
           .map(textUnder)
@@ -131,15 +132,30 @@ addEventListener("DOMContentLoaded", () => {
           const hh = Math.max(h, 24);
           const wd = Math.abs(r[2] - r[0]);
           const ww = Math.max(wd, 24);
-          Object.assign(link.style, {
-            left: `${((x - (ww - wd) / 2) / width) * 100}%`,
-            top: `${y - (hh - h) / 2}px`,
-            width: `${(ww / width) * 100}%`,
-            height: `${hh}px`,
-          });
-          wrap.appendChild(link);
+          boxes.push({ link, l: x - (ww - wd) / 2, r: x + (ww + wd) / 2, tl: x, tr: x + wd, t: y - (hh - h) / 2, hh });
         });
       });
+
+      // Enlarged hit areas must not cover a neighbouring link: split any overlap halfway between the two words
+      for (const a of boxes) {
+        for (const b of boxes) {
+          if (a === b || a.tr > b.tl || Math.abs(a.t - b.t) >= a.hh) continue;
+          if (a.r > b.l) {
+            const mid = (a.tr + b.tl) / 2;
+            a.r = Math.min(a.r, mid);
+            b.l = Math.max(b.l, mid);
+          }
+        }
+      }
+      for (const { link, l, r, t, hh } of boxes) {
+        Object.assign(link.style, {
+          left: `${(l / width) * 100}%`,
+          top: `${t}px`,
+          width: `${((r - l) / width) * 100}%`,
+          height: `${hh}px`,
+        });
+        wrap.appendChild(link);
+      }
 
       frag.appendChild(wrap);
     }
