@@ -267,6 +267,7 @@ ${work.map((p) => `- [${shortTitle(p.info.title)}](${md(p)}): ${p.info.descripti
 
 - [Full content](${SITE}/llms-full.txt): every page above in one markdown file
 - [Markdown catalog](${SITE}/api/md/_catalog): every page that has a markdown version
+- [API docs](${SITE}/developers/): endpoints, parameters, live examples, limits and pricing
 - [MCP server](${SITE}${SERVER.docsPath}): read-only tools at ${SITE}${SERVER.mcpPath}, no key
 - [OpenAPI](${SITE}/openapi.json): REST endpoints under ${SITE}/api/v1/
 - [API and MCP index](${SITE}/mcp/llms.txt): endpoints and tools in one file
