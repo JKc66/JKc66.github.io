@@ -269,6 +269,10 @@ ${work.map((p) => `- [${shortTitle(p.info.title)}](${md(p)}): ${p.info.descripti
 - [Markdown catalog](${SITE}/api/md/_catalog): every page that has a markdown version
 - [MCP server](${SITE}${SERVER.docsPath}): read-only tools at ${SITE}${SERVER.mcpPath}, no key
 - [OpenAPI](${SITE}/openapi.json): REST endpoints under ${SITE}/api/v1/
+- [API and MCP index](${SITE}/mcp/llms.txt): endpoints and tools in one file
+- [Work index](${SITE}/work/llms.txt): every case study with its markdown link
+- [Pricing](${SITE}/pricing.md): the API, MCP server and CLI are free
+- [Agent rules for this site's code](https://github.com/JKc66/JKc66.github.io/blob/main/AGENTS.md)
 - [CLI](https://www.npmjs.com/package/jawadk): \`npx jawadk\` prints the same data as JSON
 - [Sitemap](${SITE}/sitemap.xml)
 - [AI usage policy](${SITE}/ai.txt)
@@ -579,6 +583,9 @@ No registration, credentials or tokens are needed. Every endpoint is public and 
 Send requests without an Authorization header. The only limit is 60 requests per minute per IP; over it you get HTTP 429 with a Retry-After header.
 `;
 
+  // Identity for each catalog entry (ARD trustManifest): the entries are published by this domain.
+  const TRUST = { identity: SITE, identityType: "https" };
+
   const aiCatalog = {
     specVersion: "1.0",
     host: {
@@ -594,6 +601,7 @@ Send requests without an Authorization header. The only limit is 60 requests per
         type: "application/mcp-server-card+json",
         url: `${SITE}/.well-known/mcp/server-card.json`,
         description: serverCard.description,
+        trustManifest: TRUST,
         representativeQueries: [
           "search Jawad Khan's projects for computer vision",
           "get the Misbar case study",
@@ -606,6 +614,7 @@ Send requests without an Authorization header. The only limit is 60 requests per
         type: "application/openapi+json",
         url: `${SITE}/openapi.json`,
         description: "Read-only JSON endpoints for profile, projects and search.",
+        trustManifest: TRUST,
         representativeQueries: ["list Jawad Khan's projects", "Jawad Khan profile JSON"],
       },
       {
@@ -614,6 +623,7 @@ Send requests without an Authorization header. The only limit is 60 requests per
         type: "text/plain",
         url: `${SITE}/llms.txt`,
         description: "Index of every page on jawadk.me, each with a markdown version.",
+        trustManifest: TRUST,
         representativeQueries: ["who is Jawad Khan the AI engineer", "what projects has Jawad Khan built"],
       },
       {
@@ -622,6 +632,7 @@ Send requests without an Authorization header. The only limit is 60 requests per
         type: "text/markdown",
         url: `${SITE}/.well-known/agent-skills/jawad-khan-portfolio/SKILL.md`,
         description: "How an agent should look up Jawad Khan's work and contact details.",
+        trustManifest: TRUST,
         representativeQueries: ["tell me about Jawad Khan's CircuitVision project", "is Jawad Khan available for hire"],
       },
     ],
@@ -651,6 +662,34 @@ ${TOOLS.map((t) => `- \`${t.name}\` (${t.rest.method} ${SITE}${t.rest.path}): ${
 ## Versioning
 
 The REST API is versioned in the path (/api/v1/). Breaking changes go to a new version; an old version keeps working for at least 6 months after the new one ships, and its responses then carry Deprecation and Sunset headers.
+`,
+  );
+  write(
+    buildDir,
+    "work/llms.txt",
+    `# Jawad Khan's work
+
+> Case studies of software and applied AI projects Jawad Khan built and shipped. Site-wide index: ${SITE}/llms.txt.
+
+${byPath["/work/"] ? `All work page: ${md(byPath["/work/"])}\n\n` : ""}## Case studies
+
+${work.map((p) => `- [${shortTitle(p.info.title)}](${md(p)}): ${p.info.description}`).join("\n")}
+`,
+  );
+  write(
+    buildDir,
+    "pricing.md",
+    `# Pricing: jawadk.me API, MCP server and CLI
+
+Everything here is free. There are no plans, keys or sign-ups.
+
+| Product | Price | Limit |
+| --- | --- | --- |
+| MCP server (${endpoint}) | Free | 60 requests per minute per IP |
+| REST API (${SITE}/api/v1/) | Free | 60 requests per minute per IP |
+| CLI (\`npx jawadk\`) | Free | Same API limits |
+
+Over the limit you get HTTP 429 with a Retry-After header. Docs: ${SITE}${SERVER.docsPath}. Index: ${SITE}/llms.txt.
 `,
   );
   write(buildDir, "llms-full.txt", full);
