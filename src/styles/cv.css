@@ -402,8 +402,27 @@ main {
   animation: dl-bob 0.7s ease-in-out infinite;
 }
 .bar .btn.solid.ok {
-  color: var(--canvas);
+  color: var(--ink);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--paper) 78%, transparent),
+    color-mix(in srgb, var(--paper) 40%, transparent)
+  );
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.bar .btn.solid.ok .b-ic {
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
   background: var(--ink);
+}
+.bar .btn.solid.ok .i-ok {
+  place-self: center;
+  width: 13px;
+  height: 13px;
+  color: var(--canvas);
+  stroke-width: 2.6;
 }
 .bar .btn.solid.ok .b-fill {
   opacity: 0;
