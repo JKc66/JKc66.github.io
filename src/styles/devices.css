@@ -40,6 +40,7 @@
   border-bottom: 1px solid var(--line);
   background: var(--sky-top) var(--sky) var(--sky-x) top / cover no-repeat;
   cursor: pointer;
+  container-type: size;
 }
 .dv-lap,
 .dv-ph {
@@ -49,17 +50,38 @@
     opacity 0.5s,
     filter 0.5s;
 }
+/* Frames are sized from the stage (--lw laptop width, --pw phone width), with room at the top for the buttons */
 .dv-lap {
-  left: 9%;
-  top: 12%;
-  width: 82%;
+  --top: max(13cqh, 3.6rem);
+  --lw: min(80cqw, calc((100cqh - var(--top) - 9cqh) * 1.5));
+  left: calc((100cqw - var(--lw)) / 2);
+  top: var(--top);
+  width: var(--lw);
 }
+/* Thin graphite bezel with a camera dot */
 .dv-scr {
+  position: relative;
   aspect-ratio: 16 / 10;
-  padding: 2.2% 2.2% 2.6%;
-  border-radius: 10px 10px 3px 3px;
-  background: #0d0d0d;
-  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.55);
+  padding: calc(var(--lw) * 0.014) calc(var(--lw) * 0.014) calc(var(--lw) * 0.02);
+  border-radius: calc(var(--lw) * 0.028) calc(var(--lw) * 0.028) 0 0;
+  background: #0a0a0b;
+  box-shadow:
+    inset 0 0 0 1px #2e2e31,
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    0 28px 50px -24px rgba(0, 0, 0, 0.5);
+}
+.dv-scr::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--lw) * 0.006);
+  left: 50%;
+  width: calc(var(--lw) * 0.006);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #23252b;
+  box-shadow: inset 0 0 0 1px #3a3d46;
+  transform: translateX(-50%);
 }
 .dv-scr img,
 .dv-ph img {
@@ -70,35 +92,45 @@
   object-position: top;
 }
 .dv-scr img {
-  border-radius: 3px;
+  border-radius: calc(var(--lw) * 0.006) calc(var(--lw) * 0.006) 0 0;
 }
+/* Aluminium base with the opening notch */
 .dv-base {
   position: relative;
   display: block;
-  height: 7px;
-  margin: 0 -7%;
-  border-radius: 0 0 12px 12px;
-  background: linear-gradient(#d4d4d4, #9a9a9a);
+  height: calc(var(--lw) * 0.026);
+  margin: 0 calc(var(--lw) * -0.07);
+  border-radius:
+    0 0 calc(var(--lw) * 0.05) calc(var(--lw) * 0.05) / 0 0 calc(var(--lw) * 0.026) calc(var(--lw) * 0.026);
+  background: linear-gradient(#f2f2f4, #c9cacf 45%, #9c9da3);
+  box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.5);
 }
 .dv-base::after {
   content: "";
   position: absolute;
   top: 0;
-  left: 42%;
-  right: 42%;
-  height: 3px;
-  border-radius: 0 0 5px 5px;
-  background: #8a8a8a;
+  left: 43%;
+  right: 43%;
+  height: 40%;
+  border-radius: 0 0 calc(var(--lw) * 0.01) calc(var(--lw) * 0.01);
+  background: linear-gradient(#a9aab0, #c3c4c9);
 }
+/* Phone: slim bezel, metal rim, island and a side button */
 .dv-ph {
+  --top: max(11cqh, 3.4rem);
+  --pw: min(28cqw, calc((100cqh - var(--top) - 6cqh) / 2.3));
   left: 50%;
-  bottom: 5%;
-  width: 26%;
+  top: var(--top);
+  width: var(--pw);
   aspect-ratio: 420 / 909;
-  padding: 2.6%;
-  border-radius: 18% / 8.5%;
-  background: #0d0d0d;
-  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.6);
+  padding: calc(var(--pw) * 0.03);
+  border-radius: calc(var(--pw) * 0.18);
+  background: #0a0a0b;
+  box-shadow:
+    inset 0 0 0 calc(var(--pw) * 0.009) #4a4a4f,
+    inset 0 0 0 calc(var(--pw) * 0.016) #141416,
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0 26px 44px -20px rgba(0, 0, 0, 0.5);
   transform: translateX(-50%);
   transform-origin: 50% 100%;
 }
@@ -106,15 +138,34 @@
   content: "";
   position: absolute;
   z-index: 1;
-  top: 3%;
-  left: 38%;
-  right: 38%;
-  height: 2.2%;
+  top: calc(var(--pw) * 0.06);
+  left: 35%;
+  right: 35%;
+  height: calc(var(--pw) * 0.075);
   border-radius: 99px;
   background: #000;
 }
+.dv-ph::after {
+  content: "";
+  position: absolute;
+  top: 26%;
+  right: calc(var(--pw) * -0.012);
+  width: calc(var(--pw) * 0.014);
+  height: 11%;
+  border-radius: 0 3px 3px 0;
+  background: #3a3a3e;
+}
 .dv-ph img {
-  border-radius: 15% / 7%;
+  border-radius: calc(var(--pw) * 0.15);
+}
+/* Wide, short pictures: the buttons sit in the corners, so the frames can start higher */
+@container (min-aspect-ratio: 2 / 1) {
+  .dv-lap {
+    --top: 9cqh;
+  }
+  .dv-ph {
+    --top: 7cqh;
+  }
 }
 .dv.fit img {
   object-fit: contain;
@@ -122,12 +173,11 @@
 }
 .dv.m-desk .dv-ph {
   opacity: 0;
-  transform: translateX(-50%) translateY(12%) scale(0.9);
+  transform: translateX(-50%) translateY(8%) scale(0.92);
 }
 .dv.m-phone .dv-lap {
-  opacity: 0.3;
-  filter: blur(1.5px) saturate(0.6);
-  transform: scale(0.92);
+  opacity: 0;
+  transform: scale(0.94);
 }
 .dv.m-phone .dv-ph {
   z-index: 2;
@@ -236,17 +286,6 @@
   border-color: var(--line);
   background: var(--paper);
   box-shadow: var(--shadow);
-}
-/* In a card picture the frames are sized by its height too, so they fit wide, short pictures */
-.thumb.dvh {
-  container-type: size;
-}
-.thumb.dvh .dv-lap {
-  width: min(82%, 125cqh);
-  left: calc((100% - min(82%, 125cqh)) / 2);
-}
-.thumb.dvh .dv-ph {
-  width: min(26%, 40cqh);
 }
 
 /* Cards with several sets of shots (Alshhbaa: website, shop dark, shop light) */
