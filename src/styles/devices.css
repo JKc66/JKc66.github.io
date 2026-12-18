@@ -58,29 +58,30 @@
   top: var(--top);
   width: var(--lw);
 }
-/* Thin graphite bezel with a camera dot */
+/* Laptop lid: black bezel inside a silver aluminium edge, with a camera notch */
 .dv-scr {
   position: relative;
   aspect-ratio: 16 / 10;
-  padding: calc(var(--lw) * 0.014) calc(var(--lw) * 0.014) calc(var(--lw) * 0.02);
-  border-radius: calc(var(--lw) * 0.028) calc(var(--lw) * 0.028) 0 0;
-  background: #0a0a0b;
+  padding: calc(var(--lw) * 0.019) calc(var(--lw) * 0.017) calc(var(--lw) * 0.022);
+  border-radius: calc(var(--lw) * 0.026) calc(var(--lw) * 0.026) calc(var(--lw) * 0.005) calc(var(--lw) * 0.005);
+  background: #08080a;
   box-shadow:
-    inset 0 0 0 1px #2e2e31,
-    0 0 0 1px rgba(0, 0, 0, 0.35),
-    0 28px 50px -24px rgba(0, 0, 0, 0.5);
+    inset 0 0 0 calc(var(--lw) * 0.0052) #c9cbd0,
+    inset 0 0 0 calc(var(--lw) * 0.0064) #8e9096,
+    0 0 0 0.5px rgba(0, 0, 0, 0.35),
+    0 34px 60px -30px rgba(0, 0, 0, 0.5);
 }
 .dv-scr::before {
   content: "";
   position: absolute;
   z-index: 1;
-  top: calc(var(--lw) * 0.006);
+  top: calc(var(--lw) * 0.0185);
   left: 50%;
-  width: calc(var(--lw) * 0.006);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #23252b;
-  box-shadow: inset 0 0 0 1px #3a3d46;
+  width: calc(var(--lw) * 0.07);
+  height: calc(var(--lw) * 0.013);
+  border-radius: 0 0 calc(var(--lw) * 0.005) calc(var(--lw) * 0.005);
+  background:
+    radial-gradient(circle at 50% 42%, #22293a 0 calc(var(--lw) * 0.002), transparent calc(var(--lw) * 0.0028)), #08080a;
   transform: translateX(-50%);
 }
 .dv-scr img,
@@ -94,28 +95,40 @@
 .dv-scr img {
   border-radius: calc(var(--lw) * 0.006) calc(var(--lw) * 0.006) 0 0;
 }
-/* Aluminium base with the opening notch */
+/* Base: thin silver wedge with a dark hinge line and a thumb scoop */
 .dv-base {
   position: relative;
   display: block;
-  height: calc(var(--lw) * 0.026);
-  margin: 0 calc(var(--lw) * -0.07);
+  height: calc(var(--lw) * 0.024);
+  margin: 0 calc(var(--lw) * -0.06);
   border-radius:
-    0 0 calc(var(--lw) * 0.05) calc(var(--lw) * 0.05) / 0 0 calc(var(--lw) * 0.026) calc(var(--lw) * 0.026);
-  background: linear-gradient(#f2f2f4, #c9cacf 45%, #9c9da3);
-  box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.5);
+    calc(var(--lw) * 0.003) calc(var(--lw) * 0.003) calc(var(--lw) * 0.04) calc(var(--lw) * 0.04) /
+    calc(var(--lw) * 0.003) calc(var(--lw) * 0.003) calc(var(--lw) * 0.022) calc(var(--lw) * 0.022);
+  background: linear-gradient(#fbfbfc, #dfe0e4 30%, #b9bbc0 75%, #8f9196);
+  box-shadow:
+    0 20px 24px -16px rgba(0, 0, 0, 0.5),
+    0 2px 3px -1px rgba(0, 0, 0, 0.3);
+}
+.dv-base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--lw) * 0.085);
+  right: calc(var(--lw) * 0.085);
+  height: calc(var(--lw) * 0.004);
+  background: linear-gradient(#2a2b2e, #6b6d72);
 }
 .dv-base::after {
   content: "";
   position: absolute;
   top: 0;
-  left: 43%;
-  right: 43%;
-  height: 40%;
+  left: 44%;
+  right: 44%;
+  height: 42%;
   border-radius: 0 0 calc(var(--lw) * 0.01) calc(var(--lw) * 0.01);
-  background: linear-gradient(#a9aab0, #c3c4c9);
+  background: linear-gradient(#a9abb0, #d4d5d9);
 }
-/* Phone: slim bezel, metal rim, island and a side button */
+/* Phone: thin bezel, flat titanium rim, punch-hole camera, buttons on the right */
 .dv-ph {
   --top: max(11cqh, 3.4rem);
   --pw: min(28cqw, calc((100cqh - var(--top) - 6cqh) / 2.3));
@@ -123,14 +136,17 @@
   top: var(--top);
   width: var(--pw);
   aspect-ratio: 420 / 909;
-  padding: calc(var(--pw) * 0.03);
-  border-radius: calc(var(--pw) * 0.18);
-  background: #0a0a0b;
+  padding: calc(var(--pw) * 0.022);
+  border: calc(var(--pw) * 0.012) solid transparent;
+  border-radius: calc(var(--pw) * 0.07);
+  background:
+    linear-gradient(#030303, #030303) padding-box,
+    linear-gradient(90deg, #8b8d93, #d9dade 12%, #a8aab0 50%, #d9dade 88%, #8b8d93) border-box;
   box-shadow:
-    inset 0 0 0 calc(var(--pw) * 0.009) #4a4a4f,
-    inset 0 0 0 calc(var(--pw) * 0.016) #141416,
-    0 0 0 1px rgba(0, 0, 0, 0.3),
-    0 26px 44px -20px rgba(0, 0, 0, 0.5);
+    inset 0 0 0 calc(var(--pw) * 0.003) #1a1a1c,
+    0 0 0 0.5px rgba(0, 0, 0, 0.45),
+    0 34px 54px -24px rgba(0, 0, 0, 0.55),
+    0 10px 16px -10px rgba(0, 0, 0, 0.35);
   transform: translateX(-50%);
   transform-origin: 50% 100%;
 }
@@ -138,25 +154,27 @@
   content: "";
   position: absolute;
   z-index: 1;
-  top: calc(var(--pw) * 0.06);
-  left: 35%;
-  right: 35%;
-  height: calc(var(--pw) * 0.075);
-  border-radius: 99px;
-  background: #000;
+  top: calc(var(--pw) * 0.05);
+  left: 50%;
+  width: calc(var(--pw) * 0.036);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #1b2233 0 30%, #000 45%);
+  box-shadow: 0 0 0 calc(var(--pw) * 0.004) rgba(0, 0, 0, 0.85);
+  transform: translateX(-50%);
 }
 .dv-ph::after {
   content: "";
   position: absolute;
-  top: 26%;
-  right: calc(var(--pw) * -0.012);
-  width: calc(var(--pw) * 0.014);
-  height: 11%;
-  border-radius: 0 3px 3px 0;
-  background: #3a3a3e;
+  top: 20%;
+  right: calc(var(--pw) * -0.024);
+  width: calc(var(--pw) * 0.013);
+  height: 26%;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(#b9bbc0 0 44%, transparent 44% 58%, #b9bbc0 58%);
 }
 .dv-ph img {
-  border-radius: calc(var(--pw) * 0.15);
+  border-radius: calc(var(--pw) * 0.045);
 }
 /* Wide, short pictures: the buttons sit in the corners, so the frames can start higher */
 @container (min-aspect-ratio: 2 / 1) {
