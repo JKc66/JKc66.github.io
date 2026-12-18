@@ -133,10 +133,6 @@
 }
 
 .jobs .org.mono {
-  font-family: var(--serif);
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
   color: var(--ink);
   background: linear-gradient(160deg, var(--g-hi, rgba(255, 255, 255, 0.7)), var(--g-lo, rgba(255, 255, 255, 0.25)));
   border: 1px solid var(--line, rgba(127, 127, 127, 0.25));
@@ -145,4 +141,13 @@
   backdrop-filter: blur(10px);
   display: grid;
   place-items: center;
+}
+.jobs .org .org-ic {
+  width: 1.55rem;
+  height: 1.55rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

@@ -393,6 +393,9 @@ main {
     color-mix(in srgb, var(--paper) 25%, transparent)
   );
 }
+.bar .btn.solid:not(.ing) .b-pc {
+  display: none;
+}
 .bar .btn.solid.ing .b-pc {
   opacity: 1;
   margin-inline-start: auto;
