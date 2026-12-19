@@ -332,125 +332,82 @@ main {
   );
   border-color: color-mix(in srgb, var(--ink) 60%, transparent);
 }
+/* Download button: icon slot and progress ring (starts at the top; clockwise, counter-clockwise in Arabic) */
 .bar .b-ic {
   position: relative;
   display: grid;
+  place-items: center;
   width: 18px;
   height: 18px;
   flex: none;
+  transition:
+    width 0.25s,
+    height 0.25s;
+}
+.bar .b-ic > * {
+  grid-area: 1 / 1;
 }
 .bar .b-ic .ic {
-  grid-area: 1 / 1;
   width: 18px;
   height: 18px;
+  stroke-width: 1.9;
+  transition:
+    opacity 0.2s,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bar .ring {
+  width: 22px;
+  height: 22px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.9;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.2s,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bar .r-g {
+  transform: rotate(-90deg);
+  transform-origin: 12px 12px;
+}
+[dir="rtl"] .bar .r-g {
+  transform: rotate(-90deg) scaleY(-1);
+}
+.bar .r-bg {
+  stroke-width: 2.6;
+  opacity: 0.22;
+}
+.bar .r-fg {
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--p, 0) * 100);
+}
+.bar .r-ok {
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition:
-    opacity 0.25s,
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.35s 0.1s ease-out;
 }
-.bar .i-ok,
+.bar .ok .r-ok {
+  stroke-dashoffset: 0;
+}
+.bar .ok .r-bg {
+  opacity: 0.35;
+}
 .bar .b-pc,
-.bar .b-fill {
-  opacity: 0;
-}
-.bar .i-ok {
-  transform: scale(0.5);
-}
-.bar .b-pc {
-  font:
-    600 0.78rem / 1 ui-monospace,
-    SFMono-Regular,
-    Menlo,
-    monospace;
-  font-variant-numeric: tabular-nums;
-}
+.bar .b-sz,
+.bar .b-left,
+.bar .b-meta,
 .bar .b-short {
   display: none;
 }
-.bar .btn.solid .b-fill {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 1;
-  transform-origin: left;
-  transform: scaleX(var(--p, 0));
-  background: color-mix(in srgb, var(--ink) 16%, transparent);
-  box-shadow: inset 0 -3px 0 var(--ink);
-  transition: transform 0.08s linear;
+.bar bdi,
+.dl-card bdi {
+  font-variant-numeric: tabular-nums;
 }
-[dir="rtl"] .bar .btn.solid .b-fill {
-  transform-origin: right;
-}
-.bar .btn.solid.ing {
-  color: var(--ink);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--paper) 55%, transparent),
-    color-mix(in srgb, var(--paper) 25%, transparent)
-  );
-}
-.bar .btn.solid:not(.ing) .b-pc {
-  display: none;
-}
-.bar .btn.solid.ing .b-pc {
-  opacity: 1;
-  margin-inline-start: auto;
-  padding-inline-start: 0.4rem;
-}
-.bar .btn.solid.ing .i-dl {
-  animation: dl-bob 0.7s ease-in-out infinite;
-}
-.bar .btn.solid.ok {
-  color: var(--ink);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--paper) 78%, transparent),
-    color-mix(in srgb, var(--paper) 40%, transparent)
-  );
-  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
-}
-.bar .btn.solid.ok .b-ic {
-  width: 22px;
-  height: 22px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--ink);
-}
-.bar .btn.solid.ok .i-ok {
-  place-self: center;
-  width: 13px;
-  height: 13px;
-  color: var(--canvas);
-  stroke-width: 2.6;
-}
-.bar .btn.solid.ok .b-fill {
-  opacity: 0;
-}
-.bar .btn.solid.ok .i-dl {
-  opacity: 0;
-}
-.bar .btn.solid.ok .i-ok {
-  opacity: 1;
-  transform: none;
-}
-@keyframes dl-bob {
-  50% {
-    transform: translateY(3px);
-  }
-}
-.vh {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-/* Phones: compact buttons; the download button shows PDF, then the percent, then a tick */
 @media (max-width: 600px) {
   .bar .btn {
     min-height: 40px;
@@ -466,19 +423,165 @@ main {
   .bar .btn.solid .b-tx {
     display: none;
   }
-  .bar .btn.solid .b-short {
+  .bar .btn.solid:not(.ing, .ok) .b-short {
     display: inline;
   }
-  .bar .btn.solid.ing .b-short,
-  .bar .btn.solid.ok .b-short {
-    display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar .btn.solid,
+  .bar .btn.solid *,
+  .dl-card,
+  .dl-card * {
+    transition: none !important;
   }
-  .bar .btn.solid.ing .b-pc {
-    margin: 0;
-    padding: 0;
-  }
-  .bar .btn.solid.ing,
-  .bar .btn.solid.ok {
-    justify-content: center;
+}
+
+/* Downloads card: the button keeps its size and shows a ring; a card under the bar gives the file, percent and sizes */
+.bar .btn.solid.ing .i-dl,
+.bar .btn.solid.ok .i-dl {
+  opacity: 0;
+  transform: scale(0.5);
+}
+.bar .btn.solid.ing .b-ic,
+.bar .btn.solid.ok .b-ic {
+  width: 22px;
+  height: 22px;
+}
+.bar .btn.solid.ing .ring,
+.bar .btn.solid.ok .ring {
+  opacity: 1;
+  transform: none;
+}
+.dl-card {
+  position: fixed;
+  z-index: 6;
+  top: 3.6rem;
+  inset-inline-end: var(--pad);
+  width: min(330px, calc(100vw - 1.2rem));
+  padding: 0.85rem 0.95rem 0.75rem;
+  border-radius: 14px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--g-hi),
+    0 20px 44px -20px rgb(0 0 0 / 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top right;
+  transition:
+    opacity 0.25s,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+[dir="rtl"] .dl-card {
+  transform-origin: top left;
+}
+.dl-card.show {
+  opacity: 1;
+  transform: none;
+}
+.c-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.c-file {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 36px;
+  flex: none;
+}
+.c-file svg {
+  width: 30px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+.c-file b {
+  position: absolute;
+  bottom: 6px;
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--canvas);
+  font:
+    700 0.52rem / 1.2 "DM Sans",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.03em;
+}
+.c-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.c-pc {
+  font:
+    700 1.3rem / 1 "DM Sans",
+    Arial,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.c-ok {
+  display: none;
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.c-ok circle {
+  fill: var(--ink);
+}
+.c-ok path {
+  fill: none;
+  stroke: var(--canvas);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dl-card.ok .c-pc {
+  display: none;
+}
+.dl-card.ok .c-ok {
+  display: block;
+}
+.c-bar {
+  height: 6px;
+  margin: 0.7rem 0 0.5rem;
+  border-radius: 99px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+.c-bar i {
+  display: block;
+  height: 100%;
+  width: calc(var(--p, 0) * 100%);
+  border-radius: inherit;
+  background: var(--ink);
+}
+.c-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  .dl-card {
+    top: 3.35rem;
+    inset-inline: 0.6rem;
+    width: auto;
   }
 }

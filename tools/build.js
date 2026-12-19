@@ -161,6 +161,13 @@ export async function buildSite() {
       '<script id="js">',
       relPath,
     );
+    // The CV download button falls back to this size when the server sends no usable Content-Length
+    if (isCv) {
+      const pdf = html.match(/<a class="btn solid" href="\/(cv(?:-ar)?\.pdf)/)?.[1];
+      if (!pdf) throw new Error(`Missing CV download link in ${relPath}`);
+      const size = statSync(join(STATIC_DIR, pdf)).size;
+      html = html.replace('<a class="btn solid"', `<a class="btn solid" data-size="${size}"`);
+    }
 
     if (!isCv) {
       html = replaceRequired(
