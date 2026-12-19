@@ -1,6 +1,7 @@
 // Live Chrome Web Store numbers for elements marked data-stats="<key>".
 // The deploy workflow sets LIVE_STATS=1. Anywhere else, or if the store can't be read,
 // the page keeps the floor written in its HTML (for example "300+ users").
+// Live user counts are also shown as a floor, rounded down to the hundred.
 
 export const STORE_ITEMS = {
   iu: "https://chromewebstore.google.com/detail/iu-table-organizer/oopkbojbjpdehknlnajbgedjjgafjbec",
@@ -38,13 +39,19 @@ export async function fetchStoreStats() {
   return out;
 }
 
+// Round a count down to the nearest hundred with a "+", so the page says "300+" and not "355".
+export function floorPlus(n) {
+  if (n < 100) return String(n);
+  return `${(Math.floor(n / 100) * 100).toLocaleString("en-US")}+`;
+}
+
 // Swap the numbers inside each data-stats element, in order: users, rating, number of ratings.
 export function applyStoreStats(html, stats) {
   const marked = /(<(\w+)[^>]*\sdata-stats="(\w+)"[^>]*>)([\s\S]*?)(<\/\2>)/g;
   return html.replace(marked, (all, open, _tag, key, body, close) => {
     const s = stats[key];
     if (!s) return all;
-    const values = [s.users.toLocaleString("en-US"), s.rating, String(s.ratings)];
+    const values = [floorPlus(s.users), s.rating, String(s.ratings)];
     let i = 0;
     const next = body.replace(/\d[\d,.]*\+?/g, (m) => (i < values.length ? values[i++] : m));
     return `${open}${next}${close}`;

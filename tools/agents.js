@@ -179,7 +179,7 @@ export function profileFrom(html) {
   return {
     name: person.name,
     alternateNames: person.alternateName ?? [],
-    headline: person.jobTitle,
+    headline: html.match(/<title>[^,<]*,\s*([^<]+)<\/title>/)?.[1].trim() ?? person.jobTitle,
     summary: person.description,
     location: "Saudi Arabia",
     worksFor: person.worksFor?.name,

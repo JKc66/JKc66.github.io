@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { applyStoreStats, parseStoreStats } from "./store-stats.js";
+import { applyStoreStats, floorPlus, parseStoreStats } from "./store-stats.js";
 
 test("reads users and rating from Chrome Web Store text", () => {
   const page =
@@ -12,6 +12,12 @@ test("reads users and rating from Chrome Web Store text", () => {
 test("swaps numbers only inside data-stats elements", () => {
   const html = '<p>12 apps</p><p class="role" data-stats="iu"><b>300+ users</b> · 5.0 stars from 3 ratings</p>';
   const out = applyStoreStats(html, { iu: { users: 1333, rating: "4.8", ratings: 12 } });
-  expect(out).toBe('<p>12 apps</p><p class="role" data-stats="iu"><b>1,333 users</b> · 4.8 stars from 12 ratings</p>');
+  expect(out).toBe('<p>12 apps</p><p class="role" data-stats="iu"><b>1,300+ users</b> · 4.8 stars from 12 ratings</p>');
   expect(applyStoreStats(html, {})).toBe(html);
+});
+
+test("shows user counts as a floor", () => {
+  expect(floorPlus(355)).toBe("300+");
+  expect(floorPlus(1333)).toBe("1,300+");
+  expect(floorPlus(42)).toBe("42");
 });

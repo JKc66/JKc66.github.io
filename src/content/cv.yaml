@@ -22,8 +22,8 @@ cv:
         end_date: present
         highlights:
           - 'Sole engineer for a 20+ year Jeddah brassware business; built and run 7 systems: [website](https://alshhbaa.com), [store](https://shop.alshhbaa.com), warehouse/inventory, ERP, API/MCP, status page, backups.'
-          - 'Built store and 2-branch inventory used by 5 real staff: 932 SKUs (442 published), 858 stock movements, and first online paid orders.'
-          - 'Built ERP for 142 quotes, 11 suppliers, and 18 supplier orders; cut quote prep from ~30 min manual to 3–5 min (~59 hours saved, estimate).'
+          - 'Built store and 2-branch inventory used by 5 real staff: 900+ SKUs (400+ published), 850+ stock movements, and first online paid orders.'
+          - 'Built ERP for 140+ quotes, 10+ suppliers, and 15+ supplier orders; cut quote prep from ~30 min manual to 3–5 min (~59 hours saved, estimate).'
           - 'Shipped public REST API & 3 MCP servers (14 tools) for AI agents; 99.96% uptime over 91 days. [Case study](https://jawadk.me/work/alshhbaa/)'
 
       - company: 'Self-Directed'
@@ -83,7 +83,7 @@ cv:
           - 'Rebuilt in Dec 2026 (FastAPI, SolidJS), with image processing in place of an LLM step. [Demo](https://circuitvision.jawadk.me), [Case study](https://jawadk.me/work/circuitvision/)'
       - name: '**Glide, Chrome extensions & agent skills**'
         highlights:
-          - 'Glide (70 KB Android edge gestures), IU Table Organizer (326 users) & PiTEX on the Chrome Web Store, and agent skills (arabic-ui, custom-icons-skill).'
+          - 'Glide (70 KB Android edge gestures), IU Table Organizer (300+ users) & PiTEX on the Chrome Web Store, and agent skills (arabic-ui, custom-icons-skill).'
 
     awards:
       - name: '1st place, Automation Track, Industrial Hackathon 2025'
