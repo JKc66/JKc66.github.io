@@ -428,6 +428,29 @@
             >
             <figcaption>Phase 4: ngspice and CircuitJS1 on the same netlist.</figcaption>
           </figure>
+          <p>
+            The CircuitJS1 schematic used to be a generic ladder built from the netlist. It was correct, but it looked
+            nothing like the drawing, so you had to work out which resistor was which. Now each part goes
+            <strong>where it sits in the photo</strong>. Parts drawn a little crooked are straightened, parts on the
+            same wire line up, bridges stay diagonal, and wires run as straight rails. The finished schematic is checked
+            against the netlist, and if anything would connect differently the ladder is used instead. Of 90 saved
+            analyses, 89 get a layout that follows the drawing.
+          </p>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-layout-1440.3ccd837a.webp"
+              ><img
+                src="/assets/img/cv-layout-1440.3ccd837a.webp"
+                srcset="/assets/img/cv-layout-900.569fb4c9.webp 900w, /assets/img/cv-layout-1440.3ccd837a.webp 1440w"
+                sizes="min(1120px, 100vw)"
+                width="1440"
+                height="1014"
+                alt="Three hand-drawn circuits: the photo, the generic ladder CircuitJS1 used to show, and the new schematic laid out like the drawing"
+                loading="lazy"
+                decoding="async"
+              ></a
+            >
+            <figcaption>Three of the app's examples in CircuitJS1, before and after.</figcaption>
+          </figure>
 
           <h2>The product</h2>
           <div class="wide">
@@ -512,7 +535,8 @@
                       decoding="async"
                     ></span
                   ><span class="cap"
-                    ><i>04</i><span><b>Edit</b> · The circuit opens live in CircuitJS1</span></span
+                    ><i>04</i
+                    ><span><b>Edit</b> · The circuit opens live in CircuitJS1, laid out like the drawing</span></span
                   ></a
                 >
               </li>
