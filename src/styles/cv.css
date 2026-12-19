@@ -427,14 +427,6 @@ main {
     display: inline;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .bar .btn.solid,
-  .bar .btn.solid *,
-  .dl-card,
-  .dl-card * {
-    transition: none !important;
-  }
-}
 
 /* Downloads card: the button keeps its size and shows a ring; a card under the bar gives the file, percent and sizes */
 .bar .btn.solid.ing .i-dl,
