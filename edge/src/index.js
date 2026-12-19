@@ -36,6 +36,8 @@ const CORS = {
   "access-control-expose-headers": "mcp-protocol-version, x-markdown-tokens, link",
 };
 const MCP_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
+const MAX_MCP_BATCH = 20;
+const MAX_MCP_BYTES = 64 * 1024;
 
 // ---------- helpers
 
@@ -254,12 +256,18 @@ async function mcp(req) {
   if (req.method === "DELETE") return new Response(null, { status: 405, headers: CORS });
   let body;
   try {
-    body = await req.json();
+    const raw = await req.text();
+    if (raw.length > MAX_MCP_BYTES) return json(rpcError(null, -32600, "Request body too large."), 413);
+    body = JSON.parse(raw);
   } catch {
     return json(rpcError(null, -32700, "Parse error"), 400);
   }
   const headers = { "mcp-protocol-version": req.headers.get("mcp-protocol-version") || MCP_VERSIONS[0] };
   if (Array.isArray(body)) {
+    if (body.length === 0) return json(rpcError(null, -32600, "Empty batch."), 400);
+    if (body.length > MAX_MCP_BATCH) {
+      return json(rpcError(null, -32600, `Batch too large (max ${MAX_MCP_BATCH} requests).`), 400);
+    }
     const out = (await Promise.all(body.map(handleRpc))).filter(Boolean);
     return out.length ? json(out, 200, headers) : new Response(null, { status: 202, headers: CORS });
   }
