@@ -12,7 +12,7 @@ cv:
       username: 'JKc66'
   sections:
     summary:
-      - 'Electrical engineer building AI and production software end to end, from models to live apps. Earned 5 awards, including 3 first places across hackathons and Kaggle, and taught ML to 150+ students at KAUST Academy. Currently a software engineer at Alshhbaa Brassware, where I build and run its production software systems.'
+      - 'Software and AI engineer with an electrical engineering background, building AI and production software end to end, from models to live apps. Earned 5 awards, including 3 first places across hackathons and Kaggle, and taught ML to 150+ students at KAUST Academy. Currently a software engineer at Alshhbaa Brassware, where I build and run its production software systems.'
 
     experience:
       - company: 'Alshhbaa Brassware'
@@ -22,9 +22,9 @@ cv:
         end_date: present
         highlights:
           - 'Sole engineer for a 20+ year Jeddah brassware business; built and run 7 systems: [website](https://alshhbaa.com), [store](https://shop.alshhbaa.com), warehouse/inventory, ERP, API/MCP, status page, backups.'
-          - 'Built store and 2-branch inventory used by 5 real staff: 900+ SKUs (400+ published), 850+ stock movements, and first online paid orders.'
-          - 'Built ERP for 140+ quotes, 10+ suppliers, and 15+ supplier orders; cut quote prep from ~30 min manual to 3–5 min (~59 hours saved, estimate).'
-          - 'Shipped public REST API & 3 MCP servers (14 tools) for AI agents; 99.96% uptime over 91 days. [Case study](https://jawadk.me/work/alshhbaa/)'
+          - 'Built store and 2-branch inventory used daily by 5 staff: 900+ SKUs (400+ published), 850+ stock movements, and first online paid orders.'
+          - 'Built ERP for 140+ quotes, 10+ suppliers, and 15+ supplier orders; cut quote prep from ~30 min manual to 3–5 min, saving an estimated 59 hours.'
+          - 'Shipped public REST API & 3 MCP servers (14 tools) for AI agents; 99.96% uptime, Sep–Dec 2026. [Case study](https://jawadk.me/work/alshhbaa/)'
 
       - company: 'Self-Directed'
         position: 'Shipped Products'
@@ -32,8 +32,8 @@ cv:
         end_date: '2026-03'
         highlights:
           - 'WhatsRecall: shipped self-hosted WhatsApp archive retaining deleted/edited messages and media (Bun, Hono, SolidJS). [Case study](https://jawadk.me/work/whatsrecall/), [GitHub](https://github.com/JKc66/whats_recall)'
-          - 'Saqr & Quran Researcher: shipped WhatsApp AI clan assistant with live game stats, and an Arabic Quran letter-count search app.'
-          - 'Open-source contributions to Hardin Pilot (Linux security auditor), better-icons, and Open Tarteel (RTL fixes).'
+          - 'Open-source contributions to [Hardin Pilot](https://github.com/0xMesh-X/hardin-pilot) (Linux security auditor), [better-icons](https://github.com/better-auth/better-icons/pull/16), and Open Tarteel (RTL fixes).'
+          - 'Also shipped Quran Researcher, an Arabic Quran letter-count search app, and Saqr, a WhatsApp AI assistant.'
 
       - company: 'AI Center, Islamic University of Madinah'
         position: 'Student Researcher'
@@ -103,11 +103,11 @@ cv:
 
     skills:
       - label: 'AI & Data'
-        details: 'PyTorch, TensorFlow, YOLO, SAM 2, OpenCV, scikit-learn, RAG / Vector Search (FAISS), Gemini & LLM APIs'
+        details: 'PyTorch, YOLO, SAM 2, OpenCV, scikit-learn, RAG / Vector Search (FAISS), Gemini & LLM APIs'
       - label: 'Web & Backend'
-        details: 'TypeScript, Python, Node.js, Bun, PostgreSQL, SQLite, FastAPI, REST, Svelte, Astro, SolidJS, React'
-      - label: 'Infra & Testing'
-        details: 'Docker, CI/CD, Automated Testing, Hono, Linux, Cloud (Cloudflare, Oracle Cloud), MCP, Git'
+        details: 'TypeScript, Python, Node.js, Bun, Hono, PostgreSQL, SQLite, FastAPI, REST, Svelte, Astro, SolidJS, React'
+      - label: 'Infra & Tools'
+        details: 'Docker, Linux, Cloud (Cloudflare, Oracle Cloud), MCP, Git'
       - label: 'Hardware'
         details: 'Circuit design, embedded systems, ESP32 & IoT, control systems'
       - label: 'Languages'
