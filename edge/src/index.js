@@ -19,7 +19,7 @@ const DESCRIBED_BY = [
   '</sitemap.xml>; rel="sitemap"; type="application/xml"',
 ];
 // Pages this repo builds markdown for. Other paths (/CircuitVision/, /IBex_intro/ ...) are separate repos.
-const MD_PAGES = /^\/(ar\/|cv\/|developers\/|mcp\/|privacy\/|work\/([a-z0-9-]+\/)?)?$/;
+const MD_PAGES = /^\/(ar\/|cv\/(ar\/)?|developers\/|mcp\/|privacy\/|work\/([a-z0-9-]+\/)?)?$/;
 const SECURITY = {
   "strict-transport-security": "max-age=31536000",
   "x-content-type-options": "nosniff",

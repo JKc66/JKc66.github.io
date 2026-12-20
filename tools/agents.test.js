@@ -18,6 +18,7 @@ describe("agent read catalog", () => {
       "/",
       "/ar/",
       "/cv/",
+      "/cv/ar/",
       "/mcp/",
       "/privacy/",
       "/work/",

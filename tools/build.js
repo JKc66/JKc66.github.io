@@ -22,7 +22,7 @@ import { fetchSubprojectDates } from "./subproject-dates.js";
 // also moves the page's sitemap date. (Styles, scripts and the shared nav and footer don't.)
 const PAGE_SOURCES = {
   "cv/index.html": ["src/content/cv.yaml"],
-  "cv/ar/index.html": ["src/content/cv.yaml"],
+  "cv/ar/index.html": ["src/content/cv-ar.yaml"],
 };
 
 export const ROOT = process.cwd();
@@ -130,7 +130,10 @@ export async function buildSite() {
     if (date) lastmod[urlPath] = date;
   }
   Object.assign(lastmod, await fetchSubprojectDates(lastmod, ownPaths));
-  const cvText = renderCv(readFileSync(join(SRC_DIR, "content", "cv.yaml"), "utf8"));
+  const cvText = {
+    "cv/index.html": renderCv(readFileSync(join(SRC_DIR, "content", "cv.yaml"), "utf8"), "en"),
+    "cv/ar/index.html": renderCv(readFileSync(join(SRC_DIR, "content", "cv-ar.yaml"), "utf8"), "ar"),
+  };
 
   for (const srcPath of pageFiles) {
     const relPath = relative(PAGES_DIR, srcPath);
@@ -206,18 +209,18 @@ export async function buildSite() {
     html = applyStoreStats(html, storeStats);
     html = applyGithubStats(html, github, isAr ? "ar" : "en");
 
-    if (relPath === "cv/index.html") {
+    if (isCv) {
       html = replaceRequired(
         html,
         /<div class="vh" id="cv-text"><\/div>/,
-        `<div class="vh" id="cv-text">\n${cvText.html}\n</div>`,
+        `<div class="vh" id="cv-text">\n${cvText[relPath].html}\n</div>`,
         "cv-text",
         relPath,
       );
     }
 
     // Public pages get a markdown version; collected now, written after every page is known.
-    if (!is404 && relPath !== "cv/ar/index.html") {
+    if (!is404) {
       agentPages.push({ urlPath: `/${relPath.replace(/index\.html$/, "")}`, html, outPath });
       continue;
     }
@@ -235,7 +238,7 @@ export async function buildSite() {
   for (const page of agentPages) {
     const { urlPath } = page;
     const isWork = /^\/work\/[^/]+\/$/.test(urlPath);
-    const related = isWork ? workLinks : urlPath === "/cv/" ? [] : workLinks;
+    const related = isWork ? workLinks : urlPath.startsWith("/cv/") ? [] : workLinks;
     const markdown = toMarkdown(page.html, { urlPath, lastmod, related });
     const html = injectHead(page.html, urlPath, { article: isWork, home: urlPath === "/" || urlPath === "/ar/" });
     mkdirSync(dirname(page.outPath), { recursive: true });

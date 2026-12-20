@@ -42,7 +42,15 @@
   </url>
   <url>
     <loc>https://jawadk.me/cv/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawadk.me/cv/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jawadk.me/cv/ar/" />
+  </url>
+  <url>
+    <loc>https://jawadk.me/cv/ar/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawadk.me/cv/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jawadk.me/cv/ar/" />
   </url>
   <url>
     <loc>https://jawadk.me/developers/</loc>

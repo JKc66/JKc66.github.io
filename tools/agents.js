@@ -205,6 +205,7 @@ export function writeAgentFiles(buildDir, pages, { profile, today }) {
   const home = byPath["/"];
   const work = pages.filter((p) => /^\/work\/[^/]+\/$/.test(p.urlPath));
   const cv = byPath["/cv/"];
+  const cvAr = byPath["/cv/ar/"];
   const md = (p) => `${SITE}${mdUrlFor(p.urlPath)}`;
 
   // .md suffix copies, so /work/misbar.md works even without the edge Worker.
@@ -251,7 +252,7 @@ Jawad Khan (full name Jawad Khan Nawab Ali; Arabic جواد خان; handle JKc66
 
 - [Home](${md(home)}): ${home.info.description}
 - [Home in Arabic](${md(byPath["/ar/"])}): the same portfolio in Arabic.
-${cv ? `- [CV](${md(cv)}): ${cv.info.description}\n` : ""}${byPath["/work/"] ? `- [All work](${md(byPath["/work/"])}): ${byPath["/work/"].info.description}\n` : ""}
+${cv ? `- [CV](${md(cv)}): ${cv.info.description}\n` : ""}${cvAr ? `- [CV in Arabic](${md(cvAr)}): the same CV in Arabic.\n` : ""}${byPath["/work/"] ? `- [All work](${md(byPath["/work/"])}): ${byPath["/work/"].info.description}\n` : ""}
 ## Case studies
 
 ${work.map((p) => `- [${shortTitle(p.info.title)}](${md(p)}): ${p.info.description}`).join("\n")}

@@ -135,6 +135,16 @@ describe("site integrity", () => {
     expect(home).toContain('<link rel="alternate" type="text/markdown" href="https://jawadk.me/index.md">');
     expect(readFileSync(join(BUILD_DIR, "work/misbar/index.html"), "utf8")).toContain('"@type":"Article"');
 
+    // Search: every page of ours in the sitemap must be indexable, and both CVs must carry their text.
+    const sitemap = readFileSync(join(BUILD_DIR, "sitemap.xml"), "utf8");
+    const listed = [...sitemap.matchAll(/<loc>https:\/\/jawadk\.me\/([^<]*)<\/loc>/g)].map(([, p]) => `${p}index.html`);
+    for (const rel of result.pages.filter((p) => p !== "404.html")) {
+      expect(listed).toContain(rel);
+      expect(readFileSync(join(BUILD_DIR, rel), "utf8")).not.toMatch(/<meta name="robots" content="[^"]*noindex/);
+    }
+    expect(readFileSync(join(BUILD_DIR, "cv/index.html"), "utf8")).toContain("<h2>Experience</h2>");
+    expect(readFileSync(join(BUILD_DIR, "cv/ar/index.html"), "utf8")).toContain("<h2>الخبرة العملية</h2>");
+
     expect(existsSync(join(BUILD_DIR, "assets/src"))).toBe(false);
     expect(walk(PAGES_DIR).length).toBe(result.pages.length);
   });

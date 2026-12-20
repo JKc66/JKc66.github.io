@@ -1,15 +1,48 @@
-// The CV as text, from src/content/cv.yaml (copied from the Jawad_CV repo, the source of cv.pdf).
-// The /cv/ page shows the PDF; this text is its accessible equivalent and its markdown version.
+// The CV as text, from src/content/cv.yaml and cv-ar.yaml (copied from the Jawad_CV repo, the source of
+// cv.pdf and cv-ar.pdf). The /cv/ and /cv/ar/ pages show the PDF; this text is its accessible equivalent
+// and its markdown version.
 
-const month = (d) => {
-  if (!d) return "";
-  if (d === "present") return "present";
-  const [y, m] = String(d).split("-");
-  return m
-    ? new Date(Date.UTC(+y, +m - 1)).toLocaleString("en", { month: "short", year: "numeric", timeZone: "UTC" })
-    : y;
+// Section keys and wording per language. The YAML names its sections in its own language.
+const LANGS = {
+  en: {
+    keys: {
+      summary: "summary",
+      experience: "experience",
+      education: "education",
+      projects: "projects",
+      awards: "awards",
+      skills: "skills",
+    },
+    titles: {
+      summary: "Summary",
+      experience: "Experience",
+      education: "Education",
+      projects: "Projects",
+      awards: "Awards",
+      skills: "Skills",
+    },
+    comma: ", ",
+    present: "present",
+    contactMd: (cv, phone) => `Email: ${cv.email} · Phone/WhatsApp: ${phone} · Website: ${cv.website}`,
+    contactHtml: (cv, phone) => `Email ${cv.email}, phone and WhatsApp ${phone}.`,
+  },
+  ar: {
+    keys: {
+      summary: "نبذة",
+      experience: "الخبرة العملية",
+      education: "التعليم",
+      projects: "المشاريع",
+      awards: "الجوائز",
+      skills: "المهارات",
+    },
+    comma: "، ",
+    present: "الآن",
+    contactMd: (cv, phone) => `البريد: ${cv.email} · الهاتف وواتساب: ${phone} · الموقع: ${cv.website}`,
+    contactHtml: (cv, phone) => `البريد: ${cv.email}، الهاتف وواتساب: ${phone}.`,
+  },
 };
-const span = (e) => [month(e.start_date), month(e.end_date || e.date)].filter(Boolean).join(" – ");
+LANGS.ar.titles = LANGS.ar.keys;
+
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // The YAML uses markdown inline syntax: **bold** and [text](url).
 const inlineHtml = (s) =>
@@ -17,45 +50,51 @@ const inlineHtml = (s) =>
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 
-export function renderCv(yamlText) {
-  const { cv } = Bun.YAML.parse(yamlText);
-  const s = cv.sections;
-  const md = [
-    `**${cv.name}** · ${cv.headline} · ${cv.location}`,
-    "",
-    `Email: ${cv.email} · Phone/WhatsApp: ${cv.phone} · Website: ${cv.website}`,
-  ];
+export function renderCv(yamlText, lang = "en") {
+  const t = LANGS[lang];
+  const { cv, locale } = Bun.YAML.parse(yamlText);
+  const s = Object.fromEntries(Object.entries(t.keys).map(([id, key]) => [id, cv.sections[key]]));
+  for (const [id, items] of Object.entries(s)) {
+    if (!items?.length) throw new Error(`CV (${lang}): missing section "${t.keys[id]}"`);
+  }
+  const phone = cv.phone ?? cv.custom_connections.find((c) => c.fontawesome_icon === "phone").placeholder;
+
+  const month = (d) => {
+    if (!d) return "";
+    if (d === "present") return t.present;
+    const [y, m] = String(d).split("-");
+    return m ? `${locale.month_abbreviations[m - 1]} ${y}` : y;
+  };
+  const span = (e) => [month(e.start_date), month(e.end_date || e.date)].filter(Boolean).join(" – ");
+  // Some entries have no dates: no empty brackets for them.
+  const dated = (name, date) => (date ? `${name} (${date})` : name);
+
+  const md = [`**${cv.name}** · ${cv.headline} · ${cv.location}`, "", t.contactMd(cv, phone)];
   const html = [
-    `<p><strong>${esc(cv.name)}</strong>, ${esc(cv.headline)}, ${esc(cv.location)}. Email ${esc(cv.email)}, phone and WhatsApp ${esc(cv.phone)}.</p>`,
+    `<p><strong>${esc(cv.name)}</strong>${t.comma}${esc(cv.headline)}${t.comma}${esc(cv.location)}. ${esc(t.contactHtml(cv, phone))}</p>`,
   ];
 
-  const section = (title, items, line) => {
-    if (!items?.length) return;
-    md.push("", `## ${title}`);
-    html.push(`<h2>${esc(title)}</h2>`);
-    for (const it of items) {
-      const { head, bullets = [] } = line(it);
+  const section = (id, line) => {
+    md.push("", `## ${t.titles[id]}`);
+    html.push(`<h2>${esc(t.titles[id])}</h2>`);
+    for (const it of s[id]) {
+      const head = line(it);
+      const bullets = it.highlights ?? [];
       md.push("", `### ${head}`, ...bullets.map((b) => `- ${b}`));
       html.push(`<h3>${inlineHtml(head)}</h3>`);
       if (bullets.length) html.push(`<ul>${bullets.map((b) => `<li>${inlineHtml(b)}</li>`).join("")}</ul>`);
     }
   };
 
-  md.push("", "## Summary", "", ...s.summary);
-  html.push("<h2>Summary</h2>", ...s.summary.map((p) => `<p>${inlineHtml(p)}</p>`));
-  section("Experience", s.experience, (e) => ({
-    head: `${e.position}, ${e.company} (${span(e)})`,
-    bullets: e.highlights,
-  }));
-  section("Education", s.education, (e) => ({
-    head: `${e.area}, ${e.institution} (${span(e)})`,
-    bullets: e.highlights,
-  }));
-  section("Projects", s.projects, (e) => ({ head: `${e.name} (${span(e)})`, bullets: e.highlights }));
-  section("Awards", s.awards, (e) => ({ head: `${e.name} (${month(e.date)})`, bullets: e.highlights }));
-  md.push("", "## Skills", "", ...s.skills.map((k) => `- **${k.label}:** ${k.details}`));
+  md.push("", `## ${t.titles.summary}`, "", ...s.summary);
+  html.push(`<h2>${esc(t.titles.summary)}</h2>`, ...s.summary.map((p) => `<p>${inlineHtml(p)}</p>`));
+  section("experience", (e) => dated(`${e.position}${t.comma}${e.company}`, span(e)));
+  section("education", (e) => dated(`${e.area}${t.comma}${e.institution}`, span(e)));
+  section("projects", (e) => dated(e.name, span(e)));
+  section("awards", (e) => dated(e.name, month(e.date)));
+  md.push("", `## ${t.titles.skills}`, "", ...s.skills.map((k) => `- **${k.label}:** ${k.details}`));
   html.push(
-    "<h2>Skills</h2>",
+    `<h2>${esc(t.titles.skills)}</h2>`,
     `<ul>${s.skills.map((k) => `<li><strong>${esc(k.label)}:</strong> ${esc(k.details)}</li>`).join("")}</ul>`,
   );
   return { markdown: md.join("\n"), html: html.join("\n") };
