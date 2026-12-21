@@ -66,3 +66,21 @@
   unicode-bidi: isolate;
   white-space: nowrap;
 }
+[dir="rtl"] .ic:has(use[href="#i-back"]) {
+  transform: scaleX(-1);
+}
+/* Case studies: full-width figures centre from the right edge, code panels stay left to right */
+[dir="rtl"] .cs .wide {
+  margin-left: 0;
+  margin-right: 50%;
+  transform: translateX(50%);
+}
+[dir="rtl"] .cs .term,
+[dir="rtl"] .c2-req,
+[dir="rtl"] .c2-out {
+  direction: ltr;
+  text-align: left;
+}
+:root[lang="ar"] .press q:not([lang="en"]) {
+  quotes: "«" "»";
+}

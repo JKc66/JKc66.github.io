@@ -5,7 +5,7 @@ if (sw) {
     if (sw.classList.contains("on")) return;
     sw.classList.add("on");
     setTimeout(() => {
-      location.href = "/";
+      location.href = document.documentElement.lang === "ar" ? "/ar/" : "/";
     }, 1500);
   });
 }

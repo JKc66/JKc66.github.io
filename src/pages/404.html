@@ -26,6 +26,22 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preload" href="/assets/fonts/newsreader-500.5613e2fc.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/dmsans.9fea608a.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+    // GitHub Pages serves this one page for every missing address: under /ar/, show the Arabic one.
+    if (document.documentElement.lang === "en" && location.pathname.startsWith("/ar/")) {
+      document.documentElement.style.visibility = "hidden";
+      fetch("/ar/404.html")
+        .then((r) => (r.ok ? r.text() : Promise.reject()))
+        .then((h) => {
+          document.open();
+          document.write(h);
+          document.close();
+        })
+        .catch(() => {
+          document.documentElement.style.visibility = "";
+        });
+    }
+    </script>
     <script id="theme-init"></script>
     <style id="css"></style>
     <style id="p404"></style>

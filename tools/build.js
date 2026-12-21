@@ -86,6 +86,37 @@ function replaceRequired(html, re, replacement, label, page) {
   return html.replace(re, () => replacement);
 }
 
+// The same page in the other language: /x/ <-> /ar/x/, and the CV's own pair /cv/ <-> /cv/ar/.
+export function translationOf(urlPath) {
+  if (urlPath === "/cv/") return "/cv/ar/";
+  if (urlPath === "/cv/ar/") return "/cv/";
+  // A missing page has no translation: its switch goes to the other home page.
+  if (urlPath === "/404.html") return "/ar/";
+  if (urlPath === "/ar/404.html") return "/";
+  return urlPath.startsWith("/ar/") ? urlPath.slice(3) : `/ar${urlPath}`;
+}
+
+// Point the nav's language link at this page's translation, and add hreflang links to the head.
+export function linkTranslation(html, urlPath, ownPages) {
+  const other = translationOf(urlPath);
+  if (!ownPages.has(other)) return html;
+  const isAr = urlPath.startsWith("/ar/") || urlPath === "/cv/ar/";
+  const [en, ar] = isAr ? [other, urlPath] : [urlPath, other];
+  html = html.replace(/(<a class="lang" href=")[^"]*(")/, `$1${other}$2`);
+  if (!/<link rel="alternate" hreflang=/.test(html) && !urlPath.endsWith("404.html")) {
+    const links = [
+      `<link rel="alternate" hreflang="en" href="https://jawadk.me${en}">`,
+      `<link rel="alternate" hreflang="ar" href="https://jawadk.me${ar}">`,
+      `<link rel="alternate" hreflang="x-default" href="https://jawadk.me${en}">`,
+    ];
+    html = html.replace(
+      /(\n(\s*)<link rel="canonical"[^>]*>)/,
+      (_m, line, pad) => `${line}\n${pad}${links.join(`\n${pad}`)}`,
+    );
+  }
+  return html;
+}
+
 export async function buildSite() {
   const [mainCss, css404, cvCss, themeInitJs, mainJs, js404, cvJs] = await Promise.all([
     bundleCss(join(STYLES_DIR, "main.css")),
@@ -112,6 +143,7 @@ export async function buildSite() {
     .filter((file) => file.endsWith(".html"))
     .sort();
 
+  const ownPages = new Set(pageFiles.map((f) => `/${relative(PAGES_DIR, f).replace(/index\.html$/, "")}`));
   const agentPages = [];
   // lastmod: the last git commit that touched each page's source (or the content it is built from);
   // for subprojects, the last commit to the folder their repo publishes (see subproject-dates.js);
@@ -139,7 +171,7 @@ export async function buildSite() {
     const relPath = relative(PAGES_DIR, srcPath);
     const outPath = join(BUILD_DIR, relPath);
     const isCv = relPath === "cv/index.html" || relPath === "cv/ar/index.html";
-    const is404 = relPath === "404.html";
+    const is404 = relPath === "404.html" || relPath === "ar/404.html";
     const isAr = relPath.startsWith("ar/");
 
     let html = readFileSync(srcPath, "utf8");
@@ -206,6 +238,9 @@ export async function buildSite() {
       );
     }
 
+    // The language switch opens the same page in the other language, and search engines get the pair.
+    if (!isCv) html = linkTranslation(html, `/${relPath.replace(/index\.html$/, "")}`, ownPages);
+
     html = applyStoreStats(html, storeStats);
     html = applyGithubStats(html, github, isAr ? "ar" : "en");
 
@@ -229,16 +264,20 @@ export async function buildSite() {
     writeFileSync(outPath, html);
   }
 
-  const workLinks = agentPages
-    .filter((p) => /^\/work\/[^/]+\/$/.test(p.urlPath))
-    .map((p) => ({
-      title: pageInfo(p.html).title.replace(/(?: case study)?, Jawad Khan$/, ""),
-      url: `https://jawadk.me${p.urlPath}`,
-    }));
+  const workLinksFor = (re, suffix) =>
+    agentPages
+      .filter((p) => re.test(p.urlPath))
+      .map((p) => ({
+        title: pageInfo(p.html).title.replace(suffix, ""),
+        url: `https://jawadk.me${p.urlPath}`,
+      }));
+  const workLinks = workLinksFor(/^\/work\/[^/]+\/$/, /(?: case study)?, Jawad Khan$/);
+  const workLinksAr = workLinksFor(/^\/ar\/work\/[^/]+\/$/, /^دراسة حالة |، جواد خان$/g);
   for (const page of agentPages) {
     const { urlPath } = page;
-    const isWork = /^\/work\/[^/]+\/$/.test(urlPath);
-    const related = isWork ? workLinks : urlPath.startsWith("/cv/") ? [] : workLinks;
+    const isAr = urlPath.startsWith("/ar/");
+    const isWork = /^\/(?:ar\/)?work\/[^/]+\/$/.test(urlPath);
+    const related = urlPath.startsWith("/cv/") ? [] : isAr ? workLinksAr : workLinks;
     const markdown = toMarkdown(page.html, { urlPath, lastmod, related });
     const html = injectHead(page.html, urlPath, { article: isWork, home: urlPath === "/" || urlPath === "/ar/" });
     mkdirSync(dirname(page.outPath), { recursive: true });

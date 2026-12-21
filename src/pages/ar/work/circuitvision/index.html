@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>دراسة حالة CircuitVision، جواد خان</title>
+    <meta
+      name="description"
+      content="كيف يحوّل CircuitVision صورة دائرة كهربائية، ولو كانت مرسومة باليد، إلى قائمة توصيلات SPICE: كشف المكونات بـ YOLOv11، وتقطيع الأسلاك بـ SAM 2، وقراءة القيم بـ Gemini، ثم المحاكاة."
+    >
+    <meta name="author" content="Jawad Khan">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://jawadk.me/ar/work/circuitvision/">
+    <meta property="og:locale" content="ar_SA">
+    <meta property="og:site_name" content="Jawad Khan">
+    <meta property="og:title" content="CircuitVision: من صورة الدائرة إلى المحاكاة">
+    <meta
+      property="og:description"
+      content="كيف يحوّل CircuitVision صورة دائرة كهربائية، ولو كانت مرسومة باليد، إلى قائمة توصيلات SPICE: كشف المكونات بـ YOLOv11، وتقطيع الأسلاك بـ SAM 2، وقراءة القيم بـ Gemini، ثم المحاكاة."
+    >
+    <meta property="og:image" content="https://jawadk.me/assets/og-circuitvision-ar.jpg?v=15">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://jawadk.me/assets/og-circuitvision-ar.jpg?v=15">
+    <link rel="canonical" href="https://jawadk.me/ar/work/circuitvision/">
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preload" href="/assets/fonts/newsreader-500.5613e2fc.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/dmsans.9fea608a.woff2" as="font" type="font/woff2" crossorigin>
+    <script id="theme-init"></script>
+    <style id="css"></style>
+    <script defer data-site="qasz2g69" data-domain="jawadk.me" src="https://analytics.jawadk.me/piqo.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">تخطٍّ إلى المحتوى</a>
+    <svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24">
+          <path d="M6 2h8l5 5v15H6z" />
+          <path d="M14 2v5h5M9 13h7M9 17h5" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
+      </defs>
+    </svg>
+    <header class="nav"></header>
+    <main id="main">
+      <section class="cs-hero">
+        <div class="cs">
+          <a class="crumb" href="/ar/work/"
+            ><svg class="ic" aria-hidden="true"><use href="#i-back" /></svg>كل الأعمال</a
+          >
+          <h1>CircuitVision</h1>
+          <p class="dek">
+            تُدخل صورة دائرة، فتخرج لك قائمة توصيلات SPICE جاهزة للمحاكاة، حتى لو رُسمت الدائرة باليد على ورقة.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>السياق</dt>
+              <dd>
+                مشروع التخرّج، الجامعة الإسلامية بالمدينة المنورة، من أغسطس 2024 إلى مايو 2025. أُعيد بناؤه في ديسمبر
+                2026.
+              </dd>
+            </div>
+            <div>
+              <dt>دوري</dt>
+              <dd>كل ما يحيط بالنماذج: مسار المعالجة وقائمة التوصيلات والمحاكاة وتطبيق الويب والاستضافة</dd>
+            </div>
+            <div>
+              <dt>الفريق</dt>
+              <dd>
+                فريق مشروع التخرّج مع <a href="https://mahmoud-sameh.me/">محمود سامح</a> (<a
+                  href="https://www.linkedin.com/in/mah-sam"
+                  >LinkedIn</a
+                >، <a href="https://github.com/mah-sam">GitHub</a>)، وقد تولّى النماذج (YOLOv11 وSAM 2)
+              </dd>
+            </div>
+            <div>
+              <dt>التقنيات</dt>
+              <dd>Python، PyTorch، YOLOv11، SAM 2، OpenCV، Gemini، FastAPI، SolidJS، ngspice، CircuitJS1</dd>
+            </div>
+            <div>
+              <dt>النتيجة</dt>
+              <dd>الفوز في هاكاثون الذكاء الاصطناعي بالجامعة الإسلامية، نوفمبر 2024</dd>
+            </div>
+            <div>
+              <dt>الروابط</dt>
+              <dd>
+                <a href="https://circuitvision.jawadk.me">العرض المباشر</a> ·
+                <a href="https://github.com/JKc66/CircuitVision">الشيفرة على GitHub</a> ·
+                <a href="https://jawadk.me/CircuitVision/">صفحة المشروع</a> ·
+                <a href="https://www.kaggle.com/code/mah01sam/yolov11-training-and-project-pipeline">دفتر YOLOv11</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="band">
+        <article class="cs">
+          <h2>المشكلة</h2>
+          <p>
+            لتحاكي دائرة، عليك أولًا أن تعيد كتابتها: كل مكوّن وكل قيمة وكل وصلة، يدويًا، في قائمة توصيلات SPICE. والعمل
+            بطيء، وعقدة واحدة خاطئة تُفسد النتيجة كلها. ويفعل الطلاب والمهندسون هذا مرارًا لدوائر موجودة أصلًا في رسم أو
+            شكل في كتاب أو صورة سبّورة.
+          </p>
+          <p>
+            أردنا أن يكون الرسم نفسه هو المُدخل. وهذا يعني قراءة صور حقيقية غير مرتّبة: خطوط مرسومة باليد، وإضاءة متفاوتة،
+            وأنماط رموز مختلفة، وقيم مكتوبة نصًا بجوار كل مكوّن.
+          </p>
+
+          <h2>طريقة العمل</h2>
+          <p>لا يُتقن نموذج واحد هذا كله، فيربط CircuitVision أربع مراحل، تضيّق كلٌّ منها المشكلة على التي تليها.</p>
+
+          <h3>1. إيجاد المكونات</h3>
+          <p>
+            يجد نموذج <strong>YOLOv11</strong> كل مكوّن ويحيطه بمربع. ضُبط على دوائر مرسومة باليد من مجموعة بيانات CGHD
+            وصور لمكونات المخططات، مع توسيع البيانات، وبلغ <strong>mAP50 بقيمة 0.93</strong>. وفي CGHD رموز
+            <strong>IEEE/ANSI وIEC/DIN</strong> كلاهما، فيقرأ النموذج المعيارين: المقاومة المتعرّجة والمقاومة المستطيلة
+            كلتاهما مقاومة. وتُحذف المربعات المكررة المتداخلة بالكبت غير الأقصى بحسب الثقة. وتُعدَّل صور الجوال أولًا لتستقيم
+            وفق بيانات EXIF. ثم تُقصّ الصورة على مجموعة المكونات الرئيسية، مع توسيع القص لتبقى تسميات القيم القريبة داخله،
+            وتُنقل المربعات كلها إلى الصورة المقصوصة.
+          </p>
+          <div class="wide">
+            <ol class="panels">
+              <li>
+                <a href="/assets/img/cv-p1-input-980.c2603ddd.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-p1-input-980.c2603ddd.webp"
+                      srcset="
+                        /assets/img/cv-p1-input-520.9d922726.webp 520w,
+                        /assets/img/cv-p1-input-980.c2603ddd.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="737"
+                      alt="صور دوائر يستقبلها CircuitVision: رسم سريع، ودائرة على ورق أصفر، ومسألة من كتاب، ونسخة مائلة إلى الخضرة"
+                      loading="lazy"
+                      decoding="async"
+                    ></span
+                  ><span class="cap"
+                    ><i>01</i><span><b>المُدخل</b> · صور ومسح ضوئي، مرتّبة أو مرسومة باليد</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-p1-detect-980.45f4ba6e.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-p1-detect-980.45f4ba6e.webp"
+                      srcset="
+                        /assets/img/cv-p1-detect-520.6c784db6.webp 520w,
+                        /assets/img/cv-p1-detect-980.45f4ba6e.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="747"
+                      alt="الدوائر نفسها وعليها مربعات YOLOv11 حول كل مكوّن ووصلة وتسمية نصية"
+                      loading="lazy"
+                      decoding="async"
+                    ></span
+                  ><span class="cap"
+                    ><i>02</i><span><b>الكشف</b> · يحيط YOLOv11 كل مكوّن ووصلة وتسمية بمربع</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-p1-crop-980.8e3493cf.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-p1-crop-980.8e3493cf.webp"
+                      srcset="
+                        /assets/img/cv-p1-crop-520.d4f2315b.webp 520w,
+                        /assets/img/cv-p1-crop-980.8e3493cf.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="745"
+                      alt="مناطق مكتشفة مقصوصة من الدوائر للمرحلة التالية"
+                      loading="lazy"
+                      decoding="async"
+                    ></span
+                  ><span class="cap"
+                    ><i>03</i><span><b>القص</b> · تُقتطع كل منطقة ليقرأها النموذج التالي</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-p1-direction-980.fa165afc.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-p1-direction-980.fa165afc.webp"
+                      srcset="
+                        /assets/img/cv-p1-direction-520.bd5e397a.webp 520w,
+                        /assets/img/cv-p1-direction-980.fa165afc.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="745"
+                      alt="مصدران مرسومان باليد: في الرسم، ثم مستقيمين، ثم تقاطع + والسهم اللذان وجدتهما معالجة الصور"
+                      loading="lazy"
+                      decoding="async"
+                    ></span
+                  ><span class="cap"
+                    ><i>04</i><span><b>الاتجاه</b> · إشارة + أو السهم، تُقرأ من البكسلات</span></span
+                  ></a
+                >
+              </li>
+            </ol>
+          </div>
+
+          <figure class="fig wide">
+            <a href="/assets/img/cv-phase1-1600.42c86a8c.webp"
+              ><img
+                src="/assets/img/cv-phase1-1600.42c86a8c.webp"
+                srcset="/assets/img/cv-phase1-900.c14daf48.webp 900w, /assets/img/cv-phase1-1600.42c86a8c.webp 1600w"
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="579"
+                alt="المرحلة الأولى في أربع خطوات: الصورة، ومربعات YOLOv11 على كل مكوّن وتسمية، ونافذة القص حول الدائرة، والصورة المقصوصة بمربعاتها"
+                loading="lazy"
+                decoding="async"
+              ></a
+            >
+            <figcaption>
+              المرحلة الأولى: الصورة والكشف ونافذة القص والصورة المقصوصة، من تشغيل فعلي لمثال الدائرة المرسومة باليد.
+            </figcaption>
+          </figure>
+
+          <h3>2. تتبّع الأسلاك</h3>
+          <p>
+            تُقصّ الصورة على المساحة التي تغطيها المكونات، فيزول تشويش الخلفية. ثم يُخرج نموذج
+            <strong>SAM 2</strong> المضبوط قناعًا للمسارات الموصلة. ولم يُضبط إلا على 267 خريطة تقطيع من CGHD، فبلغ
+            <strong>دقة 98.7% على مستوى البكسل</strong>.
+          </p>
+          <p>
+            وبعد اقتطاع مساحات المكونات من القناع، تحدّد خوارزمية عقد مخصّصة، فيها كاشف زوايا يعمل على البكسلات، أيَّ مكوّن
+            يتصل بأيّ مكوّن.
+          </p>
+          <p>
+            كانت الأسلاك المتقاطعة بلا نقطة أصعب الحالات. فهي في قناع الأسلاك كتلة واحدة، فيصير السلكان عقدة واحدة وتسقط
+            مكونات من قائمة التوصيلات. وYOLO يحيط التقاطعات بمربعات أيضًا، فاستفدتُ من ذلك: إذا دخلت مربعَ التقاطع أربعةُ
+            أسلاك بالضبط، اقتُطع المربع من القناع ووُصل كل سلكين متقابلين من جديد، فيحتفظ كل سلك بعقدته. والنقطة على
+            التقاطع تعني أن السلكين متصلان حقًا، وإذا خلّف الفصل سلكًا يصل إلى أقل من مكوّنين أُلغي الفصل. قبل هذا الإصلاح
+            خرجت <strong>صور الاختبار السبع</strong> ذات التقاطعات كلها خاطئة، وبعده صحّت السبع كلها. وما زال YOLO يفوته
+            بعض التقاطعات، وهذا حدٌّ أذكره صراحة.
+          </p>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-crossings-1600.945f1f38.webp"
+              ><img
+                src="/assets/img/cv-crossings-1600.945f1f38.webp"
+                srcset="
+                  /assets/img/cv-crossings-900.98dd8899.webp   900w,
+                  /assets/img/cv-crossings-1600.945f1f38.webp 1600w
+                "
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="834"
+                alt="قنطرتا تقويم مرسومتان باليد. قبل الإصلاح تشترك الأسلاك المتقاطعة في لون واحد فهي عقدة واحدة، وبعده يحتفظ كل سلك بلونه"
+                loading="lazy"
+                decoding="async"
+              ></a
+            >
+            <figcaption>
+              كل لون عقدة واحدة. قبل: اندمجت الأسلاك المتقاطعة وسقطت مكونات. بعد: بقيت منفصلة. الصور:
+              <a href="https://zenodo.org/records/17469897">CGHD v16</a>، برخصة CC BY 4.0.
+            </figcaption>
+          </figure>
+          <p>
+            يعرض التطبيق هذا لكل صورة: كل تقاطع وجده YOLO، والأسلاك الأربعة الداخلة في مربعه، والعقد بعد الفصل، وما
+            تقرّر. وأضفتُ مثال <em>الأسلاك المتقاطعة</em> ليراه أي أحد.
+          </p>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-app-crossing-1600.3554473b.webp"
+              ><img
+                src="/assets/img/cv-app-crossing-1600.3554473b.webp"
+                srcset="
+                  /assets/img/cv-app-crossing-900.30922391.webp   900w,
+                  /assets/img/cv-app-crossing-1600.3554473b.webp 1600w
+                "
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="581"
+                alt="خطوة الأسلاك المتقاطعة في التطبيق: التقاطع في الرسم، والأسلاك الأربعة الداخلة في مربعه بلونين، والعقدتان المنفصلتان بعد الفصل، وعليهما «بقيا منفصلين»"
+                loading="lazy"
+                decoding="async"
+              ></a
+            >
+            <figcaption>خطوة الأسلاك المتقاطعة في تبويب مسار المعالجة بالتطبيق، من مثال الأسلاك المتقاطعة.</figcaption>
+          </figure>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-phase2-1600.29f081af.webp"
+              ><img
+                src="/assets/img/cv-phase2-1600.29f081af.webp"
+                srcset="/assets/img/cv-phase2-900.30a5e2bb.webp 900w, /assets/img/cv-phase2-1600.29f081af.webp 1600w"
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="630"
+                alt="المرحلة الثانية في خمس خطوات: قناع الأسلاك من SAM 2، واقتطاع المكونات، وفصل تقاطع إلى عقدتين، والعقد ملوّنة، وإشارة + لمصدر وجدتها معالجة الصور"
+                loading="lazy"
+                decoding="async"
+              ></a
+            >
+            <figcaption>
+              المرحلة الثانية: الأسلاك والعقد وتقاطع واتجاه مصدر، من تشغيل فعلي لمثالين من أمثلة التطبيق.
+            </figcaption>
+          </figure>
+
+          <h3>3. قراءة القيم وكتابة قائمة التوصيلات</h3>
+          <p>
+            تأتي أولًا قائمة توصيلات هيكلية بلا قيم: أيّ المكونات يقع بين أيّ العقد فحسب. ثم يُوسم كل مكوّن برقم على الصورة،
+            ويقرأ <strong>Gemini</strong> النوع والقيمة بجوار كل رقم، مثل 10 kΩ أو 100 µF أو 12 V. ويُراجع بهذا الأنواعَ
+            التي وجدها YOLO. وتُستبعد المدخلات الناقصة، فيخرج الناتج جاهزًا لـ SPICE.
+          </p>
+          <p>
+            ويحتاج كل مصدر إلى اتجاه، لأن قلبه يعكس إشارة نتيجته. فاستبدلتُ باستدعاء الذكاء الاصطناعي هنا
+            <strong>معالجةَ صور</strong> بسيطة: تقرأ إشارة + أو السهم داخل الرمز في نحو 40 ملّي ثانية. يُدار الرمز حتى تخرج
+            أسلاكه من أعلاه وأسفله، وتُفصل خطوط القلم عن الورق، ثم تكون + حيث يتقاطع خطّان، و− خطًا قصيرًا واحدًا، والسهم
+            أعرض عند رأسه. وتصوّت 24 نسخة من القص نُظّفت كلٌّ منها بطريقة مختلفة، وإن لم يتبيّن فائز فالجواب «غير متأكد».
+          </p>
+          <p>
+            اختبرتُها على 127 مصدرًا مرسومًا باليد، كلٌّ منها كما رُسم ومقلوبًا. فأصابت في <strong>226 من 254</strong>، وقالت
+            «غير متأكد» في 28، ولم تخطئ في أي منها. وقد ضبطتُ قواعدها على الرسوم نفسها، فقد تكون نتيجتها على رسوم جديدة
+            أدنى قليلًا. وإذا لم تتأكد رجعت إلى جواب Gemini. ويعرض كل تحليل كيف قُرئ كل مصدر، فتُتتبَّع الإشارة الخاطئة إلى
+            ما رأته الشيفرة فعلًا. وتُعرف كذلك مصادر التيار المتردد المرسومة موجةً جيبية: فالموجة الجيبية لا جانب + لها،
+            فلا تُعطى تحذيرًا.
+          </p>
+          <p>
+            كانت البطاريات تُترك لـ Gemini، لكن نموذج الرؤية قد يختلق، وقطب + في البطارية ظاهر للعين: هو الطرف ذو اللوح
+            الأطول. فصارت البطاريات تُقرأ من البكسلات أيضًا. تُوجد الخطوط المستوية المعترضة للسلك في 12 تنظيفًا، ويفوز الطرف
+            ذو اللوح الأطول بوضوح. وعلى 49 بطارية مرسومة باليد من CGHD، قُرئت كلٌّ منها في الاتجاهين، أصابت في
+            <strong>70 من 98</strong>، وقالت «غير متأكد» في 28، ولم تخطئ في أي منها. ولا يعرف القارئ إلا الإشارات داخل
+            الدائرة، فمصدر IEC المكتوبة إشارة + بجانبه يأخذ اتجاهه من Gemini.
+          </p>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-app-battery-1600.67ca8f45.webp"
+              ><img
+                src="/assets/img/cv-app-battery-1600.67ca8f45.webp"
+                srcset="
+                  /assets/img/cv-app-battery-900.1eb02b79.webp   900w,
+                  /assets/img/cv-app-battery-1600.67ca8f45.webp 1600w
+                "
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="321"
+                alt="بطارية في تبويب مسار المعالجة بالتطبيق: الرمز في الرسم، ثم مستقيمًا، ثم خطوطه، واللوح الطويل في مربع أخضر والقصير في مربع برتقالي، وتصويت 12 مقابل 0 لصالح + على السلك العلوي"
+                loading="lazy"
+                decoding="async"
+              ></a
+            >
+            <figcaption>
+              بطارية في تبويب مسار المعالجة. الأخضر: اللوح الأطول، وهو +. البرتقالي: الأقصر. صوّتت التنظيفات الاثنا عشر
+              كلها للسلك العلوي.
+            </figcaption>
+          </figure>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-app-sources-1600.5dad26fb.webp"
+              ><img
+                src="/assets/img/cv-app-sources-1600.5dad26fb.webp"
+                srcset="
+                  /assets/img/cv-app-sources-900.c98d41df.webp   900w,
+                  /assets/img/cv-app-sources-1600.5dad26fb.webp 1600w
+                "
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="838"
+                alt="خطوة اتجاهات المصادر في التطبيق: لكل مصدر رسمه، والرمز مستقيمًا، وخطوطه ودائرته والعلامات التي وُجدت، مع أشرطة التصويت والحكم «حُدّد من البكسلات»"
+                loading="lazy"
+                decoding="async"
+              ></a
+            >
+            <figcaption>
+              خطوة اتجاهات المصادر في تبويب مسار المعالجة. الأخضر: تقاطع +. البرتقالي: خط −. البنفسجي: السهم. تُبيّن
+              الأشرطة كيف صوّتت التنظيفات الأربعة والعشرون، وقد عُلّم عليها الحد المطلوب وهو 9. وتُحفظ القراءتان كلتاهما،
+              لأن خطوة القيم وحدها تحدد أمصدرُ جهد هو أم مصدر تيار، ثم تذكر البطاقة أحدّدت البكسلاتُ الاتجاه أم نموذج
+              الرؤية.
+            </figcaption>
+          </figure>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-phase3-1600.218443cf.webp"
+              ><img
+                src="/assets/img/cv-phase3-1600.218443cf.webp"
+                srcset="/assets/img/cv-phase3-900.b95aae75.webp 900w, /assets/img/cv-phase3-1600.218443cf.webp 1600w"
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="579"
+                alt="المرحلة الثالثة: الصورة المرقّمة، وقائمة التوصيلات بلا قيم، وجواب نموذج الرؤية، وقائمة توصيلات SPICE النهائية"
+                loading="lazy"
+                decoding="async"
+              ></a
+            >
+            <figcaption>المرحلة الثالثة: من الصورة المرقّمة إلى قائمة توصيلات SPICE.</figcaption>
+          </figure>
+
+          <h3>4. المحاكاة</h3>
+          <p>
+            تمرّ قائمة التوصيلات على <strong>ngspice</strong>، فيعيد الجهود والتيارات التي كنت ستحسبها يدويًا: نقطة
+            التشغيل في دوائر التيار المستمر، والمتّجهات الطورية في دوائر التيار المتردد. وبضغطة تُفتح الدائرة نفسها في
+            CircuitJS1، فتعدّلها وتراها تعمل.
+          </p>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-phase4-1600.2bd311d0.webp"
+              ><img
+                src="/assets/img/cv-phase4-1600.2bd311d0.webp"
+                srcset="/assets/img/cv-phase4-900.7ac7af62.webp 900w, /assets/img/cv-phase4-1600.2bd311d0.webp 1600w"
+                sizes="min(1120px, 100vw)"
+                width="1600"
+                height="579"
+                alt="المرحلة الرابعة: قائمة التوصيلات، وجهود العقد وتياراتها من ngspice، والدائرة تعمل في CircuitJS1"
+                loading="lazy"
+                decoding="async"
+              ></a
+            >
+            <figcaption>المرحلة الرابعة: ngspice وCircuitJS1 على قائمة التوصيلات نفسها.</figcaption>
+          </figure>
+          <p>
+            كان مخطط CircuitJS1 سُلّمًا عامًا يُبنى من قائمة التوصيلات. كان صحيحًا، لكنه لا يشبه الرسم في شيء، فعليك أن تستنتج
+            أيّ مقاومة هي أيّها. أما الآن فيوضع كل مكوّن <strong>في موضعه من الصورة</strong>. تُقوَّم المكونات المرسومة مائلة
+            قليلًا، وتصطف المكونات التي على سلك واحد، وتبقى القناطر مائلة، وتمتد الأسلاك قضبانًا مستقيمة. ويُطابَق المخطط
+            النهائي بقائمة التوصيلات، فإن اختلف أي اتصال استُعمل السلّم بدلًا منه. ومن 90 تحليلًا محفوظًا، نال 89 تخطيطًا يتبع
+            الرسم.
+          </p>
+          <figure class="fig wide">
+            <a href="/assets/img/cv-layout-1440.3ccd837a.webp"
+              ><img
+                src="/assets/img/cv-layout-1440.3ccd837a.webp"
+                srcset="/assets/img/cv-layout-900.569fb4c9.webp 900w, /assets/img/cv-layout-1440.3ccd837a.webp 1440w"
+                sizes="min(1120px, 100vw)"
+                width="1440"
+                height="1014"
+                alt="ثلاث دوائر مرسومة باليد: الصورة، والسلّم العام الذي كان يعرضه CircuitJS1، والمخطط الجديد مرتّبًا مثل الرسم"
+                loading="lazy"
+                decoding="async"
+              ></a
+            >
+            <figcaption>ثلاثة من أمثلة التطبيق في CircuitJS1، قبل التغيير وبعده.</figcaption>
+          </figure>
+
+          <h2>المنتج</h2>
+          <div class="wide">
+            <ol class="panels">
+              <li>
+                <a href="/assets/img/cv-app-home-980.7b4ff6a5.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-app-home-980.7b4ff6a5.webp"
+                      srcset="
+                        /assets/img/cv-app-home-520.ea6b1f54.webp 520w,
+                        /assets/img/cv-app-home-980.7b4ff6a5.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="737"
+                      alt="الصفحة الرئيسية لـ CircuitVision في الوضع الداكن: مربع الرفع وتسع دوائر أمثلة والخطوات الأربع"
+                      loading="lazy"
+                      decoding="async"
+                    ></span
+                  ><span class="cap"
+                    ><i>01</i><span><b>الرفع</b> · صورة، أو الكاميرا، أو أحد تسعة أمثلة</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-app-pipeline-980.10be51bf.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-app-pipeline-980.10be51bf.webp"
+                      srcset="
+                        /assets/img/cv-app-pipeline-520.3d7b1822.webp 520w,
+                        /assets/img/cv-app-pipeline-980.10be51bf.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="737"
+                      alt="تبويب مسار المعالجة: بطاقة لكل مرحلة؛ وهنا قناع الأسلاك من SAM 2، وخطوة الأسلاك المتقاطعة مع تقاطع بقي منفصلًا، وأقنعة العقد"
+                      loading="lazy"
+                      decoding="async"
+                    ></span
+                  ><span class="cap"
+                    ><i>02</i><span><b>التتبّع</b> · بطاقة لكل مرحلة، حتى كل تقاطع وكل مصدر</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-app-sim-980.e8e4c72a.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-app-sim-980.e8e4c72a.webp"
+                      srcset="
+                        /assets/img/cv-app-sim-520.af7e20ed.webp 520w,
+                        /assets/img/cv-app-sim-980.e8e4c72a.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="737"
+                      alt="تبويب المحاكاة: قائمة التوصيلات وجهود العقد وتيارات الفروع من ngspice"
+                      loading="lazy"
+                      decoding="async"
+                    ></span
+                  ><span class="cap"
+                    ><i>03</i><span><b>المحاكاة</b> · يعطي ngspice جهود العقد وتياراتها</span></span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href="/assets/img/cv-app-cjs-980.d5ec4e58.webp"
+                  ><span class="fr"
+                    ><img
+                      src="/assets/img/cv-app-cjs-980.d5ec4e58.webp"
+                      srcset="
+                        /assets/img/cv-app-cjs-520.71d199c4.webp 520w,
+                        /assets/img/cv-app-cjs-980.d5ec4e58.webp 980w
+                      "
+                      sizes="(min-width: 1180px) 540px, (min-width: 960px) 25vw, (min-width: 720px) 45vw, 84vw"
+                      width="980"
+                      height="737"
+                      alt="تبويب CircuitJS1: الدائرة نفسها تعمل في المحاكي التفاعلي"
+                      loading="lazy"
+                      decoding="async"
+                    ></span
+                  ><span class="cap"
+                    ><i>04</i><span><b>التعديل</b> · تُفتح الدائرة حيّةً في CircuitJS1، مرتّبةً مثل الرسم</span></span
+                  ></a
+                >
+              </li>
+            </ol>
+          </div>
+          <ul>
+            <li>يبدأ التحليل فور رفع الصورة. وتُعدَّل الصور أولًا لتستقيم وفق بيانات EXIF.</li>
+            <li>
+              يعرض تبويب مسار المعالجة كل مرحلة في بطاقة مدمجة: زمنها وبعض حقائقها وصورها، من بيانات EXIF ونافذة القص
+              إلى قناع الأسلاك وكل تقاطع والعقد واتجاه كل مصدر بتصويته، والصورة المرقّمة المرسلة إلى Gemini. فإذا أخطأت
+              النتيجة رأيت أيّ خطوة أخطأت.
+            </li>
+            <li>
+              في ديسمبر 2026 أعدتُ بناءه. حلّ خادم FastAPI وصفحة SolidJS 2.0 محل تطبيق Streamlit، مع طابور انتظار وحدود
+              للطلبات وروابط مشاركة وذاكرة تخزين على القرص. ويعمل عرضًا عامًا على خادم أديره، على الحاسوب والجوال، بالمظهر
+              الفاتح أو الداكن، وأضاف زر الكاميرا وتنزيل ملف <code>.cir</code> وعارض CircuitJS1.
+            </li>
+            <li>
+              وفي الشهر نفسه أصلحتُ طريقة قراءته للدائرة: تبقى الأسلاك المتقاطعة منفصلة، وتأتي اتجاهات المصادر من
+              البكسلات، وتُعرف مصادر الموجة الجيبية، ولا يتصل السلك إلا بمكوّن يلمسه، ويُكتب <code>1M</code> بصيغة
+              <code>1Meg</code> لأن SPICE يقرأ <code>M</code> على أنها ملّي. وتعرضه تسعة أمثلة، قيمُ كلٍّ منها مُراجعة، دون
+              استدعاء النموذج المدفوع.
+            </li>
+          </ul>
+
+          <h2>النتائج</h2>
+          <dl class="facts">
+            <div>
+              <dt>الكشف</dt>
+              <dd>mAP50 بقيمة 0.93 على مكونات الدوائر</dd>
+            </div>
+            <div>
+              <dt>التقطيع</dt>
+              <dd>دقة 98.7% على مستوى البكسل في أقنعة الأسلاك، بضبطٍ على 267 خريطة من CGHD</dd>
+            </div>
+            <div>
+              <dt>الأسلاك المتقاطعة</dt>
+              <dd>صحّت صور الاختبار السبع كلها، وكانت السبع خاطئة قبل الإصلاح</dd>
+            </div>
+            <div>
+              <dt>اتجاه المصدر</dt>
+              <dd>أصابت 226 قراءة من 254، و28 «غير متأكد»، ولا خطأ</dd>
+            </div>
+            <div>
+              <dt>قطبية البطارية</dt>
+              <dd>أصابت 70 قراءة من 98، و28 «غير متأكد»، ولا خطأ</dd>
+            </div>
+            <div>
+              <dt>التقدير</dt>
+              <dd>الفوز في هاكاثون الذكاء الاصطناعي بالجامعة الإسلامية بالمدينة المنورة، نوفمبر 2024</dd>
+            </div>
+          </dl>
+
+          <nav class="next" aria-label="أعمال أخرى">
+            <a class="tl" href="/ar/work/agent-skills/"
+              >التالي: مهارات الوكلاء، العربية والأيقونات<svg class="ic" aria-hidden="true">
+                <use href="#i-arrow" />
+              </svg></a
+            >
+            <a class="tl" href="/ar/work/alshhbaa/"
+              >أعمال أخرى: نحاسيات الشهباء، منظومة شركة كاملة<svg class="ic" aria-hidden="true">
+                <use href="#i-arrow" />
+              </svg></a
+            >
+          </nav>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot"></footer>
+    <script id="js"></script>
+  </body>
+</html>

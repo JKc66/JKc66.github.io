@@ -4,7 +4,7 @@ Personal site of Jawad Khan. Plain HTML, CSS, and JS, built into `.build/` and d
 
 ## Structure
 
-- `src/pages/` — Clean page HTML (`index.html`, `ar/index.html`, `cv/index.html`, `404.html`, and `work/*/index.html`).
+- `src/pages/` — Clean page HTML (`index.html`, `cv/index.html`, `404.html`, `work/*/index.html`, `developers/`, `mcp/`, `privacy/`), with the Arabic version of each under `ar/` (the CV's is `cv/ar/`). The build points each page's language switch at its translation.
 - `src/partials/` — Shared `<header>` and `<footer>` fragments (`en` and `ar`).
 - `src/styles/` — Modular CSS (`tokens.css`, `base.css`, `nav.css`, `hero.css`, `how.css`, `work.css`, `wins.css`, `github.css`, `experience.css`, `contact.css`, `footer.css`, `case-study.css`, `rtl.css`, `motion.css`, `404.css`, `cv.css`) imported via `main.css`.
 - `src/scripts/` — Modular JS (`theme-init.js`, `main.js`, `theme.js`, `nav.js`, `instagram.js`, `reveal.js`, `board.js`, `github.js`, `github-view.js`, `footer.js`, `not-found.js`, `cv.js`).

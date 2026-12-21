@@ -86,7 +86,7 @@ export function toMarkdown(html, { urlPath, lastmod, related = [] } = {}) {
   body = body.replace(/\]\((\/[^)\s]*)\)/g, `](${SITE}$1)`);
   body = body.replace(/\]\(#([^)\s]*)\)/g, `](${info.canonical}#$1)`);
   // The page title becomes the markdown H1, so drop the body's own first H1 and the "All work" crumb.
-  body = body.replace(/^\[All work\]\([^)]*\)\s*/m, "").replace(/^# .+\n/m, "");
+  body = body.replace(/^\[(?:All work|كل الأعمال)\]\([^)]*\)\s*/m, "").replace(/^# .+\n/m, "");
   body = body.replace(/\n{3,}/g, "\n\n").trim();
   const head = [`# ${info.title}`, "", `> ${info.description}`, "", `Canonical: ${info.canonical}`];
   if (lastmod?.[urlPath]) head.push(`Last updated: ${lastmod[urlPath]}`);
@@ -100,7 +100,8 @@ export const mdUrlFor = (urlPath) => (urlPath === "/" ? "/index.md" : `${urlPath
 // The static file the build writes for each page; the edge Worker maps the .md suffix onto it.
 export const mdPathFor = (urlPath) => `${urlPath.endsWith("/") ? urlPath : `${urlPath}/`}index.md`;
 
-const shortTitle = (title) => title.replace(/(?: case study)?, Jawad Khan$/, "");
+const shortTitle = (title) =>
+  title.replace(/(?: case study)?, Jawad Khan$/, "").replace(/^دراسة حالة |، جواد خان$/g, "");
 
 export function injectHead(html, urlPath, { article, home } = {}) {
   const info = pageInfo(html);
@@ -139,8 +140,12 @@ export function injectHead(html, urlPath, { article, home } = {}) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Jawad Khan", item: `${SITE}/` },
-        { "@type": "ListItem", position: 2, name: "Work", item: `${SITE}/#work` },
+        info.lang === "ar"
+          ? { "@type": "ListItem", position: 1, name: "جواد خان", item: `${SITE}/ar/` }
+          : { "@type": "ListItem", position: 1, name: "Jawad Khan", item: `${SITE}/` },
+        info.lang === "ar"
+          ? { "@type": "ListItem", position: 2, name: "الأعمال", item: `${SITE}/ar/work/` }
+          : { "@type": "ListItem", position: 2, name: "Work", item: `${SITE}/#work` },
         { "@type": "ListItem", position: 3, name: headline, item: info.canonical },
       ],
     });
@@ -251,7 +256,7 @@ Jawad Khan (full name Jawad Khan Nawab Ali; Arabic جواد خان; handle JKc66
 ## Core pages
 
 - [Home](${md(home)}): ${home.info.description}
-- [Home in Arabic](${md(byPath["/ar/"])}): the same portfolio in Arabic.
+- [Home in Arabic](${md(byPath["/ar/"])}): the same portfolio in Arabic. Every page has an Arabic version under /ar/, such as ${SITE}/ar/work/.
 ${cv ? `- [CV](${md(cv)}): ${cv.info.description}\n` : ""}${cvAr ? `- [CV in Arabic](${md(cvAr)}): the same CV in Arabic.\n` : ""}${byPath["/work/"] ? `- [All work](${md(byPath["/work/"])}): ${byPath["/work/"].info.description}\n` : ""}
 ## Case studies
 

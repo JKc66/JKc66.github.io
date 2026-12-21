@@ -138,12 +138,25 @@ describe("site integrity", () => {
     // Search: every page of ours in the sitemap must be indexable, and both CVs must carry their text.
     const sitemap = readFileSync(join(BUILD_DIR, "sitemap.xml"), "utf8");
     const listed = [...sitemap.matchAll(/<loc>https:\/\/jawadk\.me\/([^<]*)<\/loc>/g)].map(([, p]) => `${p}index.html`);
-    for (const rel of result.pages.filter((p) => p !== "404.html")) {
+    for (const rel of result.pages.filter((p) => !p.endsWith("404.html"))) {
       expect(listed).toContain(rel);
       expect(readFileSync(join(BUILD_DIR, rel), "utf8")).not.toMatch(/<meta name="robots" content="[^"]*noindex/);
     }
     expect(readFileSync(join(BUILD_DIR, "cv/index.html"), "utf8")).toContain("<h2>Experience</h2>");
     expect(readFileSync(join(BUILD_DIR, "cv/ar/index.html"), "utf8")).toContain("<h2>الخبرة العملية</h2>");
+
+    // Every page has an Arabic version, and the language switch opens it (and back).
+    for (const rel of result.pages.filter((p) => !p.startsWith("ar/") && !p.startsWith("cv/"))) {
+      const ar = `ar/${rel}`;
+      expect(result.pages).toContain(ar);
+      if (rel === "404.html") continue;
+      const url = `/${rel.replace(/index\.html$/, "")}`;
+      expect(readFileSync(join(BUILD_DIR, rel), "utf8")).toContain(`<a class="lang" href="/ar${url}"`);
+      const arHtml = readFileSync(join(BUILD_DIR, ar), "utf8");
+      expect(arHtml).toContain('<html lang="ar" dir="rtl">');
+      expect(arHtml).toContain(`<a class="lang" href="${url}"`);
+      expect(arHtml).toContain(`<link rel="alternate" hreflang="ar" href="https://jawadk.me/ar${url}">`);
+    }
 
     expect(existsSync(join(BUILD_DIR, "assets/src"))).toBe(false);
     expect(walk(PAGES_DIR).length).toBe(result.pages.length);
