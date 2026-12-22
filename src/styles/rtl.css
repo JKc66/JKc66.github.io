@@ -84,3 +84,19 @@
 :root[lang="ar"] .press q:not([lang="en"]) {
   quotes: "«" "»";
 }
+/* Commands and endpoint labels read left to right: "$ npx jawadk", "GET /profile" */
+[dir="rtl"] .try .cmd {
+  direction: ltr;
+}
+@media (max-width: 760px) {
+  [dir="rtl"] .c2-list button {
+    direction: ltr;
+  }
+}
+/* Neighbouring Latin links and code keep their Arabic order and commas in facts and lists */
+[dir="rtl"] :is(.facts, .cs li) :is(a, code) {
+  unicode-bidi: isolate;
+}
+[dir="rtl"] :is(.facts, .cs li) code {
+  direction: ltr;
+}
