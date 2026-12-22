@@ -121,8 +121,8 @@ design:
     show_top_note: false
     top_margin: 0.34in
     bottom_margin: 0.30in
-    left_margin: 0.52in
-    right_margin: 0.52in
+    left_margin: 0.5in
+    right_margin: 0.5in
   colors:
     body: rgb(28, 28, 26)
     name: rgb(13, 13, 12)
@@ -131,7 +131,7 @@ design:
     section_titles: rgb(13, 13, 12)
     links: rgb(36, 87, 214)
   typography:
-    line_spacing: 0.5em
+    line_spacing: 0.57em
     alignment: left
     font_family:
       body: DM Sans
@@ -140,7 +140,7 @@ design:
       connections: DM Sans
       section_titles: DM Sans
     font_size:
-      body: 9.5pt
+      body: 9.2pt
       name: 20.5pt
       headline: 10.2pt
       connections: 8.5pt
@@ -189,11 +189,9 @@ design:
         HIGHLIGHTS
     experience_entry:
       main_column: |-
-        **POSITION**, COMPANY
+        **POSITION**, COMPANY · LOCATION
         HIGHLIGHTS
-      date_and_location_column: |-
-        DATE
-        LOCATION
+      date_and_location_column: DATE
 
 locale:
   language: english

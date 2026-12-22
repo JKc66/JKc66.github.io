@@ -1,5 +1,6 @@
 # Arabic version of Jawad_Khan.yaml. Keep facts in step with the English file.
 # Build: rendercv render Jawad_Khan_AR.yaml
+# Keep it free of tashkeel (ً ُ ّ): PDF readers double those letters. Font: fonts/make_cv_arabic_font.py.
 cv:
   name: 'جواد خان نواب علي'
   headline: 'مهندس برمجيات وذكاء اصطناعي'
@@ -17,7 +18,7 @@ cv:
       username: 'JKc66'
   sections:
     نبذة:
-      - 'مهندس برمجيات وذكاء اصطناعي درس الهندسة الكهربائية، يبني أنظمة الذكاء الاصطناعي والبرمجيات من أولها إلى آخرها: من تدريب النماذج إلى تطبيقات تعمل فعلًا. نلتُ 5 جوائز في هاكاثونات ومسابقات Kaggle، منها 3 بالمركز الأول، ودرّستُ تعلّم الآلة لأكثر من 150 طالبًا في أكاديمية كاوست. وأعمل اليوم مهندسَ برمجيات في نحاسيات الشهباء، أبني أنظمتها البرمجية وأديرها.'
+      - 'مهندس برمجيات وذكاء اصطناعي درس الهندسة الكهربائية، يبني أنظمة الذكاء الاصطناعي والبرمجيات من أولها إلى آخرها: من تدريب النماذج إلى تطبيقات تعمل فعلا. نلت 5 جوائز في هاكاثونات ومسابقات Kaggle، منها 3 بالمركز الأول، وتوليت تدريس تعلم الآلة لأكثر من 150 طالبا في أكاديمية كاوست. وأعمل اليوم مهندس برمجيات في نحاسيات الشهباء، أبني أنظمتها البرمجية وأديرها.'
 
     الخبرة العملية:
       - company: 'نحاسيات الشهباء'
@@ -26,19 +27,19 @@ cv:
         start_date: '2026-04'
         end_date: present
         highlights:
-          - 'المهندس الوحيد في شركة نحاسيات بجدة يزيد عمرها على 20 عامًا؛ بنيتُ 7 أنظمة وأديرها: [الموقع](https://alshhbaa.com)، و[المتجر](https://shop.alshhbaa.com)، والمستودع والمخزون، وERP، وAPI/MCP، وصفحة الحالة، والنسخ الاحتياطي.'
-          - 'بنيتُ المتجر ونظام المخزون لفرعين، ويعمل بهما 5 موظفين يوميًا: أكثر من 900 صنف (منها أكثر من 400 منشور)، وأكثر من 850 حركة مخزون، وأول الطلبات المدفوعة إلكترونيًا.'
-          - 'بنيتُ نظام ERP لأكثر من 140 عرض سعر وأكثر من 10 موردين وأكثر من 15 طلبًا من الموردين؛ وقلّصتُ إعداد عرض السعر من نحو 30 دقيقة يدويًا إلى ⁦3–5⁩ دقائق، فوفّرتُ ما يُقدَّر بـ 59 ساعة.'
-          - 'أطلقتُ واجهة REST API عامة و3 خوادم MCP (14 أداة) لوكلاء الذكاء الاصطناعي، وبلغت نسبة تشغيلها 99.96% من سبتمبر إلى ديسمبر 2026. [دراسة الحالة](https://jawadk.me/work/alshhbaa/)'
+          - 'المهندس الوحيد في شركة نحاسيات بجدة يزيد عمرها على 20 عاما؛ بنيت 7 أنظمة وأديرها: [الموقع](https://alshhbaa.com)، و[المتجر](https://shop.alshhbaa.com)، والمستودع والمخزون، وERP، وAPI/MCP، وصفحة الحالة، والنسخ الاحتياطي.'
+          - 'بنيت المتجر ونظام المخزون لفرعين، ويعمل بهما 5 موظفين يوميا: أكثر من 900 صنف (منها أكثر من 400 منشور)، وأكثر من 850 حركة مخزون، وأول الطلبات المدفوعة إلكترونيا.'
+          - 'بنيت نظام ERP لأكثر من 140 عرض سعر وأكثر من 10 موردين وأكثر من 15 طلبا من الموردين؛ وقلصت إعداد عرض السعر من نحو 30 دقيقة يدويا إلى ⁦3–5⁩ دقائق، فوفرت ما يقدر بـ 59 ساعة.'
+          - 'أطلقت واجهة REST API عامة و3 خوادم MCP (14 أداة) لوكلاء الذكاء الاصطناعي، وبلغت نسبة تشغيلها 99.96% من سبتمبر إلى ديسمبر 2026. [دراسة الحالة](https://jawadk.me/work/alshhbaa/)'
 
       - company: 'بمبادرة ذاتية'
         position: 'منتجات أطلقتها'
         start_date: '2025-07'
         end_date: '2026-03'
         highlights:
-          - 'WhatsRecall: أطلقتُ أرشيفًا لواتساب تستضيفه على خادمك، يحفظ الرسائل المحذوفة والمعدّلة والوسائط (Bun، Hono، SolidJS). [دراسة الحالة](https://jawadk.me/work/whatsrecall/)، [GitHub](https://github.com/JKc66/whats_recall)'
+          - 'WhatsRecall: أطلقت أرشيفا لواتساب تستضيفه على خادمك، يحفظ الرسائل المحذوفة والمعدلة والوسائط (Bun،‏ Hono،‏ SolidJS). [دراسة الحالة](https://jawadk.me/work/whatsrecall/)، [GitHub](https://github.com/JKc66/whats_recall)'
           - 'مساهمات مفتوحة المصدر في [Hardin Pilot](https://github.com/0xMesh-X/hardin-pilot) (أداة تدقيق أمني للينكس)، و[better-icons](https://github.com/better-auth/better-icons/pull/16)، وOpen Tarteel (إصلاحات RTL).'
-          - 'وأطلقتُ «باحث الحروف»، تطبيقًا عربيًا يبحث في القرآن بعدد الحروف، و«صقر»، مساعدًا ذكيًا على واتساب.'
+          - 'وأطلقت «باحث الحروف»، تطبيقا عربيا يبحث في القرآن بعدد الحروف، و«صقر»، مساعدا ذكيا على واتساب.'
 
       - company: 'مركز الذكاء الاصطناعي، الجامعة الإسلامية بالمدينة المنورة'
         position: 'طالب باحث'
@@ -46,7 +47,7 @@ cv:
         start_date: '2025-01'
         end_date: '2025-06'
         highlights:
-          - 'بنيتُ «رؤية» (InsightHR)، تطبيقًا عربيًا يقيّم السير الذاتية ومقاطع المقابلات مستعينًا بـ Gemini (React، TypeScript)، إلى جانب أدوات للمقابلات وآراء الطلاب.'
+          - 'بنيت «رؤية» (InsightHR)، تطبيقا عربيا يقيم السير الذاتية ومقاطع المقابلات مستعينا بـ Gemini (React،‏ TypeScript)، إلى جانب أدوات للمقابلات وآراء الطلاب.'
 
       - company: 'أكاديمية كاوست'
         position: 'مساعد تدريس'
@@ -54,7 +55,7 @@ cv:
         start_date: '2025-01'
         end_date: '2025-05'
         highlights:
-          - 'درّستُ تعلّم الآلة والجبر الخطي لأكثر من 150 طالبًا، وراقبتُ الاختبارات، وبنيتُ المنصة المركزية لمواد المقرر.'
+          - 'توليت تدريس تعلم الآلة والجبر الخطي لأكثر من 150 طالبا، وراقبت الاختبارات، وبنيت المنصة المركزية لمواد المقرر.'
 
       - company: 'أكاديمية كاوست'
         position: 'متدرب ذكاء اصطناعي'
@@ -62,7 +63,7 @@ cv:
         start_date: '2024-06'
         end_date: '2024-08'
         highlights:
-          - 'بنيتُ خط تصنيف لتحليل الفيديو بدقة تتجاوز 92%؛ وتدرّبتُ على الشبكات الالتفافية (CNN) ومعالجة اللغة الطبيعية والتعلّم المعزّز.'
+          - 'بنيت خط تصنيف لتحليل الفيديو بدقة تتجاوز 92%؛ وتدربت على الشبكات الالتفافية (CNN) ومعالجة اللغة الطبيعية والتعلم المعزز.'
 
     التعليم:
       - institution: 'الجامعة الإسلامية بالمدينة المنورة'
@@ -70,37 +71,37 @@ cv:
         start_date: '2020-08'
         end_date: '2025-06'
         highlights:
-          - 'مشروع التخرّج: CircuitVision. عضو في الهيئة السعودية للمهندسين.'
+          - 'مشروع التخرج: CircuitVision. عضو في الهيئة السعودية للمهندسين.'
       - institution: 'أكاديمية كاوست'
-        area: 'خرّيج برنامج الذكاء الاصطناعي: مقدمة في الذكاء الاصطناعي والذكاء الاصطناعي المتقدم، والبرنامج الصيفي (ثمانية أسابيع)'
+        area: 'خريج برنامج الذكاء الاصطناعي: مقدمة في الذكاء الاصطناعي والذكاء الاصطناعي المتقدم، والبرنامج الصيفي (ثمانية أسابيع)'
 
     المشاريع:
       - name: '**مسبار** · فحص الألواح الشمسية'
         start_date: '2025-08'
         end_date: '2025-10'
         highlights:
-          - 'تولّيتُ جانب الذكاء الاصطناعي (فريق من 4): نموذج YOLOv8n يكشف 12 فئة من العيوب في صور ⁦EL⁩ (⁦0.76 mAP50⁩)، ومصنّف IR من 12 فئة (مجموعة بيانات من 20,000 صورة)، ونموذج أولي للوحة تحكم React بلغتين. [دراسة الحالة](https://jawadk.me/work/misbar/)'
+          - 'توليت جانب الذكاء الاصطناعي (فريق من 4): نموذج YOLOv8n يكشف 12 فئة من العيوب في صور ⁦EL⁩ (⁦0.76 mAP50⁩)، ومصنف IR من 12 فئة (مجموعة بيانات من 20,000 صورة)، ونموذج أولي للوحة تحكم React بلغتين. [دراسة الحالة](https://jawadk.me/work/misbar/)'
       - name: '**CircuitVision**'
         start_date: '2024-08'
         end_date: '2025-05'
         highlights:
-          - 'من صورة دائرة مرسومة باليد إلى محاكاة SPICE. تولّيتُ مسار المعالجة وتطبيق الويب والاستضافة، وقاد محمود سامح النماذج (⁦YOLOv11⁩، ⁦0.93 mAP50⁩؛ ⁦SAM 2⁩، دقة 98.7% على مستوى البكسل).'
-          - 'أعدتُ بناءه في ديسمبر 2026 (FastAPI، SolidJS)، وحلّت فيه معالجة الصور محلّ خطوة LLM. [تجربة](https://circuitvision.jawadk.me)، [دراسة الحالة](https://jawadk.me/work/circuitvision/)'
+          - 'من صورة دائرة مرسومة باليد إلى محاكاة SPICE. توليت مسار المعالجة وتطبيق الويب والاستضافة، وقاد محمود سامح النماذج (⁦YOLOv11⁩،‏ ⁦0.93 mAP50⁩؛ ⁦SAM 2⁩، دقة 98.7% على مستوى البكسل).'
+          - 'أعدت بناءه في ديسمبر 2026 (FastAPI،‏ SolidJS)، وحلت فيه معالجة الصور محل خطوة LLM. [تجربة](https://circuitvision.jawadk.me)، [دراسة الحالة](https://jawadk.me/work/circuitvision/)'
       - name: '**Glide وإضافات Chrome ومهارات الوكلاء**'
         highlights:
-          - 'Glide (إيماءات حواف لأندرويد بحجم ⁦70 KB⁩)، و⁦IU Table Organizer⁩ (أكثر من 300 مستخدم) و⁦PiTEX⁩ في متجر Chrome الإلكتروني، ومهارات للوكلاء (arabic-ui، custom-icons-skill).'
+          - 'Glide (إيماءات حواف لأندرويد بحجم ⁦70 KB⁩)، و⁦IU Table Organizer⁩ (أكثر من 300 مستخدم) و⁦PiTEX⁩ في متجر Chrome الإلكتروني، ومهارات للوكلاء (arabic-ui،‏ custom-icons-skill).'
 
     الجوائز:
       - name: 'المركز الأول، مسار الأتمتة، هاكاثون الصناعة 2025'
         date: '2025-10'
         highlights:
-          - 'بمشروع مسبار؛ تنافس في النهائي 60 فريقًا من أصل أكثر من 960 فريقًا (330 في مسار الأتمتة). [سبق](https://sabq.org/article/7LLcnFc)'
-      - name: 'المركز الأول من بين 246 فريقًا، Kaggle: تصنيف أنواع التمور (يوم البيانات المفتوحة 2025)'
+          - 'بمشروع مسبار؛ تنافس في النهائي 60 فريقا من أصل أكثر من 960 فريقا (330 في مسار الأتمتة). [سبق](https://sabq.org/article/7LLcnFc)'
+      - name: 'المركز الأول من بين 246 فريقا، Kaggle: تصنيف أنواع التمور (يوم البيانات المفتوحة 2025)'
         date: '2025-03'
       - name: 'الفوز في هاكاثون إنجاز (سدايا)'
         date: '2025-01'
         highlights:
-          - 'قدتُ فريق ناظر (مصنّف لدعاوى ناجز يستعين بـ Gemini)، وهو أحد 10 فرق فائزة من أصل 90 فريقًا متأهلًا وأكثر من 800 فريق. [دراسة الحالة](https://jawadk.me/work/nadhir/)'
+          - 'قدت فريق ناظر (مصنف لدعاوى ناجز يستعين بـ Gemini)، وهو أحد 10 فرق فائزة من أصل 90 فريقا متأهلا وأكثر من 800 فريق. [دراسة الحالة](https://jawadk.me/work/nadhir/)'
       - name: 'ميدالية ذهبية، المركز العاشر من بين 1,608 فرق، Kaggle: قوة اللعب بخوارزميات MCTS'
         date: '2024-12'
       - name: 'المركز الأول، هاكاثون الذكاء الاصطناعي في الجامعة الإسلامية بالمدينة المنورة، بمشروع CircuitVision'
@@ -108,11 +109,11 @@ cv:
 
     المهارات:
       - label: 'الذكاء الاصطناعي والبيانات'
-        details: 'PyTorch، YOLO، SAM 2، OpenCV، scikit-learn، RAG / Vector Search (FAISS)، واجهات Gemini وLLM'
+        details: 'PyTorch،‏ YOLO،‏ SAM 2،‏ OpenCV،‏ scikit-learn،‏ RAG / Vector Search (FAISS)، واجهات Gemini وLLM'
       - label: 'الويب والخوادم'
-        details: 'TypeScript، Python، Node.js، Bun، Hono، PostgreSQL، SQLite، FastAPI، REST، Svelte، Astro، SolidJS، React'
+        details: 'TypeScript،‏ Python،‏ Node.js،‏ Bun،‏ Hono،‏ PostgreSQL،‏ SQLite،‏ FastAPI،‏ REST،‏ Svelte،‏ Astro،‏ SolidJS،‏ React'
       - label: 'البنية التحتية والأدوات'
-        details: 'Docker، Linux، السحابة (Cloudflare، Oracle Cloud)، MCP، Git'
+        details: 'Docker،‏ Linux، السحابة (Cloudflare،‏ Oracle Cloud)،‏ MCP،‏ Git'
       - label: 'العتاد'
         details: 'تصميم الدوائر، الأنظمة المدمجة، ESP32 وإنترنت الأشياء، أنظمة التحكم'
       - label: 'اللغات'
@@ -139,11 +140,11 @@ design:
     line_spacing: 0.55em
     alignment: left
     font_family:
-      body: IBM Plex Sans Arabic
-      name: IBM Plex Sans Arabic
-      headline: IBM Plex Sans Arabic
-      connections: IBM Plex Sans Arabic
-      section_titles: IBM Plex Sans Arabic
+      body: CV Sans Arabic
+      name: CV Sans Arabic
+      headline: CV Sans Arabic
+      connections: CV Sans Arabic
+      section_titles: CV Sans Arabic
     font_size:
       body: 9pt
       name: 20.5pt
@@ -183,7 +184,7 @@ design:
   templates:
     education_entry:
       main_column: |-
-        **INSTITUTION**، AREA
+        **INSTITUTION** · AREA
         HIGHLIGHTS
       degree_column: ''
       date_and_location_column: DATE
@@ -194,11 +195,9 @@ design:
         HIGHLIGHTS
     experience_entry:
       main_column: |-
-        **POSITION**، COMPANY
+        **POSITION** · COMPANY · LOCATION
         HIGHLIGHTS
-      date_and_location_column: |-
-        DATE
-        LOCATION
+      date_and_location_column: DATE
 
 locale:
   language: arabic
