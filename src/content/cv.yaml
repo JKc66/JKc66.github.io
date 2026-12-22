@@ -1,7 +1,7 @@
+# Header icons come from harvard/Header.j2.typ (vector shapes, so ATS and PDF readers don't see stray characters).
+# rendercv picks that file up by itself. The title line and the country are left out of the header on purpose.
 cv:
   name: 'Jawad Khan Nawab Ali'
-  headline: 'Software and AI Engineer'
-  location: 'Saudi Arabia'
   email: 'contact@jawadk.me'
   phone: '+966595468032'
   website: 'https://jawadk.me'
@@ -70,18 +70,18 @@ cv:
         area: 'AI Program Graduate: Intro & Advanced AI, 8-week Summer Program'
 
     projects:
-      - name: '**Misbar** · solar panel inspection'
+      - name: 'Misbar · solar panel inspection'
         start_date: '2025-08'
         end_date: '2025-10'
         highlights:
           - 'Owned the AI side (team of 4): YOLOv8n for 12 defect classes in EL images (0.76 mAP50), a 12-class IR classifier (20,000-image dataset) and a bilingual React dashboard prototype. [Case study](https://jawadk.me/work/misbar/)'
-      - name: '**CircuitVision**'
+      - name: 'CircuitVision'
         start_date: '2024-08'
         end_date: '2025-05'
         highlights:
           - 'Hand-drawn circuit photo to SPICE simulation. Owned the pipeline, web app and hosting; Mahmoud Sameh led the models (YOLOv11, 0.93 mAP50; SAM 2, 98.7% pixel accuracy).'
           - 'Rebuilt in Dec 2026 (FastAPI, SolidJS), with image processing in place of an LLM step. [Demo](https://circuitvision.jawadk.me), [Case study](https://jawadk.me/work/circuitvision/)'
-      - name: '**Glide, Chrome extensions & agent skills**'
+      - name: 'Glide, Chrome extensions & agent skills'
         highlights:
           - 'Glide (70 KB Android edge gestures), IU Table Organizer (300+ users) & PiTEX on the Chrome Web Store, and agent skills (arabic-ui, custom-icons-skill).'
 
@@ -119,79 +119,55 @@ design:
     size: a4
     show_footer: false
     show_top_note: false
-    top_margin: 0.34in
-    bottom_margin: 0.30in
-    left_margin: 0.5in
-    right_margin: 0.5in
+    top_margin: 0.42in
+    bottom_margin: 0.42in
+    left_margin: 0.45in
+    right_margin: 0.45in
   colors:
-    body: rgb(28, 28, 26)
-    name: rgb(13, 13, 12)
-    headline: rgb(36, 87, 214)
-    connections: rgb(60, 59, 54)
-    section_titles: rgb(13, 13, 12)
     links: rgb(36, 87, 214)
   typography:
-    line_spacing: 0.57em
-    alignment: left
-    font_family:
-      body: DM Sans
-      name: DM Sans
-      headline: DM Sans
-      connections: DM Sans
-      section_titles: DM Sans
+    line_spacing: 0.5em
     font_size:
-      body: 9.2pt
-      name: 20.5pt
-      headline: 10.2pt
-      connections: 8.5pt
-      section_titles: 1.05em
-    bold:
-      name: true
-      section_titles: true
+      body: 9.5pt
+      name: 24pt
+      connections: 9pt
+      section_titles: 1.2em
+    alignment: left
+  sections:
+    space_between_regular_entries: 0.58em
+  entries:
+    date_and_location_width: 4.0cm
+    degree_width: 0cm
+    side_space: 0cm
+    highlights:
+      space_between_items: 0.06em
+  section_titles:
+    space_above: 0.42cm
+    space_below: 0.2cm
   links:
     underline: false
     show_external_link_icon: false
   header:
-    alignment: left
-    space_below_name: 0.14cm
-    space_below_headline: 0.14cm
-    space_below_connections: 0.18cm
     connections:
       phone_number_format: international
       hyperlink: true
-      show_icons: false
+      show_icons: true
       display_urls_instead_of_usernames: true
-      separator: '·'
-      space_between_connections: 0.18cm
-  section_titles:
-    type: with_full_line
-    line_thickness: 0.5pt
-    space_above: 0.3cm
-    space_below: 0.12cm
-  sections:
-    space_between_regular_entries: 0.42em
-  entries:
-    degree_width: 0cm
-    date_and_location_width: 3.7cm
-    highlights:
-      space_between_items: 0.06em
+      separator: '•'
+      space_between_connections: 0.32cm
+    space_below_connections: 0.42cm
+    space_below_name: 0.36cm
   templates:
-    education_entry:
-      main_column: |-
-        **INSTITUTION**, AREA
-        HIGHLIGHTS
-      degree_column: ''
-      date_and_location_column: DATE
-    normal_entry:
-      main_column: |-
-        NAME
-        SUMMARY
-        HIGHLIGHTS
     experience_entry:
       main_column: |-
         **POSITION**, COMPANY · LOCATION
         HIGHLIGHTS
       date_and_location_column: DATE
+    education_entry:
+      main_column: |-
+        **INSTITUTION**, AREA
+        HIGHLIGHTS
+      degree_column: null
 
 locale:
   language: english

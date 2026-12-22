@@ -69,9 +69,11 @@ export function renderCv(yamlText, lang = "en") {
   // Some entries have no dates: no empty brackets for them.
   const dated = (name, date) => (date ? `${name} (${date})` : name);
 
-  const md = [`**${cv.name}** · ${cv.headline} · ${cv.location}`, "", t.contactMd(cv, phone)];
+  // The title and the location are optional: the CV header can leave them out.
+  const about = [cv.headline, cv.location].filter(Boolean);
+  const md = [[`**${cv.name}**`, ...about].join(" · "), "", t.contactMd(cv, phone)];
   const html = [
-    `<p><strong>${esc(cv.name)}</strong>${t.comma}${esc(cv.headline)}${t.comma}${esc(cv.location)}. ${esc(t.contactHtml(cv, phone))}</p>`,
+    `<p>${[`<strong>${esc(cv.name)}</strong>`, ...about.map(esc)].join(t.comma)}. ${esc(t.contactHtml(cv, phone))}</p>`,
   ];
 
   const section = (id, line) => {
