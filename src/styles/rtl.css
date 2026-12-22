@@ -94,9 +94,14 @@
   }
 }
 /* Neighbouring Latin links and code keep their Arabic order and commas in facts and lists */
-[dir="rtl"] :is(.facts, .cs li) :is(a, code) {
+[dir="rtl"] :is(.facts, .cs li) :is(a, code),
+[dir="rtl"] .cs p code {
   unicode-bidi: isolate;
 }
-[dir="rtl"] :is(.facts, .cs li) code {
+[dir="rtl"] :is(.facts, .cs li, .cs p) code {
   direction: ltr;
+}
+/* Icons keep their own left-to-right direction, so brand logos need their spacing flipped by hand */
+[dir="rtl"] .clients .ic.lg {
+  margin-inline: 0.3em 0.1em;
 }
