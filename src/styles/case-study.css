@@ -238,6 +238,12 @@
 .shots.pair .fig {
   margin-top: 0;
 }
+/* Four phone shots: two by two on phones, one row on wider screens */
+@media (min-width: 720px) {
+  .shots.quad {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 
 .map {
   width: 100%;
