@@ -306,7 +306,7 @@
   box-shadow: var(--shadow);
 }
 
-/* Cards with several sets of shots (Alshhbaa: website, shop dark, shop light) */
+/* Cards with several sets of shots (Alshhbaa: website and shop, dark and light) */
 .dv-sets .dv-scr,
 .dv-sets .dv-ph {
   display: grid;
